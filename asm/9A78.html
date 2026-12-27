@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Data at 9A78</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Data at 9A78. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Data at 9A78" />
+<meta property="og:description" content="Zombi: Data at 9A78. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/9A78.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/9A78.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Data at 9A78",
+"name": "Zombi: Data at 9A78",
+"description": "Zombi: Data at 9A78. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/9A78.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 9A78"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/9A78.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="98B6.html">98B6</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9a78">Map</a></td>
+<td class="next">
+Next: <a href="9B59.html">9B59</a>
+</td>
+</tr>
+</table>
+<div class="description">9A78: Room Tile Widths</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The width in bytes of each room tile.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_RoomTileWidths</td>
+<td class="address-1"><span id="9a78"></span>9A78</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html">Tile 00</a>: 05 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a79"></span>9A79</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9c71">Tile 01</a>: 07 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a7a"></span>9A7A</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9cef">Tile 02</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a7b"></span>9A7B</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9cf7">Tile 03</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a7c"></span>9A7C</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9d03">Tile 04</a>: 04 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a7d"></span>9A7D</td>
+<td class="instruction">DEFB $09</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9d17">Tile 05</a>: 09 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a7e"></span>9A7E</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9d5f">Tile 06</a>: 01 byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a7f"></span>9A7F</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9d69">Tile 07</a>: 05 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a80"></span>9A80</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9e36">Tile 08</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a81"></span>9A81</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9e50">Tile 09</a>: 01 byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a82"></span>9A82</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9e64">Tile 0A</a>: 01 byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a83"></span>9A83</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9e6b">Tile 0B</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a84"></span>9A84</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9e83">Tile 0C</a>: 01 byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a85"></span>9A85</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9e8d">Tile 0D</a>: 01 byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a86"></span>9A86</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9e9d">Tile 0E</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a87"></span>9A87</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9ebb">Tile 0F</a>: 01 byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a88"></span>9A88</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9ec2">Tile 10</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a89"></span>9A89</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9ef4">Tile 11</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a8a"></span>9A8A</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9f1a">Tile 12</a>: 05 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a8b"></span>9A8B</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9f7e">Tile 13</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a8c"></span>9A8C</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9f90">Tile 14</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a8d"></span>9A8D</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9fb7">Tile 15</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a8e"></span>9A8E</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9fe1">Tile 16</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a8f"></span>9A8F</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a026">Tile 17</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a90"></span>9A90</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a044">Tile 18</a>: 01 byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a91"></span>9A91</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a054">Tile 19</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a92"></span>9A92</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a0a2">Tile 1A</a>: 04 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a93"></span>9A93</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a13a">Tile 1B</a>: 01 byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a94"></span>9A94</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a13f">Tile 1C</a>: 04 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a95"></span>9A95</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a1c3">Tile 1D</a>: 06 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a96"></span>9A96</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a1db">Tile 1E</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a97"></span>9A97</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a1e9">Tile 1F</a>: 05 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a98"></span>9A98</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a21b">Tile 20</a>: 01 byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a99"></span>9A99</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a227">Tile 21</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a9a"></span>9A9A</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a257">Tile 22</a>: 04 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a9b"></span>9A9B</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a2c3">Tile 23</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a9c"></span>9A9C</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a2dd">Tile 24</a>: 04 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a9d"></span>9A9D</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a301">Tile 25</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a9e"></span>9A9E</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a327">Tile 26</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a9f"></span>9A9F</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a357">Tile 27</a>: 04 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9aa0"></span>9AA0</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a36b">Tile 28</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9aa1"></span>9AA1</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a387">Tile 29</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9aa2"></span>9AA2</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a3fc">Tile 2A</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9aa3"></span>9AA3</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a44a">Tile 2B</a>: 04 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9aa4"></span>9AA4</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a49a">Tile 2C</a>: 04 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9aa5"></span>9AA5</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a4fe">Tile 2D</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9aa6"></span>9AA6</td>
+<td class="instruction">DEFB $0C</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a510">Tile 2E</a>: 0C bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9aa7"></span>9AA7</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a558">Tile 2F</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9aa8"></span>9AA8</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a56d">Tile 30</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9aa9"></span>9AA9</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a581">Tile 31</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9aaa"></span>9AAA</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a595">Tile 32</a>: 01 byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9aab"></span>9AAB</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a5b0">Tile 33</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9aac"></span>9AAC</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a5d1">Tile 34</a>: 05 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9aad"></span>9AAD</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a5f9">Tile 35</a>: 05 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9aae"></span>9AAE</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a612">Tile 36</a>: 01 byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9aaf"></span>9AAF</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a61e">Tile 37</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ab0"></span>9AB0</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a62c">Tile 38</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ab1"></span>9AB1</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a63c">Tile 39</a>: 04 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ab2"></span>9AB2</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a68c">Tile 3A</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ab3"></span>9AB3</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a698">Tile 3B</a>: 06 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ab4"></span>9AB4</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a752">Tile 3C</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ab5"></span>9AB5</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a782">Tile 3D</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ab6"></span>9AB6</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a797">Tile 3E</a>: 04 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ab7"></span>9AB7</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a7cb">Tile 3F</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ab8"></span>9AB8</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a7ed">Tile 40</a>: 08 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ab9"></span>9AB9</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a825">Tile 41</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9aba"></span>9ABA</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a837">Tile 42</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9abb"></span>9ABB</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a84b">Tile 43</a>: 01 byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9abc"></span>9ABC</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a858">Tile 44</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9abd"></span>9ABD</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a867">Tile 45</a>: 05 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9abe"></span>9ABE</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a89e">Tile 46</a>: 04 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9abf"></span>9ABF</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a8d2">Tile 47</a>: 05 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ac0"></span>9AC0</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a8f0">Tile 48</a>: 06 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ac1"></span>9AC1</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a944">Tile 49</a>: 05 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ac2"></span>9AC2</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a980">Tile 4A</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ac3"></span>9AC3</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a98f">Tile 4B</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ac4"></span>9AC4</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a9d4">Tile 4C</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ac5"></span>9AC5</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a9e2">Tile 4D</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ac6"></span>9AC6</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a9f6">Tile 4E</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ac7"></span>9AC7</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#aa0a">Tile 4F</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ac8"></span>9AC8</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#aa22">Tile 50</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ac9"></span>9AC9</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#aa32">Tile 51</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9aca"></span>9ACA</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#aa50">Tile 52</a>: 01 byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9acb"></span>9ACB</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#aa66">Tile 53</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9acc"></span>9ACC</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#aa84">Tile 54</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9acd"></span>9ACD</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#aa9c">Tile 55</a>: 01 byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ace"></span>9ACE</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#aaa2">Tile 56</a>: 01 byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9acf"></span>9ACF</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#aad4">Tile 57</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ad0"></span>9AD0</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#aae8">Tile 58</a>: 01 byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ad1"></span>9AD1</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#aaf0">Tile 59</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ad2"></span>9AD2</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ab08">Tile 5A</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ad3"></span>9AD3</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ab20">Tile 5B</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ad4"></span>9AD4</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ab32">Tile 5C</a>: 04 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ad5"></span>9AD5</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ab4a">Tile 5D</a>: 01 byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ad6"></span>9AD6</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ab72">Tile 5E</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ad7"></span>9AD7</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ab82">Tile 5F</a>: 07 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ad8"></span>9AD8</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#abc1">Tile 60</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ad9"></span>9AD9</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#abd6">Tile 61</a>: 01 byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ada"></span>9ADA</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#abda">Tile 62</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9adb"></span>9ADB</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#abe6">Tile 63</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9adc"></span>9ADC</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#abee">Tile 64</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9add"></span>9ADD</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ac32">Tile 65</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ade"></span>9ADE</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ac62">Tile 66</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9adf"></span>9ADF</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ac70">Tile 67</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ae0"></span>9AE0</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ac90">Tile 68</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ae1"></span>9AE1</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#acaa">Tile 69</a>: 05 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ae2"></span>9AE2</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#acdc">Tile 6A</a>: 04 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ae3"></span>9AE3</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#acf8">Tile 6B</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ae4"></span>9AE4</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ad0a">Tile 6C</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ae5"></span>9AE5</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ad22">Tile 6D</a>: 04 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ae6"></span>9AE6</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ad3a">Tile 6E</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ae7"></span>9AE7</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ad52">Tile 6F</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ae8"></span>9AE8</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ad6a">Tile 70</a>: 01 byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ae9"></span>9AE9</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ad88">Tile 71</a>: 04 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9aea"></span>9AEA</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#adfc">Tile 72</a>: 01 byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9aeb"></span>9AEB</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ae03">Tile 73</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9aec"></span>9AEC</td>
+<td class="instruction">DEFB $0A</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ae25">Tile 74</a>: 0A bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9aed"></span>9AED</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#aeb1">Tile 75</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9aee"></span>9AEE</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#aed2">Tile 76</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9aef"></span>9AEF</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#aefa">Tile 77</a>: 01 byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9af0"></span>9AF0</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#aefe">Tile 78</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9af1"></span>9AF1</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#af18">Tile 79</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9af2"></span>9AF2</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#af2a">Tile 7A</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9af3"></span>9AF3</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#af45">Tile 7B</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9af4"></span>9AF4</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#af5d">Tile 7C</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9af5"></span>9AF5</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#af6f">Tile 7D</a>: 05 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9af6"></span>9AF6</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#af83">Tile 7E</a>: 04 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9af7"></span>9AF7</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#af97">Tile 7F</a>: 04 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9af8"></span>9AF8</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#afab">Tile 80</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9af9"></span>9AF9</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#afdf">Tile 81</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9afa"></span>9AFA</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b006">Tile 82</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9afb"></span>9AFB</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b020">Tile 83</a>: 05 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9afc"></span>9AFC</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b04d">Tile 84</a>: 05 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9afd"></span>9AFD</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b07f">Tile 85</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9afe"></span>9AFE</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b0ab">Tile 86</a>: 01 byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9aff"></span>9AFF</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b0b2">Tile 87</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b00"></span>9B00</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b0ca">Tile 88</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b01"></span>9B01</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b0fa">Tile 89</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b02"></span>9B02</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b124">Tile 8A</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b03"></span>9B03</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b15a">Tile 8B</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b04"></span>9B04</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b188">Tile 8C</a>: 04 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b05"></span>9B05</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b1d0">Tile 8D</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b06"></span>9B06</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b1de">Tile 8E</a>: 06 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b07"></span>9B07</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b220">Tile 8F</a>: 04 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b08"></span>9B08</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b238">Tile 90</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b09"></span>9B09</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b265">Tile 91</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b0a"></span>9B0A</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b283">Tile 92</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b0b"></span>9B0B</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b297">Tile 93</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b0c"></span>9B0C</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b2af">Tile 94</a>: 04 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b0d"></span>9B0D</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b30f">Tile 95</a>: 04 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b0e"></span>9B0E</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b343">Tile 96</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b0f"></span>9B0F</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b375">Tile 97</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b10"></span>9B10</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b385">Tile 98</a>: 04 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b11"></span>9B11</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b3ad">Tile 99</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b12"></span>9B12</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b3cb">Tile 9A</a>: 01 byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b13"></span>9B13</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b3f5">Tile 9B</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b14"></span>9B14</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b405">Tile 9C</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b15"></span>9B15</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b429">Tile 9D</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b16"></span>9B16</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b45b">Tile 9E</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b17"></span>9B17</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b47f">Tile 9F</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b18"></span>9B18</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b4d3">Tile A0</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b19"></span>9B19</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b4e7">Tile A1</a>: 04 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b1a"></span>9B1A</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b527">Tile A2</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b1b"></span>9B1B</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b54b">Tile A3</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b1c"></span>9B1C</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b584">Tile A4</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b1d"></span>9B1D</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b594">Tile A5</a>: 06 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b1e"></span>9B1E</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b5ca">Tile A6</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b1f"></span>9B1F</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b5e8">Tile A7</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b20"></span>9B20</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b5fe">Tile A8</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b21"></span>9B21</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b624">Tile A9</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b22"></span>9B22</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b632">Tile AA</a>: 04 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b23"></span>9B23</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b646">Tile AB</a>: 05 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b24"></span>9B24</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b664">Tile AC</a>: 04 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b25"></span>9B25</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b678">Tile AD</a>: 05 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b26"></span>9B26</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b696">Tile AE</a>: 08 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b27"></span>9B27</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b6d6">Tile AF</a>: 05 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b28"></span>9B28</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b708">Tile B0</a>: 07 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b29"></span>9B29</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b740">Tile B1</a>: 07 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b2a"></span>9B2A</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b78d">Tile B2</a>: 07 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b2b"></span>9B2B</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b794">Tile B3</a>: 04 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b2c"></span>9B2C</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b7b0">Tile B4</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b2d"></span>9B2D</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b7d7">Tile B5</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b2e"></span>9B2E</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b7f2">Tile B6</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b2f"></span>9B2F</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b806">Tile B7</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b30"></span>9B30</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b81a">Tile B8</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b31"></span>9B31</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b85c">Tile B9</a>: 01 byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b32"></span>9B32</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b85d">Tile BA</a>: 01 byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b33"></span>9B33</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b85e">Tile BB</a>: 05 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b34"></span>9B34</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b872">Tile BC</a>: 04 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b35"></span>9B35</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b88e">Tile BD</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b36"></span>9B36</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b8ae">Tile BE</a>: 04 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b37"></span>9B37</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b8c2">Tile BF</a>: 08 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b38"></span>9B38</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ba12">Tile C0</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b39"></span>9B39</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ba4e">Tile C1</a>: 01 byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b3a"></span>9B3A</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ba57">Tile C2</a>: 01 byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b3b"></span>9B3B</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ba6a">Tile C3</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b3c"></span>9B3C</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ba7c">Tile C4</a>: 04 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b3d"></span>9B3D</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ba98">Tile C5</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b3e"></span>9B3E</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#bab9">Tile C6</a>: 04 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b3f"></span>9B3F</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#bac9">Tile C7</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b40"></span>9B40</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#badb">Tile C8</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b41"></span>9B41</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#baed">Tile C9</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b42"></span>9B42</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#baf5">Tile CA</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b43"></span>9B43</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#baff">Tile CB</a>: 05 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b44"></span>9B44</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#bb9f">Tile CC</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b45"></span>9B45</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#bbc5">Tile CD</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b46"></span>9B46</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#bbda">Tile CE</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b47"></span>9B47</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#bbf0">Tile CF</a>: 01 byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b48"></span>9B48</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#bbf5">Tile D0</a>: 01 byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b49"></span>9B49</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#bc05">Tile D1</a>: 08 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b4a"></span>9B4A</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#bc35">Tile D2</a>: 06 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b4b"></span>9B4B</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#bc59">Tile D3</a>: 06 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b4c"></span>9B4C</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#bc77">Tile D4</a>: 05 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b4d"></span>9B4D</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#bc9f">Tile D5</a>: 05 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b4e"></span>9B4E</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#bcb8">Tile D6</a>: 05 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b4f"></span>9B4F</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#bd8a">Tile D7</a>: 04 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b50"></span>9B50</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#be5e">Tile D8</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b51"></span>9B51</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#bef1">Tile D9</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b52"></span>9B52</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#bf37">Tile DA</a>: 04 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b53"></span>9B53</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#bfdf">Tile DB</a>: 02 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b54"></span>9B54</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#c009">Tile DC</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b55"></span>9B55</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#c054">Tile DD</a>: 06 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b56"></span>9B56</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#c11a">Tile DE</a>: 03 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b57"></span>9B57</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#c189">Tile DF</a>: 05 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b58"></span>9B58</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#c1cf">Tile E0</a>: 04 bytes.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="98B6.html">98B6</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9a78">Map</a></td>
+<td class="next">
+Next: <a href="9B59.html">9B59</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../dec/asm/39544.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

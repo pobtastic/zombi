@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Bugs</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Bugs. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Bugs" />
+<meta property="og:description" content="Zombi: Bugs. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/reference/bugs.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/reference/bugs.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Bugs",
+"name": "Zombi: Bugs",
+"description": "Zombi: Bugs. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/reference/bugs.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Bugs"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/reference/bugs.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Bugs">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Bugs</td>
+</tr>
+</table>
+<ul class="contents">
+<li><a href="#the_wrong_truck">The Wrong Truck</a></li>
+<li><a href="#the_magic_hose">The Magic Hose</a></li>
+</ul>
+<div><span id="the_wrong_truck"></span></div>
+<div class="box box-1">
+<div class="box-title">The Wrong Truck</div>
+<div class="paragraph">
+Pressing the pedal in the third truck before unlocking it moves the first truck
+instead, if the first truck has already been unlocked. This blocks the
+main entrance, even though the character isn't in that truck.
+</div>
+<div class="paragraph">
+The code at <a href="../asm/51155.html#51590">Handle_Pointer_Action_TestTrucks</a> finds that the third truck is locked and jumps to <a href="../asm/51155.html#51646">Handle_Pointer_Action_FirstTruck_Test</a>,
+which is also where the test for the first truck ends. The zero flag means "not
+unlocked" for one and "carry on" for the other, so the game carries on and moves
+the first truck.
+</div>
+<div class="paragraph">
+This also skips the test for the door already being blocked. If the first truck
+has already been moved, then its place on the map moves along by one more column
+each time that the pedal is pressed.
+</div>
+<div class="paragraph">
+This change sends the locked truck to <a href="../asm/51155.html#51653">51653</a> instead, which leaves everything
+as it was:
+</div>
+<div class="paragraph">
+<code>
+<div>POKE <a href="../asm/51155.html#51614">51615</a>,37</div>
+</code>
+</div>
+</div>
+<div><span id="the_magic_hose"></span></div>
+<div class="box box-2">
+<div class="box-title">The Magic Hose</div>
+<div class="paragraph">
+Using the hose in the right room can give the character the powers of an object
+which they don't have.
+</div>
+<div class="paragraph">
+The code at <a href="../asm/52009.html#52418">Handle_Panel_Action_TestFuel</a> uses <span class="register">A</span> for its fuel tests, which overwrites the number
+of the object being used. When there is no fuel to move, it carries on to
+<a href="../asm/52009.html#52499">Handle_Panel_Action_EquipObject</a> and stores whatever was left in <span class="register">A</span> in *<a href="../asm/58340.html">EquippedObject</a>.
+</div>
+<div class="paragraph">
+If the character is carrying the jerry can, this is the number of the room that
+they are in. These rooms have the same number as an object which does something
+while it is being used:
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Room</th>
+<th colspan="1" rowspan="1">Object</th>
+<th colspan="1" rowspan="1">Effect</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">9</td>
+<td class="centre" colspan="1" rowspan="1">Rifle</td>
+<td class="centre" colspan="1" rowspan="1">Kills zombies with one shot (but not for Sylvie)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">10</td>
+<td class="centre" colspan="1" rowspan="1">Pistol</td>
+<td class="centre" colspan="1" rowspan="1">Kills zombies with one shot</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">11</td>
+<td class="centre" colspan="1" rowspan="1">Revolver</td>
+<td class="centre" colspan="1" rowspan="1">Kills zombies with one shot</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">12</td>
+<td class="centre" colspan="1" rowspan="1">Torch</td>
+<td class="centre" colspan="1" rowspan="1">Lights dark rooms</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">16</td>
+<td class="centre" colspan="1" rowspan="1">Walkie-talkie</td>
+<td class="centre" colspan="1" rowspan="1">Shows what to do next</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">19</td>
+<td class="centre" colspan="1" rowspan="1">Gloves</td>
+<td class="centre" colspan="1" rowspan="1">Protects from the fuse box</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">22</td>
+<td class="centre" colspan="1" rowspan="1">First aid kit</td>
+<td class="centre" colspan="1" rowspan="1">Raises the health level</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">24</td>
+<td class="centre" colspan="1" rowspan="1">Binoculars</td>
+<td class="centre" colspan="1" rowspan="1">Shows the van from the roof</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">31</td>
+<td class="centre" colspan="1" rowspan="1">Book</td>
+<td class="centre" colspan="1" rowspan="1">Shows the "Freeze zombies!" hint</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+Room 11 is the cold store, so using the hose there while carrying the jerry
+can has the same effect as using the revolver.
+</div>
+<div class="paragraph">
+If the jerry can is somewhere else, then its location is stored instead.
+</div>
+</div>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../../reference/bugs.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

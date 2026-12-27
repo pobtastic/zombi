@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Routine at 56532</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Routine at 56532. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Routine at 56532" />
+<meta property="og:description" content="Zombi: Routine at 56532. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/56532.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/56532.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Routine at 56532",
+"name": "Zombi: Routine at 56532",
+"description": "Zombi: Routine at 56532. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/56532.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 56532"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/56532.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56525.html">56525</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56532">Map</a></td>
+<td class="next">
+Next: <a href="56671.html">56671</a>
+</td>
+</tr>
+</table>
+<div class="description">56532: Load Character</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="50822.html">Run_Game</a>, <a href="51120.html">Leave_Rope</a>, <a href="51155.html">Handle_Pointer_Action</a>, <a href="52009.html">Handle_Panel_Action</a>, <a href="52672.html">Put_Down_Object</a> and <a href="52987.html">Move_Character</a>.
+</div>
+<div class="paragraph">
+Copies the record of the current character to <a href="58307.html">CurrentCharacterName</a>, and then updates the name, the held object and the portrait on the control panel.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Load_Character</td>
+<td class="address-2"><span id="56532"></span>56532</td>
+<td class="instruction">CALL <a href="56502.html">Get_Character_Record</a></td>
+<td class="comment-1" rowspan="1">Call <a href="56502.html">Get_Character_Record</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56535"></span>56535</td>
+<td class="instruction">LDIR</td>
+<td class="comment-1" rowspan="1">Copy the record to <a href="58307.html">CurrentCharacterName</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56537"></span>
+<div class="comments">
+<div class="paragraph">
+Print the name of the character.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56537"></span>56537</td>
+<td class="instruction">LD HL,58307</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="58307.html">CurrentCharacterName</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56540"></span>56540</td>
+<td class="instruction">LD DE,16406</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at 16406 (screen buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56543"></span>56543</td>
+<td class="instruction">CALL <a href="56465.html">Print_String</a></td>
+<td class="comment-1" rowspan="1">Call <a href="56465.html">Print_String</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56546"></span>56546</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="58365.html">HeldContainer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56547"></span>56547</td>
+<td class="instruction">LD (58365),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56550"></span>
+<div class="comments">
+<div class="paragraph">
+Look for something that the character is holding, starting with the last one which was shown.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56550"></span>56550</td>
+<td class="instruction">LD HL,(58324)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="58324.html">HeldObjectPointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56553"></span>56553</td>
+<td class="instruction">LD A,(58326)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="58326.html">HeldObject</a> into <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56556"></span>56556</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56557"></span>56557</td>
+<td class="instruction">LD A,(58342)</td>
+<td class="comment-1" rowspan="3">Convert *<a href="58342.html">CurrentCharacter</a> into the location for objects which the character is holding, and keep it in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56560"></span>56560</td>
+<td class="instruction">ADD A,252</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56562"></span>56562</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56563"></span>56563</td>
+<td class="instruction">LD E,2</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">E</span> of 2, so that every object is searched even when starting part of the way through.</td>
+</tr>
+<tr>
+<td class="asm-label">Load_Character_FindObject_Loop</td>
+<td class="address-2"><span id="56565"></span>56565</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="56532.html#56589">Load_Character_NextObject</a> if the character isn't holding this object.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56566"></span>56566</td>
+<td class="instruction">CP C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56567"></span>56567</td>
+<td class="instruction">JR NZ,<a href="56532.html#56589">Load_Character_NextObject</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56569"></span>56569</td>
+<td class="instruction">LD (58324),HL</td>
+<td class="comment-1" rowspan="1">Write the object pointer to *<a href="58324.html">HeldObjectPointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56572"></span>56572</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="2">Write the object number to *<a href="58326.html">HeldObject</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56573"></span>56573</td>
+<td class="instruction">LD (58326),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56576"></span>56576</td>
+<td class="instruction">HALT</td>
+<td class="comment-1" rowspan="1">Wait for the next interrupt.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56577"></span>56577</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="2">Stash the object number and the object pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56578"></span>56578</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56579"></span>56579</td>
+<td class="instruction">CALL <a href="56794.html">Clear_Held_Object</a></td>
+<td class="comment-1" rowspan="1">Call <a href="56794.html">Clear_Held_Object</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56582"></span>56582</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Restore the object pointer and the object number from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56583"></span>56583</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56584"></span>56584</td>
+<td class="instruction">CALL <a href="56134.html">Draw_Held_Object</a></td>
+<td class="comment-1" rowspan="1">Call <a href="56134.html">Draw_Held_Object</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56587"></span>56587</td>
+<td class="instruction">JR <a href="56532.html#56619">Load_Character_DisplayContainer</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="56532.html#56619">Load_Character_DisplayContainer</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56589"></span>
+<div class="comments">
+<div class="paragraph">
+Try the next object.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Load_Character_NextObject</td>
+<td class="address-2"><span id="56589"></span>56589</td>
+<td class="instruction">LD A,7</td>
+<td class="comment-1" rowspan="2">Move on to the next object using <a href="55641.html">Add_Offset</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56591"></span>56591</td>
+<td class="instruction">CALL <a href="55641.html">Add_Offset</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56594"></span>56594</td>
+<td class="instruction">INC B</td>
+<td class="comment-1" rowspan="1">Increase the object number by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56595"></span>56595</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="3">Jump back to <a href="56532.html#56565">Load_Character_FindObject_Loop</a> if this isn't the end of the objects.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56596"></span>56596</td>
+<td class="instruction">CP 111</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56598"></span>56598</td>
+<td class="instruction">JR NZ,<a href="56532.html#56565">Load_Character_FindObject_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56600"></span>56600</td>
+<td class="instruction">LD HL,62496</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="62496.html">Objects</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56603"></span>56603</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="1">Set the object number to 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56605"></span>56605</td>
+<td class="instruction">DEC E</td>
+<td class="comment-1" rowspan="1">Decrease the counter by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56606"></span>56606</td>
+<td class="instruction">JR NZ,<a href="56532.html#56565">Load_Character_FindObject_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="56532.html#56565">Load_Character_FindObject_Loop</a> to search from the beginning, but only once.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56608"></span>
+<div class="comments">
+<div class="paragraph">
+The character isn't holding anything.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56608"></span>56608</td>
+<td class="instruction">LD (58324),HL</td>
+<td class="comment-1" rowspan="1">Write <a href="62496.html">Objects</a> to *<a href="58324.html">HeldObjectPointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56611"></span>56611</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="58326.html">HeldObject</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56612"></span>56612</td>
+<td class="instruction">LD (58326),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56615"></span>56615</td>
+<td class="instruction">HALT</td>
+<td class="comment-1" rowspan="1">Wait for the next interrupt.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56616"></span>56616</td>
+<td class="instruction">CALL <a href="56794.html">Clear_Held_Object</a></td>
+<td class="comment-1" rowspan="1">Call <a href="56794.html">Clear_Held_Object</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56619"></span>
+<div class="comments">
+<div class="paragraph">
+Show what is inside the container, if there is one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Load_Character_DisplayContainer</td>
+<td class="address-2"><span id="56619"></span>56619</td>
+<td class="instruction">CALL <a href="56701.html">Display_Container_Object</a></td>
+<td class="comment-1" rowspan="1">Call <a href="56701.html">Display_Container_Object</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56622"></span>56622</td>
+<td class="instruction">LD A,(58341)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="58341.html">PanelUpdateFlag</a> is not 0, as only the objects have changed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56625"></span>56625</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56626"></span>56626</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56627"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the portrait of the current character on the control panel.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56627"></span>56627</td>
+<td class="instruction">LD A,(58342)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="58342.html">CurrentCharacter</a> into <span class="register">D</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56630"></span>56630</td>
+<td class="instruction">LD D,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56631"></span>56631</td>
+<td class="instruction">LD HL,23296</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="23296.html">PortraitsBuffer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56634"></span>56634</td>
+<td class="instruction">LD A,(58330)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="56532.html#56654">Load_Character_FindPortrait</a> if the character is alive.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56637"></span>56637</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56638"></span>56638</td>
+<td class="instruction">JR NZ,<a href="56532.html#56654">Load_Character_FindPortrait</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56640"></span>56640</td>
+<td class="instruction">LD HL,(58317)</td>
+<td class="comment-1" rowspan="2">Fetch the current room from the map using *<a href="58317.html">CurrentMapPointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56643"></span>56643</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56644"></span>56644</td>
+<td class="instruction">LD HL,58528</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="58528.html">Graphics_Cross</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56647"></span>56647</td>
+<td class="instruction">CP 79</td>
+<td class="comment-1" rowspan="2">Jump to <a href="56532.html#56661">Load_Character_DrawPortrait</a> if the character didn't die by leaving the building.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56649"></span>56649</td>
+<td class="instruction">JR NZ,<a href="56532.html#56661">Load_Character_DrawPortrait</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56651"></span>56651</td>
+<td class="instruction">LD HL,59424</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="59424.html">Graphics_DeadPortraits</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56654"></span>
+<div class="comments">
+<div class="paragraph">
+Find the portrait for this character.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Load_Character_FindPortrait</td>
+<td class="address-2"><span id="56654"></span>56654</td>
+<td class="instruction">LD E,0</td>
+<td class="comment-1" rowspan="3">Create an offset from the character number (128 bytes for each) in <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56656"></span>56656</td>
+<td class="instruction">SRL D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56658"></span>56658</td>
+<td class="instruction">RR E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56660"></span>56660</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Add it to the pointer.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56661"></span>
+<div class="comments">
+<div class="paragraph">
+Draw it next to the held object.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Load_Character_DrawPortrait</td>
+<td class="address-2"><span id="56661"></span>56661</td>
+<td class="instruction">LD DE,16470</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at 16470 (screen buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56664"></span>56664</td>
+<td class="instruction">LD BC,8196</td>
+<td class="comment-1" rowspan="1">Set a height of 32 and a width of 4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56667"></span>56667</td>
+<td class="instruction">CALL <a href="56428.html">Draw_Inverted_Graphic</a></td>
+<td class="comment-1" rowspan="1">Call <a href="56428.html">Draw_Inverted_Graphic</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56670"></span>56670</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56525.html">56525</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56532">Map</a></td>
+<td class="next">
+Next: <a href="56671.html">56671</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../../asm/DCD4.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

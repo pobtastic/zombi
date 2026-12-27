@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Routine at DB6C</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Routine at DB6C. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Routine at DB6C" />
+<meta property="og:description" content="Zombi: Routine at DB6C. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/DB6C.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/DB6C.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Routine at DB6C",
+"name": "Zombi: Routine at DB6C",
+"description": "Zombi: Routine at DB6C. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/DB6C.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at DB6C"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/DB6C.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="DB5A.html">DB5A</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#db6c">Map</a></td>
+<td class="next">
+Next: <a href="DBA6.html">DBA6</a>
+</td>
+</tr>
+</table>
+<div class="description">DB6C: Draw Object</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="DB46.html">Draw_Held_Object</a> and <a href="DD7D.html">Display_Container_Object</a>.
+</div>
+<div class="paragraph">
+Draws an object, if it is visible.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Pointer to the object data</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Object</td>
+<td class="address-2"><span id="db6c"></span>DB6C</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the size of the object.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="db6d"></span>DB6D</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="2">Stash the size on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="db6e"></span>DB6E</td>
+<td class="instruction">PUSH AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="db6f"></span>DB6F</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="4">Fetch the offset of the graphic into <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="db70"></span>DB70</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="db71"></span>DB71</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="db72"></span>DB72</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="db73"></span>DB73</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Move on to the position, and stash the offset on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="db74"></span>DB74</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="db75"></span>DB75</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="3">Fetch the horizontal position into <span class="register">E</span> and the vertical position into <span class="register">D</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="db76"></span>DB76</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="db77"></span>DB77</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="db78"></span>DB78</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the flags.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="db79"></span>DB79</td>
+<td class="instruction">BIT 7,(HL)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="DB6C.html#db80">Draw_Object_Visible</a> if bit 7 shows that the object is visible.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="db7b"></span>DB7B</td>
+<td class="instruction">JR NZ,<a href="DB6C.html#db80">Draw_Object_Visible</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="db7d"></span>DB7D</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="2">Remove the offset and the size from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="db7e"></span>DB7E</td>
+<td class="instruction">POP AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="db7f"></span>DB7F</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="db80"></span>
+<div class="comments">
+<div class="paragraph">
+The object can be seen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Object_Visible</td>
+<td class="address-2"><span id="db80"></span>DB80</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="2">Copy the pointer to the flags into <span class="register">IX</span> (using the stack).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="db81"></span>DB81</td>
+<td class="instruction">POP IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="db83"></span>DB83</td>
+<td class="instruction">CALL <a href="D6E7.html">Get_Buffer_Address</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D6E7.html">Get_Buffer_Address</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="db86"></span>DB86</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">Exchange the address to draw to into <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="db87"></span>DB87</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the offset of the graphic from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="db88"></span>DB88</td>
+<td class="instruction">LD BC,$F730</td>
+<td class="comment-1" rowspan="2">Add <a href="F730.html">Graphics_Objects</a> to get the address of the graphic.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="db8b"></span>DB8B</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="db8c"></span>DB8C</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="2">Restore the size from the stack, and keep a copy in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="db8d"></span>DB8D</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="db8e"></span>DB8E</td>
+<td class="instruction">AND %00001111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-3, which is the height in characters.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="db90"></span>DB90</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="4">Multiply it by 08 to get the height in rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="db91"></span>DB91</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="db92"></span>DB92</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="db93"></span>DB93</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="db94"></span>DB94</td>
+<td class="instruction">SRL C</td>
+<td class="comment-1" rowspan="4">Move the width into bits 0-3 of <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="db96"></span>DB96</td>
+<td class="instruction">SRL C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="db98"></span>DB98</td>
+<td class="instruction">SRL C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="db9a"></span>DB9A</td>
+<td class="instruction">SRL C</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="db9c"></span>
+<div class="comments">
+<div class="paragraph">
+Objects which can be picked up are merged with the background, and all of the others replace it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="db9c"></span>DB9C</td>
+<td class="instruction">BIT 6,(IX+$00)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="DC4A.html#dc5e">Draw_Replaced_Graphic</a> if bit 6 of the flags is not set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dba0"></span>DBA0</td>
+<td class="instruction">JP Z,<a href="DC4A.html#dc5e">Draw_Replaced_Graphic</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dba3"></span>DBA3</td>
+<td class="instruction">JP <a href="DC7F.html">Draw_Merged_Graphic</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="DC7F.html">Draw_Merged_Graphic</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="DB5A.html">DB5A</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#db6c">Map</a></td>
+<td class="next">
+Next: <a href="DBA6.html">DBA6</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../dec/asm/56172.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

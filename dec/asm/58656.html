@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Data at 58656</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Data at 58656. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Data at 58656" />
+<meta property="og:description" content="Zombi: Data at 58656. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/58656.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/58656.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Data at 58656",
+"name": "Zombi: Data at 58656",
+"description": "Zombi: Data at 58656. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/58656.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 58656"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/58656.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="58528.html">58528</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#58656">Map</a></td>
+<td class="next">
+Next: <a href="59040.html">59040</a>
+</td>
+</tr>
+</table>
+<div class="description">58656: Graphics: Punk</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Drawn by <a href="56332.html">Draw_Zombie</a> using the mask at <a href="59040.html">Graphics_PunkMask</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Punk</td>
+<td class="address-1"><span id="58656"></span>58656</td>
+<td class="instruction">DEFB 0,0,0,15,0,0,0,0</td>
+<td class="comment-1" rowspan="48"><img alt="punk" src="../../images/udgs/punk.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58664"></span>58664</td>
+<td class="instruction">DEFB 0,0,0,123,224,0,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58672"></span>58672</td>
+<td class="instruction">DEFB 0,0,1,212,248,0,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58680"></span>58680</td>
+<td class="instruction">DEFB 0,0,3,34,60,0,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58688"></span>58688</td>
+<td class="instruction">DEFB 0,0,6,136,190,0,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58696"></span>58696</td>
+<td class="instruction">DEFB 0,0,4,64,94,0,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58704"></span>58704</td>
+<td class="instruction">DEFB 0,0,4,146,30,0,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58712"></span>58712</td>
+<td class="instruction">DEFB 0,0,4,0,14,0,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58720"></span>58720</td>
+<td class="instruction">DEFB 0,0,13,224,127,0,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58728"></span>58728</td>
+<td class="instruction">DEFB 0,0,8,121,255,0,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58736"></span>58736</td>
+<td class="instruction">DEFB 0,0,4,249,254,0,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58744"></span>58744</td>
+<td class="instruction">DEFB 0,0,57,88,175,128,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58752"></span>58752</td>
+<td class="instruction">DEFB 0,0,40,248,255,192,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58760"></span>58760</td>
+<td class="instruction">DEFB 0,0,40,8,31,192,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58768"></span>58768</td>
+<td class="instruction">DEFB 0,0,40,0,7,192,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58776"></span>58776</td>
+<td class="instruction">DEFB 0,0,40,0,31,192,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58784"></span>58784</td>
+<td class="instruction">DEFB 0,0,20,16,223,192,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58792"></span>58792</td>
+<td class="instruction">DEFB 0,0,12,47,207,128,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58800"></span>58800</td>
+<td class="instruction">DEFB 0,0,14,64,127,0,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58808"></span>58808</td>
+<td class="instruction">DEFB 0,0,14,67,239,254,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58816"></span>58816</td>
+<td class="instruction">DEFB 0,0,60,76,239,255,224,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58824"></span>58824</td>
+<td class="instruction">DEFB 0,1,228,31,206,255,248,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58832"></span>58832</td>
+<td class="instruction">DEFB 0,2,140,32,79,31,252,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58840"></span>58840</td>
+<td class="instruction">DEFB 0,30,30,0,31,63,254,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58848"></span>58848</td>
+<td class="instruction">DEFB 0,32,14,0,127,96,15,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58856"></span>58856</td>
+<td class="instruction">DEFB 0,66,79,0,127,64,5,128</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58864"></span>58864</td>
+<td class="instruction">DEFB 0,133,5,199,254,214,39,192</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58872"></span>58872</td>
+<td class="instruction">DEFB 1,40,18,112,252,255,199,192</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58880"></span>58880</td>
+<td class="instruction">DEFB 2,132,1,31,248,255,15,224</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58888"></span>58888</td>
+<td class="instruction">DEFB 4,0,145,224,117,128,13,224</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58896"></span>58896</td>
+<td class="instruction">DEFB 6,168,4,31,129,128,2,112</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58904"></span>58904</td>
+<td class="instruction">DEFB 8,34,16,0,73,174,195,176</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58912"></span>58912</td>
+<td class="instruction">DEFB 25,2,43,36,33,255,131,120</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58920"></span>58920</td>
+<td class="instruction">DEFB 34,145,33,17,17,132,135,120</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58928"></span>58928</td>
+<td class="instruction">DEFB 40,0,128,0,11,139,70,248</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58936"></span>58936</td>
+<td class="instruction">DEFB 98,143,4,74,65,139,67,240</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58944"></span>58944</td>
+<td class="instruction">DEFB 116,95,138,33,41,252,163,240</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58952"></span>58952</td>
+<td class="instruction">DEFB 96,159,32,36,0,255,199,224</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58960"></span>58960</td>
+<td class="instruction">DEFB 100,15,137,0,35,96,7,192</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58968"></span>58968</td>
+<td class="instruction">DEFB 104,255,0,65,8,112,143,128</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58976"></span>58976</td>
+<td class="instruction">DEFB 226,31,132,8,130,62,222,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58984"></span>58984</td>
+<td class="instruction">DEFB 224,175,8,89,8,191,248,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58992"></span>58992</td>
+<td class="instruction">DEFB 244,63,129,69,2,127,224,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59000"></span>59000</td>
+<td class="instruction">DEFB 234,159,192,0,160,7,192,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59008"></span>59008</td>
+<td class="instruction">DEFB 240,63,226,136,4,63,192,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59016"></span>59016</td>
+<td class="instruction">DEFB 244,7,202,35,64,255,192,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59024"></span>59024</td>
+<td class="instruction">DEFB 241,79,224,0,20,31,128,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59032"></span>59032</td>
+<td class="instruction">DEFB 250,63,248,148,11,255,128,0</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="58528.html">58528</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#58656">Map</a></td>
+<td class="next">
+Next: <a href="59040.html">59040</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../../asm/E520.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

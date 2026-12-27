@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Routine at DA9C</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Routine at DA9C. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Routine at DA9C" />
+<meta property="og:description" content="Zombi: Routine at DA9C. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/DA9C.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/DA9C.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Routine at DA9C",
+"name": "Zombi: Routine at DA9C",
+"description": "Zombi: Routine at DA9C. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/DA9C.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at DA9C"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/DA9C.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="DA59.html">DA59</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#da9c">Map</a></td>
+<td class="next">
+Next: <a href="DAC4.html">DAC4</a>
+</td>
+</tr>
+</table>
+<div class="description">DA9C: Update Clock</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="DBA6.html">Handle_Interrupt</a>.
+</div>
+<div class="paragraph">
+Moves the clock on by one interrupt. Does nothing while the game is paused.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Clock</td>
+<td class="address-2"><span id="da9c"></span>DA9C</td>
+<td class="instruction">LD A,($E414)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="E414.html">PausedFlag</a> is not 00, as the game is paused.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="da9f"></span>DA9F</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="daa0"></span>DAA0</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="daa1"></span>DAA1</td>
+<td class="instruction">LD HL,$E3BF</td>
+<td class="comment-1" rowspan="2">Decrease *<a href="E3BF.html">ClockInterrupts</a> by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="daa4"></span>DAA4</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="daa5"></span>DAA5</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if it hasn't reached 00.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="daa6"></span>
+<div class="comments">
+<div class="paragraph">
+This happens on every fourth interrupt.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="daa6"></span>DAA6</td>
+<td class="instruction">LD (HL),$04</td>
+<td class="comment-1" rowspan="1">Write 04 to *<a href="E3BF.html">ClockInterrupts</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="daa8"></span>DAA8</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Decrease *<a href="E3C0.html">ClockTicks</a> by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="daa9"></span>DAA9</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="daaa"></span>DAAA</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if it hasn't reached 00.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="daab"></span>
+<div class="comments">
+<div class="paragraph">
+One minute of game time has passed. This takes just under five seconds.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="daab"></span>DAAB</td>
+<td class="instruction">LD (HL),$3C</td>
+<td class="comment-1" rowspan="1">Write 3C to *<a href="E3C0.html">ClockTicks</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="daad"></span>DAAD</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="5">Add one to *<a href="E3C1.html">ClockMinutes</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="daae"></span>DAAE</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="daaf"></span>DAAF</td>
+<td class="instruction">ADD A,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dab1"></span>DAB1</td>
+<td class="instruction">DAA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dab2"></span>DAB2</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dab3"></span>DAB3</td>
+<td class="instruction">CP $60</td>
+<td class="comment-1" rowspan="2">Return if the minutes are not 60, as the hour hasn't changed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dab5"></span>DAB5</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="dab6"></span>
+<div class="comments">
+<div class="paragraph">
+Start the next hour.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dab6"></span>DAB6</td>
+<td class="instruction">LD (HL),$00</td>
+<td class="comment-1" rowspan="1">Write 00 to *<a href="E3C1.html">ClockMinutes</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dab8"></span>DAB8</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="5">Add one to *<a href="E3C2.html">ClockHours</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dab9"></span>DAB9</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="daba"></span>DABA</td>
+<td class="instruction">ADD A,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dabc"></span>DABC</td>
+<td class="instruction">DAA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dabd"></span>DABD</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dabe"></span>DABE</td>
+<td class="instruction">CP $24</td>
+<td class="comment-1" rowspan="2">Return if the hours are not 24, as it isn't midnight.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dac0"></span>DAC0</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dac1"></span>DAC1</td>
+<td class="instruction">LD (HL),$00</td>
+<td class="comment-1" rowspan="1">Write 00 to *<a href="E3C2.html">ClockHours</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dac3"></span>DAC3</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="DA59.html">DA59</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#da9c">Map</a></td>
+<td class="next">
+Next: <a href="DAC4.html">DAC4</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../dec/asm/55964.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Routine at DCB6</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Routine at DCB6. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Routine at DCB6" />
+<meta property="og:description" content="Zombi: Routine at DCB6. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/DCB6.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/DCB6.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Routine at DCB6",
+"name": "Zombi: Routine at DCB6",
+"description": "Zombi: Routine at DCB6. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/DCB6.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at DCB6"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/DCB6.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="DC9B.html">DC9B</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#dcb6">Map</a></td>
+<td class="next">
+Next: <a href="DCCD.html">DCCD</a>
+</td>
+</tr>
+</table>
+<div class="description">DCB6: Get Character Record</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="D110.html">Reset_Game</a>, <a href="D3FE.html">Update_Characters</a>, <a href="DCCD.html">Save_Character</a> and <a href="DCD4.html">Load_Character</a>.
+</div>
+<div class="paragraph">
+Finds the record of the current character, ready for it to be copied to or from <a href="E3C3.html">CurrentCharacterName</a>.
+</div>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Pointer to the record</td>
+</tr>
+<tr>
+<td class="register">DE</td>
+<td class="register-desc">Pointer to the current character data</td>
+</tr>
+<tr>
+<td class="register">BC</td>
+<td class="register-desc">Length of the record</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Get_Character_Record</td>
+<td class="address-2"><span id="dcb6"></span>DCB6</td>
+<td class="instruction">LD A,($E3E6)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="E3E6.html">CurrentCharacter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dcb9"></span>DCB9</td>
+<td class="instruction">LD HL,$E418</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="E418.html">CharacterRecords</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dcbc"></span>DCBC</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> from the character number.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dcbd"></span>DCBD</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="DCB6.html#dcc6">Get_Character_Record_Return</a> if this is the first character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dcbe"></span>DCBE</td>
+<td class="instruction">JR Z,<a href="DCB6.html#dcc6">Get_Character_Record_Return</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dcc0"></span>DCC0</td>
+<td class="instruction">LD DE,$0022</td>
+<td class="comment-1" rowspan="1">Set the length of each record in <span class="register">DE</span> to 0022.</td>
+</tr>
+<tr>
+<td class="asm-label">Get_Character_Record_Loop</td>
+<td class="address-2"><span id="dcc3"></span>DCC3</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Move on to the next record.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dcc4"></span>DCC4</td>
+<td class="instruction">DJNZ <a href="DCB6.html#dcc3">Get_Character_Record_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="DCB6.html#dcc3">Get_Character_Record_Loop</a> until this is the right record.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="dcc6"></span>
+<div class="comments">
+<div class="paragraph">
+The record has been found.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Get_Character_Record_Return</td>
+<td class="address-2"><span id="dcc6"></span>DCC6</td>
+<td class="instruction">LD DE,$E3C3</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="E3C3.html">CurrentCharacterName</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dcc9"></span>DCC9</td>
+<td class="instruction">LD BC,$0022</td>
+<td class="comment-1" rowspan="1">Set the length in <span class="register">BC</span> to 0022.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dccc"></span>DCCC</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="DC9B.html">DC9B</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#dcb6">Map</a></td>
+<td class="next">
+Next: <a href="DCCD.html">DCCD</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../dec/asm/56502.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

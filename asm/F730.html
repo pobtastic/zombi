@@ -1,0 +1,3767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Data at F730</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Data at F730. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Data at F730" />
+<meta property="og:description" content="Zombi: Data at F730. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/F730.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/F730.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Data at F730",
+"name": "Zombi: Data at F730",
+"description": "Zombi: Data at F730. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/F730.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at F730"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/F730.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="F729.html">F729</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#f730">Map</a></td>
+<td class="next">
+Next: <a href="FDF0.html">FDF0</a>
+</td>
+</tr>
+</table>
+<div class="description">F730: Graphics: Objects</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The graphics for <a href="F420.html">Objects</a>, found by adding an offset to this address.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Objects</td>
+<td class="address-1"><span id="f730"></span>F730</td>
+<td class="instruction">DEFB $06,$FA</td>
+<td class="comment-1" rowspan="32"><img alt="truck-door" src="../images/udgs/truck-door.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f732"></span>F732</td>
+<td class="instruction">DEFB $06,$8A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f734"></span>F734</td>
+<td class="instruction">DEFB $66,$8A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f736"></span>F736</td>
+<td class="instruction">DEFB $D6,$AB</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f738"></span>F738</td>
+<td class="instruction">DEFB $96,$85</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f73a"></span>F73A</td>
+<td class="instruction">DEFB $D6,$85</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f73c"></span>F73C</td>
+<td class="instruction">DEFB $96,$85</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f73e"></span>F73E</td>
+<td class="instruction">DEFB $D6,$95</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f740"></span>F740</td>
+<td class="instruction">DEFB $8E,$A3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f742"></span>F742</td>
+<td class="instruction">DEFB $CE,$82</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f744"></span>F744</td>
+<td class="instruction">DEFB $8B,$7E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f746"></span>F746</td>
+<td class="instruction">DEFB $CB,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f748"></span>F748</td>
+<td class="instruction">DEFB $8B,$38</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f74a"></span>F74A</td>
+<td class="instruction">DEFB $C7,$50</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f74c"></span>F74C</td>
+<td class="instruction">DEFB $83,$20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f74e"></span>F74E</td>
+<td class="instruction">DEFB $C3,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f750"></span>F750</td>
+<td class="instruction">DEFB $A3,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f752"></span>F752</td>
+<td class="instruction">DEFB $D7,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f754"></span>F754</td>
+<td class="instruction">DEFB $7F,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f756"></span>F756</td>
+<td class="instruction">DEFB $EF,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f758"></span>F758</td>
+<td class="instruction">DEFB $57,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f75a"></span>F75A</td>
+<td class="instruction">DEFB $FF,$07</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f75c"></span>F75C</td>
+<td class="instruction">DEFB $0B,$FA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f75e"></span>F75E</td>
+<td class="instruction">DEFB $FF,$FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f760"></span>F760</td>
+<td class="instruction">DEFB $00,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f762"></span>F762</td>
+<td class="instruction">DEFB $FF,$FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f764"></span>F764</td>
+<td class="instruction">DEFB $AA,$AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f766"></span>F766</td>
+<td class="instruction">DEFB $00,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f768"></span>F768</td>
+<td class="instruction">DEFB $FF,$FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f76a"></span>F76A</td>
+<td class="instruction">DEFB $55,$55</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f76c"></span>F76C</td>
+<td class="instruction">DEFB $AA,$AA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f76e"></span>F76E</td>
+<td class="instruction">DEFB $01,$55</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f770"></span>F770</td>
+<td class="instruction">DEFB $4C,$00</td>
+<td class="comment-1" rowspan="32"><img alt="helicopter-door" src="../images/udgs/helicopter-door.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f772"></span>F772</td>
+<td class="instruction">DEFB $9A,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f774"></span>F774</td>
+<td class="instruction">DEFB $1D,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f776"></span>F776</td>
+<td class="instruction">DEFB $FF,$D0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f778"></span>F778</td>
+<td class="instruction">DEFB $01,$FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f77a"></span>F77A</td>
+<td class="instruction">DEFB $FF,$FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f77c"></span>F77C</td>
+<td class="instruction">DEFB $0F,$04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f77e"></span>F77E</td>
+<td class="instruction">DEFB $EB,$77</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f780"></span>F780</td>
+<td class="instruction">DEFB $2D,$56</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f782"></span>F782</td>
+<td class="instruction">DEFB $2B,$55</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f784"></span>F784</td>
+<td class="instruction">DEFB $2D,$4B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f786"></span>F786</td>
+<td class="instruction">DEFB $2B,$4B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f788"></span>F788</td>
+<td class="instruction">DEFB $2D,$4B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f78a"></span>F78A</td>
+<td class="instruction">DEFB $2B,$4B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f78c"></span>F78C</td>
+<td class="instruction">DEFB $2E,$8A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f78e"></span>F78E</td>
+<td class="instruction">DEFB $2A,$AA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f790"></span>F790</td>
+<td class="instruction">DEFB $4E,$8A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f792"></span>F792</td>
+<td class="instruction">DEFB $4A,$8A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f794"></span>F794</td>
+<td class="instruction">DEFB $5E,$8A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f796"></span>F796</td>
+<td class="instruction">DEFB $5A,$8A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f798"></span>F798</td>
+<td class="instruction">DEFB $56,$AA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f79a"></span>F79A</td>
+<td class="instruction">DEFB $5A,$97</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f79c"></span>F79C</td>
+<td class="instruction">DEFB $56,$97</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f79e"></span>F79E</td>
+<td class="instruction">DEFB $5A,$AA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7a0"></span>F7A0</td>
+<td class="instruction">DEFB $D6,$D5</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7a2"></span>F7A2</td>
+<td class="instruction">DEFB $5A,$1A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7a4"></span>F7A4</td>
+<td class="instruction">DEFB $AF,$F4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7a6"></span>F7A6</td>
+<td class="instruction">DEFB $55,$E8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7a8"></span>F7A8</td>
+<td class="instruction">DEFB $0A,$BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7aa"></span>F7AA</td>
+<td class="instruction">DEFB $81,$57</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7ac"></span>F7AC</td>
+<td class="instruction">DEFB $70,$0A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7ae"></span>F7AE</td>
+<td class="instruction">DEFB $1F,$E1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7b0"></span>F7B0</td>
+<td class="instruction">DEFB $00,$D5</td>
+<td class="comment-1" rowspan="16"><img alt="fuel-cap" src="../images/udgs/fuel-cap.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7b2"></span>F7B2</td>
+<td class="instruction">DEFB $03,$AA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7b4"></span>F7B4</td>
+<td class="instruction">DEFB $05,$55</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7b6"></span>F7B6</td>
+<td class="instruction">DEFB $0A,$AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7b8"></span>F7B8</td>
+<td class="instruction">DEFB $15,$78</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7ba"></span>F7BA</td>
+<td class="instruction">DEFB $EF,$81</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7bc"></span>F7BC</td>
+<td class="instruction">DEFB $38,$1E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7be"></span>F7BE</td>
+<td class="instruction">DEFB $00,$21</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7c0"></span>F7C0</td>
+<td class="instruction">DEFB $2C,$5E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7c2"></span>F7C2</td>
+<td class="instruction">DEFB $5A,$50</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7c4"></span>F7C4</td>
+<td class="instruction">DEFB $D6,$A0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7c6"></span>F7C6</td>
+<td class="instruction">DEFB $DA,$A6</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7c8"></span>F7C8</td>
+<td class="instruction">DEFB $EC,$A6</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7ca"></span>F7CA</td>
+<td class="instruction">DEFB $10,$AE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7cc"></span>F7CC</td>
+<td class="instruction">DEFB $C8,$AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7ce"></span>F7CE</td>
+<td class="instruction">DEFB $46,$EF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7d0"></span>F7D0</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="32"><img alt="restaurant-window" src="../images/udgs/restaurant-window.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7d2"></span>F7D2</td>
+<td class="instruction">DEFB $0F,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7d4"></span>F7D4</td>
+<td class="instruction">DEFB $71,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7d6"></span>F7D6</td>
+<td class="instruction">DEFB $4D,$FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7d8"></span>F7D8</td>
+<td class="instruction">DEFB $55,$FD</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7da"></span>F7DA</td>
+<td class="instruction">DEFB $55,$91</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7dc"></span>F7DC</td>
+<td class="instruction">DEFB $55,$91</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7de"></span>F7DE</td>
+<td class="instruction">DEFB $55,$91</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7e0"></span>F7E0</td>
+<td class="instruction">DEFB $55,$91</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7e2"></span>F7E2</td>
+<td class="instruction">DEFB $55,$91</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7e4"></span>F7E4</td>
+<td class="instruction">DEFB $55,$91</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7e6"></span>F7E6</td>
+<td class="instruction">DEFB $55,$91</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7e8"></span>F7E8</td>
+<td class="instruction">DEFB $55,$91</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7ea"></span>F7EA</td>
+<td class="instruction">DEFB $55,$91</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7ec"></span>F7EC</td>
+<td class="instruction">DEFB $55,$91</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7ee"></span>F7EE</td>
+<td class="instruction">DEFB $57,$91</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7f0"></span>F7F0</td>
+<td class="instruction">DEFB $59,$D1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7f2"></span>F7F2</td>
+<td class="instruction">DEFB $55,$F1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7f4"></span>F7F4</td>
+<td class="instruction">DEFB $55,$91</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7f6"></span>F7F6</td>
+<td class="instruction">DEFB $57,$91</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7f8"></span>F7F8</td>
+<td class="instruction">DEFB $55,$91</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7fa"></span>F7FA</td>
+<td class="instruction">DEFB $55,$91</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7fc"></span>F7FC</td>
+<td class="instruction">DEFB $55,$91</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7fe"></span>F7FE</td>
+<td class="instruction">DEFB $55,$91</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f800"></span>F800</td>
+<td class="instruction">DEFB $55,$91</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f802"></span>F802</td>
+<td class="instruction">DEFB $55,$91</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f804"></span>F804</td>
+<td class="instruction">DEFB $55,$FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f806"></span>F806</td>
+<td class="instruction">DEFB $55,$8F</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f808"></span>F808</td>
+<td class="instruction">DEFB $55,$F0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f80a"></span>F80A</td>
+<td class="instruction">DEFB $4D,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f80c"></span>F80C</td>
+<td class="instruction">DEFB $71,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f80e"></span>F80E</td>
+<td class="instruction">DEFB $0F,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f810"></span>F810</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="32"><img alt="hardware-window" src="../images/udgs/hardware-window.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f812"></span>F812</td>
+<td class="instruction">DEFB $01,$F0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f814"></span>F814</td>
+<td class="instruction">DEFB $FF,$FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f816"></span>F816</td>
+<td class="instruction">DEFB $85,$CF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f818"></span>F818</td>
+<td class="instruction">DEFB $85,$E3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f81a"></span>F81A</td>
+<td class="instruction">DEFB $85,$C3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f81c"></span>F81C</td>
+<td class="instruction">DEFB $85,$C3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f81e"></span>F81E</td>
+<td class="instruction">DEFB $85,$C3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f820"></span>F820</td>
+<td class="instruction">DEFB $85,$C3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f822"></span>F822</td>
+<td class="instruction">DEFB $85,$CB</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f824"></span>F824</td>
+<td class="instruction">DEFB $85,$D3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f826"></span>F826</td>
+<td class="instruction">DEFB $85,$E3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f828"></span>F828</td>
+<td class="instruction">DEFB $85,$C3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f82a"></span>F82A</td>
+<td class="instruction">DEFB $85,$E3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f82c"></span>F82C</td>
+<td class="instruction">DEFB $85,$93</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f82e"></span>F82E</td>
+<td class="instruction">DEFB $85,$A3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f830"></span>F830</td>
+<td class="instruction">DEFB $87,$A3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f832"></span>F832</td>
+<td class="instruction">DEFB $85,$BB</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f834"></span>F834</td>
+<td class="instruction">DEFB $85,$A3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f836"></span>F836</td>
+<td class="instruction">DEFB $85,$CB</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f838"></span>F838</td>
+<td class="instruction">DEFB $85,$D3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f83a"></span>F83A</td>
+<td class="instruction">DEFB $85,$E3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f83c"></span>F83C</td>
+<td class="instruction">DEFB $85,$C3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f83e"></span>F83E</td>
+<td class="instruction">DEFB $85,$C3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f840"></span>F840</td>
+<td class="instruction">DEFB $85,$CB</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f842"></span>F842</td>
+<td class="instruction">DEFB $85,$D3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f844"></span>F844</td>
+<td class="instruction">DEFB $FF,$E3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f846"></span>F846</td>
+<td class="instruction">DEFB $E1,$C3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f848"></span>F848</td>
+<td class="instruction">DEFB $1F,$C3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f84a"></span>F84A</td>
+<td class="instruction">DEFB $01,$CF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f84c"></span>F84C</td>
+<td class="instruction">DEFB $21,$FE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f84e"></span>F84E</td>
+<td class="instruction">DEFB $C0,$F0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f850"></span>F850</td>
+<td class="instruction">DEFB $3F,$FD</td>
+<td class="comment-1" rowspan="16"><img alt="fuse-box" src="../images/udgs/fuse-box.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f852"></span>F852</td>
+<td class="instruction">DEFB $5F,$FE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f854"></span>F854</td>
+<td class="instruction">DEFB $50,$0D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f856"></span>F856</td>
+<td class="instruction">DEFB $56,$E9</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f858"></span>F858</td>
+<td class="instruction">DEFB $56,$A9</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f85a"></span>F85A</td>
+<td class="instruction">DEFB $50,$A9</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f85c"></span>F85C</td>
+<td class="instruction">DEFB $56,$E9</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f85e"></span>F85E</td>
+<td class="instruction">DEFB $56,$E9</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f860"></span>F860</td>
+<td class="instruction">DEFB $50,$E9</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f862"></span>F862</td>
+<td class="instruction">DEFB $50,$09</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f864"></span>F864</td>
+<td class="instruction">DEFB $57,$E9</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f866"></span>F866</td>
+<td class="instruction">DEFB $52,$C9</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f868"></span>F868</td>
+<td class="instruction">DEFB $50,$0F</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f86a"></span>F86A</td>
+<td class="instruction">DEFB $5F,$FE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f86c"></span>F86C</td>
+<td class="instruction">DEFB $3F,$FD</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f86e"></span>F86E</td>
+<td class="instruction">DEFB $07,$A0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f870"></span>F870</td>
+<td class="instruction">DEFB $EE,$BB</td>
+<td class="comment-1" rowspan="16"><img alt="medicine-cabinet" src="../images/udgs/medicine-cabinet.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f872"></span>F872</td>
+<td class="instruction">DEFB $EE,$BB</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f874"></span>F874</td>
+<td class="instruction">DEFB $28,$A8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f876"></span>F876</td>
+<td class="instruction">DEFB $FF,$FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f878"></span>F878</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f87a"></span>F87A</td>
+<td class="instruction">DEFB $01,$E0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f87c"></span>F87C</td>
+<td class="instruction">DEFB $3E,$3F</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f87e"></span>F87E</td>
+<td class="instruction">DEFB $30,$23</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f880"></span>F880</td>
+<td class="instruction">DEFB $30,$23</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f882"></span>F882</td>
+<td class="instruction">DEFB $31,$A3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f884"></span>F884</td>
+<td class="instruction">DEFB $31,$63</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f886"></span>F886</td>
+<td class="instruction">DEFB $31,$A3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f888"></span>F888</td>
+<td class="instruction">DEFB $30,$23</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f88a"></span>F88A</td>
+<td class="instruction">DEFB $30,$23</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f88c"></span>F88C</td>
+<td class="instruction">DEFB $30,$3F</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f88e"></span>F88E</td>
+<td class="instruction">DEFB $3E,$3F</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f890"></span>F890</td>
+<td class="instruction">DEFB $3B,$FF</td>
+<td class="comment-1" rowspan="32"><img alt="cupboard" src="../images/udgs/cupboard.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f892"></span>F892</td>
+<td class="instruction">DEFB $CD,$59</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f894"></span>F894</td>
+<td class="instruction">DEFB $8B,$B1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f896"></span>F896</td>
+<td class="instruction">DEFB $8D,$51</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f898"></span>F898</td>
+<td class="instruction">DEFB $8A,$11</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f89a"></span>F89A</td>
+<td class="instruction">DEFB $8F,$11</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f89c"></span>F89C</td>
+<td class="instruction">DEFB $8A,$11</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f89e"></span>F89E</td>
+<td class="instruction">DEFB $8D,$11</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8a0"></span>F8A0</td>
+<td class="instruction">DEFB $8A,$11</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8a2"></span>F8A2</td>
+<td class="instruction">DEFB $8C,$11</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8a4"></span>F8A4</td>
+<td class="instruction">DEFB $8A,$11</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8a6"></span>F8A6</td>
+<td class="instruction">DEFB $8C,$11</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8a8"></span>F8A8</td>
+<td class="instruction">DEFB $9A,$11</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8aa"></span>F8AA</td>
+<td class="instruction">DEFB $8C,$13</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8ac"></span>F8AC</td>
+<td class="instruction">DEFB $9A,$11</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8ae"></span>F8AE</td>
+<td class="instruction">DEFB $9C,$11</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8b0"></span>F8B0</td>
+<td class="instruction">DEFB $9A,$11</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8b2"></span>F8B2</td>
+<td class="instruction">DEFB $8C,$11</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8b4"></span>F8B4</td>
+<td class="instruction">DEFB $8A,$11</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8b6"></span>F8B6</td>
+<td class="instruction">DEFB $8C,$11</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8b8"></span>F8B8</td>
+<td class="instruction">DEFB $8A,$11</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8ba"></span>F8BA</td>
+<td class="instruction">DEFB $8C,$11</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8bc"></span>F8BC</td>
+<td class="instruction">DEFB $8A,$11</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8be"></span>F8BE</td>
+<td class="instruction">DEFB $8C,$11</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8c0"></span>F8C0</td>
+<td class="instruction">DEFB $8A,$11</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8c2"></span>F8C2</td>
+<td class="instruction">DEFB $8F,$F9</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8c4"></span>F8C4</td>
+<td class="instruction">DEFB $8C,$6F</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8c6"></span>F8C6</td>
+<td class="instruction">DEFB $89,$96</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8c8"></span>F8C8</td>
+<td class="instruction">DEFB $8E,$7F</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8ca"></span>F8CA</td>
+<td class="instruction">DEFB $89,$94</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8cc"></span>F8CC</td>
+<td class="instruction">DEFB $FE,$54</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8ce"></span>F8CE</td>
+<td class="instruction">DEFB $1A,$94</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8d0"></span>F8D0</td>
+<td class="instruction">DEFB $7F,$FE</td>
+<td class="comment-1" rowspan="16"><img alt="tool-drawer" src="../images/udgs/tool-drawer.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8d2"></span>F8D2</td>
+<td class="instruction">DEFB $47,$F1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8d4"></span>F8D4</td>
+<td class="instruction">DEFB $58,$3F</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8d6"></span>F8D6</td>
+<td class="instruction">DEFB $57,$C1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8d8"></span>F8D8</td>
+<td class="instruction">DEFB $51,$FE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8da"></span>F8DA</td>
+<td class="instruction">DEFB $54,$F2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8dc"></span>F8DC</td>
+<td class="instruction">DEFB $D0,$E2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8de"></span>F8DE</td>
+<td class="instruction">DEFB $48,$E2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8e0"></span>F8E0</td>
+<td class="instruction">DEFB $33,$EA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8e2"></span>F8E2</td>
+<td class="instruction">DEFB $8C,$E2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8e4"></span>F8E4</td>
+<td class="instruction">DEFB $C3,$22</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8e6"></span>F8E6</td>
+<td class="instruction">DEFB $F0,$CE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8e8"></span>F8E8</td>
+<td class="instruction">DEFB $BC,$32</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8ea"></span>F8EA</td>
+<td class="instruction">DEFB $0E,$0C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8ec"></span>F8EC</td>
+<td class="instruction">DEFB $03,$83</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8ee"></span>F8EE</td>
+<td class="instruction">DEFB $01,$E0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8f0"></span>F8F0</td>
+<td class="instruction">DEFB $00,$00,$00,$00</td>
+<td class="comment-1" rowspan="16"><img alt="rifle" src="../images/udgs/rifle.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8f4"></span>F8F4</td>
+<td class="instruction">DEFB $00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8f8"></span>F8F8</td>
+<td class="instruction">DEFB $00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f8fc"></span>F8FC</td>
+<td class="instruction">DEFB $00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f900"></span>F900</td>
+<td class="instruction">DEFB $00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f904"></span>F904</td>
+<td class="instruction">DEFB $00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f908"></span>F908</td>
+<td class="instruction">DEFB $00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f90c"></span>F90C</td>
+<td class="instruction">DEFB $00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f910"></span>F910</td>
+<td class="instruction">DEFB $00,$00,$18,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f914"></span>F914</td>
+<td class="instruction">DEFB $40,$FF,$FC,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f918"></span>F918</td>
+<td class="instruction">DEFB $FF,$AA,$AF,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f91c"></span>F91C</td>
+<td class="instruction">DEFB $00,$FF,$FF,$E0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f920"></span>F920</td>
+<td class="instruction">DEFB $00,$03,$FF,$EA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f924"></span>F924</td>
+<td class="instruction">DEFB $00,$00,$13,$FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f928"></span>F928</td>
+<td class="instruction">DEFB $00,$00,$00,$F5</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f92c"></span>F92C</td>
+<td class="instruction">DEFB $00,$00,$00,$1F</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f930"></span>F930</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="16"><img alt="pistol" src="../images/udgs/pistol.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f932"></span>F932</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f934"></span>F934</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f936"></span>F936</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f938"></span>F938</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f93a"></span>F93A</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f93c"></span>F93C</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f93e"></span>F93E</td>
+<td class="instruction">DEFB $00,$04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f940"></span>F940</td>
+<td class="instruction">DEFB $FD,$E8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f942"></span>F942</td>
+<td class="instruction">DEFB $03,$B0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f944"></span>F944</td>
+<td class="instruction">DEFB $01,$70</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f946"></span>F946</td>
+<td class="instruction">DEFB $01,$B8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f948"></span>F948</td>
+<td class="instruction">DEFB $00,$38</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f94a"></span>F94A</td>
+<td class="instruction">DEFB $00,$1C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f94c"></span>F94C</td>
+<td class="instruction">DEFB $00,$1C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f94e"></span>F94E</td>
+<td class="instruction">DEFB $00,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f950"></span>F950</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="16"><img alt="revolver" src="../images/udgs/revolver.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f952"></span>F952</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f954"></span>F954</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f956"></span>F956</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f958"></span>F958</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f95a"></span>F95A</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f95c"></span>F95C</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f95e"></span>F95E</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f960"></span>F960</td>
+<td class="instruction">DEFB $83,$F8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f962"></span>F962</td>
+<td class="instruction">DEFB $FC,$0C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f964"></span>F964</td>
+<td class="instruction">DEFB $07,$FC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f966"></span>F966</td>
+<td class="instruction">DEFB $02,$78</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f968"></span>F968</td>
+<td class="instruction">DEFB $01,$D4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f96a"></span>F96A</td>
+<td class="instruction">DEFB $00,$2C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f96c"></span>F96C</td>
+<td class="instruction">DEFB $00,$14</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f96e"></span>F96E</td>
+<td class="instruction">DEFB $00,$18</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f970"></span>F970</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="16"><img alt="torch" src="../images/udgs/torch.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f972"></span>F972</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f974"></span>F974</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f976"></span>F976</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f978"></span>F978</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f97a"></span>F97A</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f97c"></span>F97C</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f97e"></span>F97E</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f980"></span>F980</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f982"></span>F982</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f984"></span>F984</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f986"></span>F986</td>
+<td class="instruction">DEFB $00,$06</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f988"></span>F988</td>
+<td class="instruction">DEFB $7F,$FA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f98a"></span>F98A</td>
+<td class="instruction">DEFB $7E,$BA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f98c"></span>F98C</td>
+<td class="instruction">DEFB $7F,$FA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f98e"></span>F98E</td>
+<td class="instruction">DEFB $00,$06</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f990"></span>F990</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="16"><img alt="hammer" src="../images/udgs/hammer.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f992"></span>F992</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f994"></span>F994</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f996"></span>F996</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f998"></span>F998</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f99a"></span>F99A</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f99c"></span>F99C</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f99e"></span>F99E</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f9a0"></span>F9A0</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f9a2"></span>F9A2</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f9a4"></span>F9A4</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f9a6"></span>F9A6</td>
+<td class="instruction">DEFB $20,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f9a8"></span>F9A8</td>
+<td class="instruction">DEFB $60,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f9aa"></span>F9AA</td>
+<td class="instruction">DEFB $FF,$FC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f9ac"></span>F9AC</td>
+<td class="instruction">DEFB $E0,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f9ae"></span>F9AE</td>
+<td class="instruction">DEFB $E0,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f9b0"></span>F9B0</td>
+<td class="instruction">DEFB $00,$00,$00,$00</td>
+<td class="comment-1" rowspan="16"><img alt="sledgehammer" src="../images/udgs/sledgehammer.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f9b4"></span>F9B4</td>
+<td class="instruction">DEFB $00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f9b8"></span>F9B8</td>
+<td class="instruction">DEFB $00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f9bc"></span>F9BC</td>
+<td class="instruction">DEFB $00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f9c0"></span>F9C0</td>
+<td class="instruction">DEFB $00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f9c4"></span>F9C4</td>
+<td class="instruction">DEFB $00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f9c8"></span>F9C8</td>
+<td class="instruction">DEFB $00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f9cc"></span>F9CC</td>
+<td class="instruction">DEFB $00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f9d0"></span>F9D0</td>
+<td class="instruction">DEFB $00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f9d4"></span>F9D4</td>
+<td class="instruction">DEFB $3C,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f9d8"></span>F9D8</td>
+<td class="instruction">DEFB $FB,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f9dc"></span>F9DC</td>
+<td class="instruction">DEFB $7E,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f9e0"></span>F9E0</td>
+<td class="instruction">DEFB $3C,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f9e4"></span>F9E4</td>
+<td class="instruction">DEFB $7F,$FF,$FF,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f9e8"></span>F9E8</td>
+<td class="instruction">DEFB $3C,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f9ec"></span>F9EC</td>
+<td class="instruction">DEFB $00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f9f0"></span>F9F0</td>
+<td class="instruction">DEFB $00,$C0,$00,$00</td>
+<td class="comment-1" rowspan="16"><img alt="shopping-trolley" src="../images/udgs/shopping-trolley.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f9f4"></span>F9F4</td>
+<td class="instruction">DEFB $01,$A0,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f9f8"></span>F9F8</td>
+<td class="instruction">DEFB $03,$1F,$FF,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f9fc"></span>F9FC</td>
+<td class="instruction">DEFB $00,$B5,$55,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa00"></span>FA00</td>
+<td class="instruction">DEFB $00,$7F,$FF,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa04"></span>FA04</td>
+<td class="instruction">DEFB $00,$55,$56,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa08"></span>FA08</td>
+<td class="instruction">DEFB $00,$6A,$AB,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa0c"></span>FA0C</td>
+<td class="instruction">DEFB $00,$55,$56,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa10"></span>FA10</td>
+<td class="instruction">DEFB $00,$6A,$AB,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa14"></span>FA14</td>
+<td class="instruction">DEFB $00,$55,$7E,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa18"></span>FA18</td>
+<td class="instruction">DEFB $00,$7F,$83,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa1c"></span>FA1C</td>
+<td class="instruction">DEFB $00,$4E,$03,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa20"></span>FA20</td>
+<td class="instruction">DEFB $00,$7F,$FE,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa24"></span>FA24</td>
+<td class="instruction">DEFB $00,$20,$02,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa28"></span>FA28</td>
+<td class="instruction">DEFB $00,$70,$07,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa2c"></span>FA2C</td>
+<td class="instruction">DEFB $00,$20,$02,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa30"></span>FA30</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="16"><img alt="walkie-talkie" src="../images/udgs/walkie-talkie.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa32"></span>FA32</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa34"></span>FA34</td>
+<td class="instruction">DEFB $04,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa36"></span>FA36</td>
+<td class="instruction">DEFB $04,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa38"></span>FA38</td>
+<td class="instruction">DEFB $04,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa3a"></span>FA3A</td>
+<td class="instruction">DEFB $04,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa3c"></span>FA3C</td>
+<td class="instruction">DEFB $04,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa3e"></span>FA3E</td>
+<td class="instruction">DEFB $1F,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa40"></span>FA40</td>
+<td class="instruction">DEFB $1A,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa42"></span>FA42</td>
+<td class="instruction">DEFB $15,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa44"></span>FA44</td>
+<td class="instruction">DEFB $1F,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa46"></span>FA46</td>
+<td class="instruction">DEFB $10,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa48"></span>FA48</td>
+<td class="instruction">DEFB $16,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa4a"></span>FA4A</td>
+<td class="instruction">DEFB $16,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa4c"></span>FA4C</td>
+<td class="instruction">DEFB $10,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa4e"></span>FA4E</td>
+<td class="instruction">DEFB $1F,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa50"></span>FA50</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="16"><img alt="video-cassette" src="../images/udgs/video-cassette.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa52"></span>FA52</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa54"></span>FA54</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa56"></span>FA56</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa58"></span>FA58</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa5a"></span>FA5A</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa5c"></span>FA5C</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa5e"></span>FA5E</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa60"></span>FA60</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa62"></span>FA62</td>
+<td class="instruction">DEFB $FF,$F8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa64"></span>FA64</td>
+<td class="instruction">DEFB $EF,$B8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa66"></span>FA66</td>
+<td class="instruction">DEFB $D7,$58</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa68"></span>FA68</td>
+<td class="instruction">DEFB $EF,$B8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa6a"></span>FA6A</td>
+<td class="instruction">DEFB $FF,$F8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa6c"></span>FA6C</td>
+<td class="instruction">DEFB $80,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa6e"></span>FA6E</td>
+<td class="instruction">DEFB $FF,$F8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa70"></span>FA70</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="16"><img alt="hose" src="../images/udgs/hose.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa72"></span>FA72</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa74"></span>FA74</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa76"></span>FA76</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa78"></span>FA78</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa7a"></span>FA7A</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa7c"></span>FA7C</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa7e"></span>FA7E</td>
+<td class="instruction">DEFB $03,$E0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa80"></span>FA80</td>
+<td class="instruction">DEFB $3C,$18</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa82"></span>FA82</td>
+<td class="instruction">DEFB $53,$E4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa84"></span>FA84</td>
+<td class="instruction">DEFB $2E,$18</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa86"></span>FA86</td>
+<td class="instruction">DEFB $6F,$E4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa88"></span>FA88</td>
+<td class="instruction">DEFB $58,$18</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa8a"></span>FA8A</td>
+<td class="instruction">DEFB $5F,$E4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa8c"></span>FA8C</td>
+<td class="instruction">DEFB $B8,$18</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa8e"></span>FA8E</td>
+<td class="instruction">DEFB $EF,$E0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa90"></span>FA90</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="16"><img alt="gloves" src="../images/udgs/gloves.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa92"></span>FA92</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa94"></span>FA94</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa96"></span>FA96</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa98"></span>FA98</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa9a"></span>FA9A</td>
+<td class="instruction">DEFB $06,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa9c"></span>FA9C</td>
+<td class="instruction">DEFB $07,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa9e"></span>FA9E</td>
+<td class="instruction">DEFB $03,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="faa0"></span>FAA0</td>
+<td class="instruction">DEFB $7B,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="faa2"></span>FAA2</td>
+<td class="instruction">DEFB $86,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="faa4"></span>FAA4</td>
+<td class="instruction">DEFB $FF,$EB</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="faa6"></span>FAA6</td>
+<td class="instruction">DEFB $82,$FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="faa8"></span>FAA8</td>
+<td class="instruction">DEFB $FF,$FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="faaa"></span>FAAA</td>
+<td class="instruction">DEFB $82,$FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="faac"></span>FAAC</td>
+<td class="instruction">DEFB $7F,$B7</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="faae"></span>FAAE</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fab0"></span>FAB0</td>
+<td class="instruction">DEFB $1F,$00</td>
+<td class="comment-1" rowspan="16"><img alt="jerry-can" src="../images/udgs/jerry-can.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fab2"></span>FAB2</td>
+<td class="instruction">DEFB $20,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fab4"></span>FAB4</td>
+<td class="instruction">DEFB $7F,$EC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fab6"></span>FAB6</td>
+<td class="instruction">DEFB $BF,$F6</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fab8"></span>FAB8</td>
+<td class="instruction">DEFB $B7,$F8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="faba"></span>FABA</td>
+<td class="instruction">DEFB $BB,$EC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fabc"></span>FABC</td>
+<td class="instruction">DEFB $BD,$DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fabe"></span>FABE</td>
+<td class="instruction">DEFB $BE,$BE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fac0"></span>FAC0</td>
+<td class="instruction">DEFB $BF,$FE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fac2"></span>FAC2</td>
+<td class="instruction">DEFB $BF,$FE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fac4"></span>FAC4</td>
+<td class="instruction">DEFB $BD,$DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fac6"></span>FAC6</td>
+<td class="instruction">DEFB $BB,$EE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fac8"></span>FAC8</td>
+<td class="instruction">DEFB $B7,$F6</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="faca"></span>FACA</td>
+<td class="instruction">DEFB $AF,$FA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="facc"></span>FACC</td>
+<td class="instruction">DEFB $7F,$FC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="face"></span>FACE</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fad0"></span>FAD0</td>
+<td class="instruction">DEFB $01,$FF,$FF,$F8</td>
+<td class="comment-1" rowspan="16"><img alt="cage-trolley" src="../images/udgs/cage-trolley.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fad4"></span>FAD4</td>
+<td class="instruction">DEFB $02,$00,$00,$18</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fad8"></span>FAD8</td>
+<td class="instruction">DEFB $06,$00,$00,$38</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fadc"></span>FADC</td>
+<td class="instruction">DEFB $05,$FF,$FF,$E8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fae0"></span>FAE0</td>
+<td class="instruction">DEFB $05,$FF,$FF,$B8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fae4"></span>FAE4</td>
+<td class="instruction">DEFB $05,$7F,$FE,$B8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fae8"></span>FAE8</td>
+<td class="instruction">DEFB $05,$FF,$FF,$B8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="faec"></span>FAEC</td>
+<td class="instruction">DEFB $05,$FF,$FF,$B8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="faf0"></span>FAF0</td>
+<td class="instruction">DEFB $05,$7F,$FE,$B8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="faf4"></span>FAF4</td>
+<td class="instruction">DEFB $05,$FF,$FF,$B8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="faf8"></span>FAF8</td>
+<td class="instruction">DEFB $04,$00,$00,$30</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fafc"></span>FAFC</td>
+<td class="instruction">DEFB $07,$FF,$FF,$E8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb00"></span>FB00</td>
+<td class="instruction">DEFB $01,$20,$00,$90</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb04"></span>FB04</td>
+<td class="instruction">DEFB $02,$80,$01,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb08"></span>FB08</td>
+<td class="instruction">DEFB $01,$00,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb0c"></span>FB0C</td>
+<td class="instruction">DEFB $00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb10"></span>FB10</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="16"><img alt="first-aid-kit" src="../images/udgs/first-aid-kit.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb12"></span>FB12</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb14"></span>FB14</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb16"></span>FB16</td>
+<td class="instruction">DEFB $0F,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb18"></span>FB18</td>
+<td class="instruction">DEFB $10,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb1a"></span>FB1A</td>
+<td class="instruction">DEFB $6F,$BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb1c"></span>FB1C</td>
+<td class="instruction">DEFB $FF,$F4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb1e"></span>FB1E</td>
+<td class="instruction">DEFB $FF,$F4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb20"></span>FB20</td>
+<td class="instruction">DEFB $F9,$F4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb22"></span>FB22</td>
+<td class="instruction">DEFB $F9,$F4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb24"></span>FB24</td>
+<td class="instruction">DEFB $E0,$74</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb26"></span>FB26</td>
+<td class="instruction">DEFB $E0,$74</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb28"></span>FB28</td>
+<td class="instruction">DEFB $F9,$F4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb2a"></span>FB2A</td>
+<td class="instruction">DEFB $F9,$F4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb2c"></span>FB2C</td>
+<td class="instruction">DEFB $FF,$F4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb2e"></span>FB2E</td>
+<td class="instruction">DEFB $FF,$F8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb30"></span>FB30</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="16"><img alt="fuse" src="../images/udgs/fuse.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb32"></span>FB32</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb34"></span>FB34</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb36"></span>FB36</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb38"></span>FB38</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb3a"></span>FB3A</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb3c"></span>FB3C</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb3e"></span>FB3E</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb40"></span>FB40</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb42"></span>FB42</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb44"></span>FB44</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb46"></span>FB46</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb48"></span>FB48</td>
+<td class="instruction">DEFB $02,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb4a"></span>FB4A</td>
+<td class="instruction">DEFB $07,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb4c"></span>FB4C</td>
+<td class="instruction">DEFB $07,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb4e"></span>FB4E</td>
+<td class="instruction">DEFB $03,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb50"></span>FB50</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="16"><img alt="binoculars" src="../images/udgs/binoculars.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb52"></span>FB52</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb54"></span>FB54</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb56"></span>FB56</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb58"></span>FB58</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb5a"></span>FB5A</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb5c"></span>FB5C</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb5e"></span>FB5E</td>
+<td class="instruction">DEFB $61,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb60"></span>FB60</td>
+<td class="instruction">DEFB $61,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb62"></span>FB62</td>
+<td class="instruction">DEFB $F3,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb64"></span>FB64</td>
+<td class="instruction">DEFB $D3,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb66"></span>FB66</td>
+<td class="instruction">DEFB $DF,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb68"></span>FB68</td>
+<td class="instruction">DEFB $DF,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb6a"></span>FB6A</td>
+<td class="instruction">DEFB $D3,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb6c"></span>FB6C</td>
+<td class="instruction">DEFB $D3,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb6e"></span>FB6E</td>
+<td class="instruction">DEFB $F3,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb70"></span>FB70</td>
+<td class="instruction">DEFB $00,$00,$00,$00</td>
+<td class="comment-1" rowspan="16"><img alt="characters-body" src="../images/udgs/characters-body.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb74"></span>FB74</td>
+<td class="instruction">DEFB $00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb78"></span>FB78</td>
+<td class="instruction">DEFB $00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb7c"></span>FB7C</td>
+<td class="instruction">DEFB $00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb80"></span>FB80</td>
+<td class="instruction">DEFB $00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb84"></span>FB84</td>
+<td class="instruction">DEFB $00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb88"></span>FB88</td>
+<td class="instruction">DEFB $00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb8c"></span>FB8C</td>
+<td class="instruction">DEFB $67,$00,$01,$F0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb90"></span>FB90</td>
+<td class="instruction">DEFB $99,$80,$3F,$8C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb94"></span>FB94</td>
+<td class="instruction">DEFB $99,$C1,$C0,$72</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb98"></span>FB98</td>
+<td class="instruction">DEFB $99,$DF,$80,$0B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fb9c"></span>FB9C</td>
+<td class="instruction">DEFB $99,$EA,$E7,$C5</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fba0"></span>FBA0</td>
+<td class="instruction">DEFB $FF,$D7,$58,$05</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fba4"></span>FBA4</td>
+<td class="instruction">DEFB $99,$EB,$B0,$03</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fba8"></span>FBA8</td>
+<td class="instruction">DEFB $99,$FF,$E8,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbac"></span>FBAC</td>
+<td class="instruction">DEFB $6F,$F7,$AF,$FC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbb0"></span>FBB0</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="16"><img alt="lift-keys" src="../images/udgs/lift-keys.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbb2"></span>FBB2</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbb4"></span>FBB4</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbb6"></span>FBB6</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbb8"></span>FBB8</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbba"></span>FBBA</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbbc"></span>FBBC</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbbe"></span>FBBE</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbc0"></span>FBC0</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbc2"></span>FBC2</td>
+<td class="instruction">DEFB $00,$0C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbc4"></span>FBC4</td>
+<td class="instruction">DEFB $00,$B4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbc6"></span>FBC6</td>
+<td class="instruction">DEFB $01,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbc8"></span>FBC8</td>
+<td class="instruction">DEFB $3C,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbca"></span>FBCA</td>
+<td class="instruction">DEFB $42,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbcc"></span>FBCC</td>
+<td class="instruction">DEFB $42,$BE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbce"></span>FBCE</td>
+<td class="instruction">DEFB $3C,$42</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbd0"></span>FBD0</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="16"><img alt="rope" src="../images/udgs/rope.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbd2"></span>FBD2</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbd4"></span>FBD4</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbd6"></span>FBD6</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbd8"></span>FBD8</td>
+<td class="instruction">DEFB $03,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbda"></span>FBDA</td>
+<td class="instruction">DEFB $0A,$30</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbdc"></span>FBDC</td>
+<td class="instruction">DEFB $15,$A8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbde"></span>FBDE</td>
+<td class="instruction">DEFB $2A,$54</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbe0"></span>FBE0</td>
+<td class="instruction">DEFB $2A,$94</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbe2"></span>FBE2</td>
+<td class="instruction">DEFB $4A,$34</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbe4"></span>FBE4</td>
+<td class="instruction">DEFB $49,$C8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbe6"></span>FBE6</td>
+<td class="instruction">DEFB $46,$30</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbe8"></span>FBE8</td>
+<td class="instruction">DEFB $81,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbea"></span>FBEA</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbec"></span>FBEC</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbee"></span>FBEE</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbf0"></span>FBF0</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="16"><img alt="book" src="../images/udgs/book.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbf2"></span>FBF2</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbf4"></span>FBF4</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbf6"></span>FBF6</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbf8"></span>FBF8</td>
+<td class="instruction">DEFB $1F,$E0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbfa"></span>FBFA</td>
+<td class="instruction">DEFB $F8,$20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbfc"></span>FBFC</td>
+<td class="instruction">DEFB $87,$A0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbfe"></span>FBFE</td>
+<td class="instruction">DEFB $80,$A0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc00"></span>FC00</td>
+<td class="instruction">DEFB $80,$A0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc02"></span>FC02</td>
+<td class="instruction">DEFB $80,$A0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc04"></span>FC04</td>
+<td class="instruction">DEFB $80,$A0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc06"></span>FC06</td>
+<td class="instruction">DEFB $80,$A0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc08"></span>FC08</td>
+<td class="instruction">DEFB $80,$A0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc0a"></span>FC0A</td>
+<td class="instruction">DEFB $80,$A0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc0c"></span>FC0C</td>
+<td class="instruction">DEFB $F8,$E0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc0e"></span>FC0E</td>
+<td class="instruction">DEFB $07,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc10"></span>FC10</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="16"><img alt="screwdriver" src="../images/udgs/screwdriver.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc12"></span>FC12</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc14"></span>FC14</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc16"></span>FC16</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc18"></span>FC18</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc1a"></span>FC1A</td>
+<td class="instruction">DEFB $7E,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc1c"></span>FC1C</td>
+<td class="instruction">DEFB $DF,$FD</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc1e"></span>FC1E</td>
+<td class="instruction">DEFB $7E,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc20"></span>FC20</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc22"></span>FC22</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc24"></span>FC24</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc26"></span>FC26</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc28"></span>FC28</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc2a"></span>FC2A</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc2c"></span>FC2C</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc2e"></span>FC2E</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc30"></span>FC30</td>
+<td class="instruction">DEFB $00,$00,$00,$00</td>
+<td class="comment-1" rowspan="16"><img alt="zombie-body" src="../images/udgs/zombie-body.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc34"></span>FC34</td>
+<td class="instruction">DEFB $00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc38"></span>FC38</td>
+<td class="instruction">DEFB $00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc3c"></span>FC3C</td>
+<td class="instruction">DEFB $00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc40"></span>FC40</td>
+<td class="instruction">DEFB $07,$80,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc44"></span>FC44</td>
+<td class="instruction">DEFB $1C,$C0,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc48"></span>FC48</td>
+<td class="instruction">DEFB $70,$2C,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc4c"></span>FC4C</td>
+<td class="instruction">DEFB $F3,$97,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc50"></span>FC50</td>
+<td class="instruction">DEFB $40,$51,$E0,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc54"></span>FC54</td>
+<td class="instruction">DEFB $91,$30,$B7,$0C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc58"></span>FC58</td>
+<td class="instruction">DEFB $AA,$B7,$CC,$FA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc5c"></span>FC5C</td>
+<td class="instruction">DEFB $51,$3C,$03,$25</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc60"></span>FC60</td>
+<td class="instruction">DEFB $60,$F0,$20,$F1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc64"></span>FC64</td>
+<td class="instruction">DEFB $21,$A1,$FE,$07</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc68"></span>FC68</td>
+<td class="instruction">DEFB $15,$7F,$FF,$FC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc6c"></span>FC6C</td>
+<td class="instruction">DEFB $00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc70"></span>FC70</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="16"><img alt="truck-key" src="../images/udgs/truck-key.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc72"></span>FC72</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc74"></span>FC74</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc76"></span>FC76</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc78"></span>FC78</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc7a"></span>FC7A</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc7c"></span>FC7C</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc7e"></span>FC7E</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc80"></span>FC80</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc82"></span>FC82</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc84"></span>FC84</td>
+<td class="instruction">DEFB $30,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc86"></span>FC86</td>
+<td class="instruction">DEFB $48,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc88"></span>FC88</td>
+<td class="instruction">DEFB $E5,$E9</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc8a"></span>FC8A</td>
+<td class="instruction">DEFB $E3,$7F</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc8c"></span>FC8C</td>
+<td class="instruction">DEFB $E1,$E0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc8e"></span>FC8E</td>
+<td class="instruction">DEFB $00,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc90"></span>FC90</td>
+<td class="instruction">DEFB $00,$00,$00,$00</td>
+<td class="comment-1" rowspan="16"><img alt="bed" src="../images/udgs/bed.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc94"></span>FC94</td>
+<td class="instruction">DEFB $77,$80,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc98"></span>FC98</td>
+<td class="instruction">DEFB $5C,$40,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc9c"></span>FC9C</td>
+<td class="instruction">DEFB $5E,$7F,$E0,$04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fca0"></span>FCA0</td>
+<td class="instruction">DEFB $5E,$B5,$7F,$E4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fca4"></span>FCA4</td>
+<td class="instruction">DEFB $5F,$EA,$E0,$3C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fca8"></span>FCA8</td>
+<td class="instruction">DEFB $57,$7F,$F5,$7D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcac"></span>FCAC</td>
+<td class="instruction">DEFB $5F,$FF,$FF,$FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcb0"></span>FCB0</td>
+<td class="instruction">DEFB $40,$00,$00,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcb4"></span>FCB4</td>
+<td class="instruction">DEFB $7F,$FF,$FF,$FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcb8"></span>FCB8</td>
+<td class="instruction">DEFB $3D,$55,$55,$5E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcbc"></span>FCBC</td>
+<td class="instruction">DEFB $18,$00,$00,$2C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcc0"></span>FCC0</td>
+<td class="instruction">DEFB $18,$00,$00,$0C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcc4"></span>FCC4</td>
+<td class="instruction">DEFB $00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcc8"></span>FCC8</td>
+<td class="instruction">DEFB $00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fccc"></span>FCCC</td>
+<td class="instruction">DEFB $00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcd0"></span>FCD0</td>
+<td class="instruction">DEFB $7F,$FF,$FF,$FB</td>
+<td class="comment-1" rowspan="16"><img alt="video-recorder" src="../images/udgs/video-recorder.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcd4"></span>FCD4</td>
+<td class="instruction">DEFB $40,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcd8"></span>FCD8</td>
+<td class="instruction">DEFB $7F,$FF,$FF,$FB</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcdc"></span>FCDC</td>
+<td class="instruction">DEFB $02,$00,$12,$AB</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fce0"></span>FCE0</td>
+<td class="instruction">DEFB $01,$FE,$00,$1B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fce4"></span>FCE4</td>
+<td class="instruction">DEFB $06,$01,$FF,$8B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fce8"></span>FCE8</td>
+<td class="instruction">DEFB $0F,$FF,$FF,$DB</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcec"></span>FCEC</td>
+<td class="instruction">DEFB $08,$00,$00,$4B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcf0"></span>FCF0</td>
+<td class="instruction">DEFB $0A,$AA,$00,$7B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcf4"></span>FCF4</td>
+<td class="instruction">DEFB $08,$00,$00,$4B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcf8"></span>FCF8</td>
+<td class="instruction">DEFB $37,$FF,$FF,$8A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcfc"></span>FCFC</td>
+<td class="instruction">DEFB $7F,$FF,$FF,$FB</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd00"></span>FD00</td>
+<td class="instruction">DEFB $40,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd04"></span>FD04</td>
+<td class="instruction">DEFB $4F,$FF,$FF,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd08"></span>FD08</td>
+<td class="instruction">DEFB $C8,$00,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd0c"></span>FD0C</td>
+<td class="instruction">DEFB $6A,$AC,$E4,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd10"></span>FD10</td>
+<td class="instruction">DEFB $0F,$FF,$FF,$FB</td>
+<td class="comment-1" rowspan="16"><img alt="television-screen" src="../images/udgs/television-screen.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd14"></span>FD14</td>
+<td class="instruction">DEFB $08,$00,$00,$6B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd18"></span>FD18</td>
+<td class="instruction">DEFB $09,$FF,$E7,$7B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd1c"></span>FD1C</td>
+<td class="instruction">DEFB $0B,$00,$35,$6B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd20"></span>FD20</td>
+<td class="instruction">DEFB $0A,$00,$17,$68</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd24"></span>FD24</td>
+<td class="instruction">DEFB $0A,$00,$15,$7B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd28"></span>FD28</td>
+<td class="instruction">DEFB $0A,$00,$17,$6B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd2c"></span>FD2C</td>
+<td class="instruction">DEFB $0A,$00,$15,$6B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd30"></span>FD30</td>
+<td class="instruction">DEFB $0A,$00,$17,$6B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd34"></span>FD34</td>
+<td class="instruction">DEFB $0B,$00,$35,$6B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd38"></span>FD38</td>
+<td class="instruction">DEFB $09,$FF,$E7,$6B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd3c"></span>FD3C</td>
+<td class="instruction">DEFB $08,$00,$00,$6B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd40"></span>FD40</td>
+<td class="instruction">DEFB $0F,$FF,$FF,$FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd44"></span>FD44</td>
+<td class="instruction">DEFB $1B,$95,$57,$5A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd48"></span>FD48</td>
+<td class="instruction">DEFB $7F,$FF,$FF,$FB</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd4c"></span>FD4C</td>
+<td class="instruction">DEFB $40,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd50"></span>FD50</td>
+<td class="instruction">DEFB $00,$3F</td>
+<td class="comment-1" rowspan="16"><img alt="truck-ignition" src="../images/udgs/truck-ignition.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd52"></span>FD52</td>
+<td class="instruction">DEFB $70,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd54"></span>FD54</td>
+<td class="instruction">DEFB $E8,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd56"></span>FD56</td>
+<td class="instruction">DEFB $D9,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd58"></span>FD58</td>
+<td class="instruction">DEFB $F9,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd5a"></span>FD5A</td>
+<td class="instruction">DEFB $71,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd5c"></span>FD5C</td>
+<td class="instruction">DEFB $01,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd5e"></span>FD5E</td>
+<td class="instruction">DEFB $01,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd60"></span>FD60</td>
+<td class="instruction">DEFB $01,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd62"></span>FD62</td>
+<td class="instruction">DEFB $01,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd64"></span>FD64</td>
+<td class="instruction">DEFB $01,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd66"></span>FD66</td>
+<td class="instruction">DEFB $00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd68"></span>FD68</td>
+<td class="instruction">DEFB $00,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd6a"></span>FD6A</td>
+<td class="instruction">DEFB $00,$3F</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd6c"></span>FD6C</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd6e"></span>FD6E</td>
+<td class="instruction">DEFB $FF,$FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd70"></span>FD70</td>
+<td class="instruction">DEFB $08,$00</td>
+<td class="comment-1" rowspan="16"><img alt="fuel-gauge" src="../images/udgs/fuel-gauge.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd72"></span>FD72</td>
+<td class="instruction">DEFB $10,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd74"></span>FD74</td>
+<td class="instruction">DEFB $07,$FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd76"></span>FD76</td>
+<td class="instruction">DEFB $FF,$FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd78"></span>FD78</td>
+<td class="instruction">DEFB $F8,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd7a"></span>FD7A</td>
+<td class="instruction">DEFB $00,$1F</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd7c"></span>FD7C</td>
+<td class="instruction">DEFB $3F,$E0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd7e"></span>FD7E</td>
+<td class="instruction">DEFB $C0,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd80"></span>FD80</td>
+<td class="instruction">DEFB $0E,$38</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd82"></span>FD82</td>
+<td class="instruction">DEFB $11,$44</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd84"></span>FD84</td>
+<td class="instruction">DEFB $11,$44</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd86"></span>FD86</td>
+<td class="instruction">DEFB $0E,$38</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd88"></span>FD88</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd8a"></span>FD8A</td>
+<td class="instruction">DEFB $FF,$FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd8c"></span>FD8C</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd8e"></span>FD8E</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd90"></span>FD90</td>
+<td class="instruction">DEFB $32,$43</td>
+<td class="comment-1" rowspan="16"><img alt="power-switch" src="../images/udgs/power-switch.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd92"></span>FD92</td>
+<td class="instruction">DEFB $02,$41</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd94"></span>FD94</td>
+<td class="instruction">DEFB $99,$86</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd96"></span>FD96</td>
+<td class="instruction">DEFB $3C,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd98"></span>FD98</td>
+<td class="instruction">DEFB $3C,$30</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd9a"></span>FD9A</td>
+<td class="instruction">DEFB $98,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd9c"></span>FD9C</td>
+<td class="instruction">DEFB $40,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd9e"></span>FD9E</td>
+<td class="instruction">DEFB $33,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fda0"></span>FDA0</td>
+<td class="instruction">DEFB $0E,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fda2"></span>FDA2</td>
+<td class="instruction">DEFB $35,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fda4"></span>FDA4</td>
+<td class="instruction">DEFB $14,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fda6"></span>FDA6</td>
+<td class="instruction">DEFB $04,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fda8"></span>FDA8</td>
+<td class="instruction">DEFB $C4,$7F</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdaa"></span>FDAA</td>
+<td class="instruction">DEFB $C4,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdac"></span>FDAC</td>
+<td class="instruction">DEFB $44,$60</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdae"></span>FDAE</td>
+<td class="instruction">DEFB $C4,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdb0"></span>FDB0</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="16"><img alt="helicopter-key" src="../images/udgs/helicopter-key.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdb2"></span>FDB2</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdb4"></span>FDB4</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdb6"></span>FDB6</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdb8"></span>FDB8</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdba"></span>FDBA</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdbc"></span>FDBC</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdbe"></span>FDBE</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdc0"></span>FDC0</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdc2"></span>FDC2</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdc4"></span>FDC4</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdc6"></span>FDC6</td>
+<td class="instruction">DEFB $F3,$20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdc8"></span>FDC8</td>
+<td class="instruction">DEFB $AC,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdca"></span>FDCA</td>
+<td class="instruction">DEFB $E0,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdcc"></span>FDCC</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdce"></span>FDCE</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdd0"></span>FDD0</td>
+<td class="instruction">DEFB $88,$78</td>
+<td class="comment-1" rowspan="16"><img alt="van-fuel-cap" src="../images/udgs/van-fuel-cap.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdd2"></span>FDD2</td>
+<td class="instruction">DEFB $44,$7C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdd4"></span>FDD4</td>
+<td class="instruction">DEFB $22,$7C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdd6"></span>FDD6</td>
+<td class="instruction">DEFB $11,$7C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdd8"></span>FDD8</td>
+<td class="instruction">DEFB $08,$7C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdda"></span>FDDA</td>
+<td class="instruction">DEFB $84,$7C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fddc"></span>FDDC</td>
+<td class="instruction">DEFB $00,$FC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdde"></span>FDDE</td>
+<td class="instruction">DEFB $FF,$FC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fde0"></span>FDE0</td>
+<td class="instruction">DEFB $7F,$FC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fde2"></span>FDE2</td>
+<td class="instruction">DEFB $FF,$FE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fde4"></span>FDE4</td>
+<td class="instruction">DEFB $F6,$3E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fde6"></span>FDE6</td>
+<td class="instruction">DEFB $F1,$DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fde8"></span>FDE8</td>
+<td class="instruction">DEFB $F1,$DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdea"></span>FDEA</td>
+<td class="instruction">DEFB $F6,$3E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdec"></span>FDEC</td>
+<td class="instruction">DEFB $FF,$FE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdee"></span>FDEE</td>
+<td class="instruction">DEFB $AB,$FE</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="F729.html">F729</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#f730">Map</a></td>
+<td class="next">
+Next: <a href="FDF0.html">FDF0</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../dec/asm/63280.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

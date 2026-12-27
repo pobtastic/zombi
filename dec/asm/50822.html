@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Routine at 50822</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Routine at 50822. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Routine at 50822" />
+<meta property="og:description" content="Zombi: Routine at 50822. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/50822.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/50822.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Routine at 50822",
+"name": "Zombi: Routine at 50822",
+"description": "Zombi: Routine at 50822. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/50822.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 50822"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/50822.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="50761.html">50761</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#50822">Map</a></td>
+<td class="next">
+Next: <a href="51120.html">51120</a>
+</td>
+</tr>
+</table>
+<div class="description">50822: Run Game</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="54644.html">Display_Game_Won</a>.
+</div>
+<div class="paragraph">
+Starts a new game, and then runs it until the player wins, loses or loads a saved game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Run_Game</td>
+<td class="address-2"><span id="50822"></span>50822</td>
+<td class="instruction">DI</td>
+<td class="comment-1" rowspan="1">Disable interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50823"></span>50823</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Set the border to BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50824"></span>50824</td>
+<td class="instruction">OUT (254),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50826"></span>50826</td>
+<td class="instruction">LD SP,65535</td>
+<td class="comment-1" rowspan="1">Reset the stack pointer to 65535.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50829"></span>50829</td>
+<td class="instruction">CALL <a href="53520.html">Reset_Game</a></td>
+<td class="comment-1" rowspan="1">Call <a href="53520.html">Reset_Game</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50832"></span>
+<div class="comments">
+<div class="paragraph">
+This is also used after loading or saving, and when a character dies.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Run_Game_LoadCharacter</td>
+<td class="address-2"><span id="50832"></span>50832</td>
+<td class="instruction">CALL <a href="56532.html">Load_Character</a></td>
+<td class="comment-1" rowspan="1">Call <a href="56532.html">Load_Character</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50835"></span>
+<div class="comments">
+<div class="paragraph">
+Every time the character enters a room, or something in it changes, the whole room is drawn again.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Run_Game_DrawRoom</td>
+<td class="address-2"><span id="50835"></span>50835</td>
+<td class="instruction">LD SP,65535</td>
+<td class="comment-1" rowspan="1">Reset the stack pointer to 65535.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50838"></span>50838</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="3">Write 0 to; <ul class="">
+<li>*<a href="58390.html">RedrawFlag</a></li>
+<li>*<a href="58387.html">PointerEnabledFlag</a></li>
+</ul></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50839"></span>50839</td>
+<td class="instruction">LD (58390),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50842"></span>50842</td>
+<td class="instruction">LD (58387),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50845"></span>50845</td>
+<td class="instruction">HALT</td>
+<td class="comment-1" rowspan="1">Wait for the next interrupt, so that the pointer is removed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50846"></span>50846</td>
+<td class="instruction">LD HL,(58317)</td>
+<td class="comment-1" rowspan="2">Fetch the current room from the map using *<a href="58317.html">CurrentMapPointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50849"></span>50849</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50850"></span>50850</td>
+<td class="instruction">LD (58322),A</td>
+<td class="comment-1" rowspan="1">Write the room to *<a href="58322.html">CurrentRoom</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50853"></span>
+<div class="comments">
+<div class="paragraph">
+The roof (room 62) is drawn as the van (room 78) while the character is using the binoculars (24).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50853"></span>50853</td>
+<td class="instruction">CP 62</td>
+<td class="comment-1" rowspan="2">Jump to <a href="50822.html#50868">Run_Game_BuildRoom</a> if the room is not 62.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50855"></span>50855</td>
+<td class="instruction">JR NZ,<a href="50822.html#50868">Run_Game_BuildRoom</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50857"></span>50857</td>
+<td class="instruction">LD A,(58340)</td>
+<td class="comment-1" rowspan="2">Fetch *<a href="58340.html">EquippedObject</a> and compare it with 24.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50860"></span>50860</td>
+<td class="instruction">CP 24</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50862"></span>50862</td>
+<td class="instruction">LD A,62</td>
+<td class="comment-1" rowspan="1">Set the room to draw to 62.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50864"></span>50864</td>
+<td class="instruction">JR NZ,<a href="50822.html#50868">Run_Game_BuildRoom</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="50822.html#50868">Run_Game_BuildRoom</a> if the binoculars (24) aren't being used.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50866"></span>50866</td>
+<td class="instruction">LD A,78</td>
+<td class="comment-1" rowspan="1">Set the room to draw to 78.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50868"></span>
+<div class="comments">
+<div class="paragraph">
+Build the room in <a href="59936.html">RoomBuffer</a>, where the player can't see it being drawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Run_Game_BuildRoom</td>
+<td class="address-2"><span id="50868"></span>50868</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="2">Stash the room to draw and the map pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50869"></span>50869</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50870"></span>50870</td>
+<td class="instruction">CALL <a href="53798.html">Set_Room_Colours</a></td>
+<td class="comment-1" rowspan="1">Call <a href="53798.html">Set_Room_Colours</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50873"></span>50873</td>
+<td class="instruction">CALL <a href="53356.html">Prepare_Room</a></td>
+<td class="comment-1" rowspan="1">Call <a href="53356.html">Prepare_Room</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50876"></span>50876</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the map pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50877"></span>50877</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="2">Write 1 to *<a href="58372.html">DrawToBufferFlag</a>, so that everything is drawn to the buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50879"></span>50879</td>
+<td class="instruction">LD (58372),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50882"></span>50882</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the room to draw from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50883"></span>50883</td>
+<td class="instruction">CALL <a href="56004.html">Draw_Room</a></td>
+<td class="comment-1" rowspan="1">Call <a href="56004.html">Draw_Room</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50886"></span>50886</td>
+<td class="instruction">LD A,(58330)</td>
+<td class="comment-1" rowspan="3">Call <a href="56332.html">Draw_Zombie</a> if the current character is still alive.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50889"></span>50889</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50890"></span>50890</td>
+<td class="instruction">CALL NZ,<a href="56332.html">Draw_Zombie</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50893"></span>50893</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="58372.html">DrawToBufferFlag</a>, so that everything is drawn to the screen again.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50894"></span>50894</td>
+<td class="instruction">LD (58372),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50897"></span>
+<div class="comments">
+<div class="paragraph">
+The room is ready, so show it to the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50897"></span>50897</td>
+<td class="instruction">CALL <a href="53475.html">Colour_Play_Area</a></td>
+<td class="comment-1" rowspan="1">Call <a href="53475.html">Colour_Play_Area</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50900"></span>50900</td>
+<td class="instruction">CALL <a href="53447.html">Display_Room</a></td>
+<td class="comment-1" rowspan="1">Call <a href="53447.html">Display_Room</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50903"></span>50903</td>
+<td class="instruction">CALL <a href="56701.html">Display_Container_Object</a></td>
+<td class="comment-1" rowspan="1">Call <a href="56701.html">Display_Container_Object</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50906"></span>50906</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="2">Write 1 to *<a href="58387.html">PointerEnabledFlag</a> to show the pointer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50908"></span>50908</td>
+<td class="instruction">LD (58387),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50911"></span>50911</td>
+<td class="instruction">HALT</td>
+<td class="comment-1" rowspan="1">Wait for the next interrupt.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50912"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../../audio/click.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/click.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50912"></span>50912</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Play the "click" sound (0) using <a href="54797.html">Play_Sound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50913"></span>50913</td>
+<td class="instruction">CALL <a href="54797.html">Play_Sound</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50916"></span>
+<div class="comments">
+<div class="paragraph">
+Fire isn't being pressed, so the next press of it can be used.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Run_Game_ClearFireHeld</td>
+<td class="address-2"><span id="50916"></span>50916</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="58363.html">FireHeldFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50917"></span>50917</td>
+<td class="instruction">LD (58363),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50920"></span>
+<div class="comments">
+<div class="paragraph">
+Everything from here runs over and over while the character is in the room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Run_Game_Loop</td>
+<td class="address-2"><span id="50920"></span>50920</td>
+<td class="instruction">LD A,(58390)</td>
+<td class="comment-1" rowspan="3">Jump back to <a href="50822.html#50835">Run_Game_DrawRoom</a> if *<a href="58390.html">RedrawFlag</a> shows that the room needs to be drawn again.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50923"></span>50923</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50924"></span>50924</td>
+<td class="instruction">JR NZ,<a href="50822.html#50835">Run_Game_DrawRoom</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50926"></span>
+<div class="comments">
+<div class="paragraph">
+See <a href="../reference/pokes.html#infinite_time">Infinite Time</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50926"></span>50926</td>
+<td class="instruction">LD A,(58306)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="50822.html#50940">Run_Game_Lost</a> if the hour in *<a href="58306.html">ClockHours</a> is 16.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50929"></span>50929</td>
+<td class="instruction">CP 16</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50931"></span>50931</td>
+<td class="instruction">JR Z,<a href="50822.html#50940">Run_Game_Lost</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50933"></span>50933</td>
+<td class="instruction">LD A,(58385)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="50822.html#50954">Run_Game_TestWon</a> if fewer than 4 characters have died.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50936"></span>50936</td>
+<td class="instruction">CP 4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50938"></span>50938</td>
+<td class="instruction">JR NZ,<a href="50822.html#50954">Run_Game_TestWon</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50940"></span>
+<div class="comments">
+<div class="paragraph">
+The player has either run out of time, or everyone is dead.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Run_Game_Lost</td>
+<td class="address-2"><span id="50940"></span>50940</td>
+<td class="instruction">LD HL,57813</td>
+<td class="comment-1" rowspan="2">Show "You have lost! Press Enter" using <a href="54614.html">Display_Message_And_Wait</a>, and wait for ENTER.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50943"></span>50943</td>
+<td class="instruction">CALL <a href="54614.html">Display_Message_And_Wait</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50946"></span>
+<div class="comments">
+<div class="paragraph">
+Hide the pointer and start again.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Run_Game_Restart</td>
+<td class="address-2"><span id="50946"></span>50946</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="58387.html">PointerEnabledFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50947"></span>50947</td>
+<td class="instruction">LD (58387),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50950"></span>50950</td>
+<td class="instruction">HALT</td>
+<td class="comment-1" rowspan="1">Wait for the next interrupt.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50951"></span>50951</td>
+<td class="instruction">JP <a href="50822.html#50822">Run_Game</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="50822.html">Run_Game</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50954"></span>
+<div class="comments">
+<div class="paragraph">
+The game carries on, so test if the player has won.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Run_Game_TestWon</td>
+<td class="address-2"><span id="50954"></span>50954</td>
+<td class="instruction">LD A,(58376)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="54644.html">Display_Game_Won</a> if *<a href="58376.html">GameStage</a> is 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50957"></span>50957</td>
+<td class="instruction">CP 3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50959"></span>50959</td>
+<td class="instruction">JP Z,<a href="54644.html">Display_Game_Won</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50962"></span>50962</td>
+<td class="instruction">CALL <a href="54577.html">Change_Control_Method</a></td>
+<td class="comment-1" rowspan="1">Call <a href="54577.html">Change_Control_Method</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50965"></span>
+<div class="comments">
+<div class="paragraph">
+The rest of the updates are only for a character who is alive.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50965"></span>50965</td>
+<td class="instruction">LD A,(58330)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="50822.html#51018">Run_Game_TestFire</a> if *<a href="58330.html">HealthLevel</a> is 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50968"></span>50968</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50969"></span>50969</td>
+<td class="instruction">JR Z,<a href="50822.html#51018">Run_Game_TestFire</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50971"></span>50971</td>
+<td class="instruction">HALT</td>
+<td class="comment-1" rowspan="1">Wait for the next interrupt.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50972"></span>50972</td>
+<td class="instruction">CALL <a href="53923.html">Test_Zombie_Appears</a></td>
+<td class="comment-1" rowspan="1">Call <a href="53923.html">Test_Zombie_Appears</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50975"></span>50975</td>
+<td class="instruction">JP C,<a href="50822.html#50835">Run_Game_DrawRoom</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="50822.html#50835">Run_Game_DrawRoom</a> if a zombie has just appeared, to draw it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50978"></span>50978</td>
+<td class="instruction">CALL <a href="56294.html">Update_Zombie_Attack</a></td>
+<td class="comment-1" rowspan="1">Call <a href="56294.html">Update_Zombie_Attack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50981"></span>50981</td>
+<td class="instruction">CALL <a href="54270.html">Update_Characters</a></td>
+<td class="comment-1" rowspan="1">Call <a href="54270.html">Update_Characters</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50984"></span>50984</td>
+<td class="instruction">CALL <a href="56525.html">Save_Character</a></td>
+<td class="comment-1" rowspan="1">Call <a href="56525.html">Save_Character</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50987"></span>50987</td>
+<td class="instruction">CALL <a href="54160.html">Display_Portraits</a></td>
+<td class="comment-1" rowspan="1">Call <a href="54160.html">Display_Portraits</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50990"></span>50990</td>
+<td class="instruction">LD A,(58330)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="50822.html#51018">Run_Game_TestFire</a> if the character survived all of that.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50993"></span>50993</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50994"></span>50994</td>
+<td class="instruction">JR NZ,<a href="50822.html#51018">Run_Game_TestFire</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50996"></span>
+<div class="comments">
+<div class="paragraph">
+The character has just died. Their items are dropped, and their body is left in the room as another object.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50996"></span>50996</td>
+<td class="instruction">CALL <a href="52847.html">Drop_All_Items</a></td>
+<td class="comment-1" rowspan="1">Call <a href="52847.html">Drop_All_Items</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50999"></span>50999</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="2">Copy the character number into <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51000"></span>51000</td>
+<td class="instruction">LD D,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51002"></span>51002</td>
+<td class="instruction">LD HL,62671</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="62496.html#62671">Object_AlexandresBody</a> (25).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51005"></span>51005</td>
+<td class="instruction">LD A,7</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">A</span> for the 7 bytes of each object.</td>
+</tr>
+<tr>
+<td class="asm-label">Run_Game_FindBody_Loop</td>
+<td class="address-2"><span id="51007"></span>51007</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Add the character number to the address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51008"></span>51008</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1">Decrease the counter by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51009"></span>51009</td>
+<td class="instruction">JR NZ,<a href="50822.html#51007">Run_Game_FindBody_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="50822.html#51007">Run_Game_FindBody_Loop</a> until <span class="register">HL</span> points at the body for this character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51011"></span>51011</td>
+<td class="instruction">LD (HL),C</td>
+<td class="comment-1" rowspan="1">Write the current room as the location of the body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51012"></span>51012</td>
+<td class="instruction">CALL <a href="56525.html">Save_Character</a></td>
+<td class="comment-1" rowspan="1">Call <a href="56525.html">Save_Character</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51015"></span>51015</td>
+<td class="instruction">JP <a href="50822.html#50832">Run_Game_LoadCharacter</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="50822.html#50832">Run_Game_LoadCharacter</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51018"></span>
+<div class="comments">
+<div class="paragraph">
+Now see what the player is doing.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Run_Game_TestFire</td>
+<td class="address-2"><span id="51018"></span>51018</td>
+<td class="instruction">CALL <a href="55794.html">Display_Status_Bars</a></td>
+<td class="comment-1" rowspan="1">Call <a href="55794.html">Display_Status_Bars</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51021"></span>51021</td>
+<td class="instruction">LD A,(58343)</td>
+<td class="comment-1" rowspan="3">Jump back to <a href="50822.html#50916">Run_Game_ClearFireHeld</a> if *<a href="58343.html">FireFlag</a> shows that fire is not being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51024"></span>51024</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51025"></span>51025</td>
+<td class="instruction">JP Z,<a href="50822.html#50916">Run_Game_ClearFireHeld</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51028"></span>51028</td>
+<td class="instruction">LD A,(58363)</td>
+<td class="comment-1" rowspan="3">Jump back to <a href="50822.html#50920">Run_Game_Loop</a> if *<a href="58363.html">FireHeldFlag</a> shows that this press has already been used.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51031"></span>51031</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51032"></span>51032</td>
+<td class="instruction">JP NZ,<a href="50822.html#50920">Run_Game_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51035"></span>51035</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="2">Write 1 to *<a href="58363.html">FireHeldFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51036"></span>51036</td>
+<td class="instruction">LD (58363),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51039"></span>51039</td>
+<td class="instruction">CALL <a href="51155.html">Handle_Pointer_Action</a></td>
+<td class="comment-1" rowspan="1">Call <a href="51155.html">Handle_Pointer_Action</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51042"></span>
+<div class="comments">
+<div class="paragraph">
+If the pointer is on this part of the screen then offer to start a new game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51042"></span>51042</td>
+<td class="instruction">LD A,(58347)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="50822.html#51092">Run_Game_HandleAction</a> if *<a href="58347.html">PointerHorizontalPosition</a> is less than 64.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51045"></span>51045</td>
+<td class="instruction">CP 64</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51047"></span>51047</td>
+<td class="instruction">JR C,<a href="50822.html#51092">Run_Game_HandleAction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51049"></span>51049</td>
+<td class="instruction">CP 80</td>
+<td class="comment-1" rowspan="2">Jump to <a href="50822.html#51092">Run_Game_HandleAction</a> if *<a href="58347.html">PointerHorizontalPosition</a> is 80 or more.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51051"></span>51051</td>
+<td class="instruction">JR NC,<a href="50822.html#51092">Run_Game_HandleAction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51053"></span>51053</td>
+<td class="instruction">LD A,(58348)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="50822.html#51092">Run_Game_HandleAction</a> if *<a href="58348.html">PointerVerticalPosition</a> is less than 168.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51056"></span>51056</td>
+<td class="instruction">CP 168</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51058"></span>51058</td>
+<td class="instruction">JR C,<a href="50822.html#51092">Run_Game_HandleAction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51060"></span>
+<div class="comments">
+<div class="paragraph">
+Start (or repeat) the message.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Run_Game_AskNewGame</td>
+<td class="address-2"><span id="51060"></span>51060</td>
+<td class="instruction">LD HL,58048</td>
+<td class="comment-1" rowspan="2">Write <a href="58048.html">Messaging_PressEnterForNewGame</a> to *<a href="58373.html">MessagePointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51063"></span>51063</td>
+<td class="instruction">LD (58373),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51066"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for the player to choose.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Run_Game_AskNewGame_Loop</td>
+<td class="address-2"><span id="51066"></span>51066</td>
+<td class="instruction">LD A,254</td>
+<td class="comment-1" rowspan="2">Read from the keyboard; <table class="default">
+<tr>
+<th colspan="1" rowspan="2">Port Number</th>
+<th colspan="5" rowspan="1">Bit</th>
+</tr>
+<tr>
+<th colspan="1" rowspan="1">0</th>
+<th colspan="1" rowspan="1">1</th>
+<th colspan="1" rowspan="1">2</th>
+<th colspan="1" rowspan="1">3</th>
+<th colspan="1" rowspan="1">4</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">254</td>
+<td class="centre" colspan="1" rowspan="1">SHIFT</td>
+<td class="centre" colspan="1" rowspan="1">Z</td>
+<td class="centre" colspan="1" rowspan="1">X</td>
+<td class="centre" colspan="1" rowspan="1">C</td>
+<td class="centre" colspan="1" rowspan="1">V</td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51068"></span>51068</td>
+<td class="instruction">IN A,(254)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51070"></span>51070</td>
+<td class="instruction">AND %00001000</td>
+<td class="comment-1" rowspan="1">Keep only bit 3 ("C").</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51072"></span>51072</td>
+<td class="instruction">JR Z,<a href="50822.html#51092">Run_Game_HandleAction</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="50822.html#51092">Run_Game_HandleAction</a> if "C" was pressed, to continue with the game.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51074"></span>51074</td>
+<td class="instruction">LD A,191</td>
+<td class="comment-1" rowspan="2">Read from the keyboard; <table class="default">
+<tr>
+<th colspan="1" rowspan="2">Port Number</th>
+<th colspan="5" rowspan="1">Bit</th>
+</tr>
+<tr>
+<th colspan="1" rowspan="1">0</th>
+<th colspan="1" rowspan="1">1</th>
+<th colspan="1" rowspan="1">2</th>
+<th colspan="1" rowspan="1">3</th>
+<th colspan="1" rowspan="1">4</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">191</td>
+<td class="centre" colspan="1" rowspan="1">ENTER</td>
+<td class="centre" colspan="1" rowspan="1">L</td>
+<td class="centre" colspan="1" rowspan="1">K</td>
+<td class="centre" colspan="1" rowspan="1">J</td>
+<td class="centre" colspan="1" rowspan="1">H</td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51076"></span>51076</td>
+<td class="instruction">IN A,(254)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51078"></span>51078</td>
+<td class="instruction">AND %00000001</td>
+<td class="comment-1" rowspan="1">Keep only bit 0 (ENTER).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51080"></span>51080</td>
+<td class="instruction">JR Z,<a href="50822.html#51117">Run_Game_NewGame</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="50822.html#51117">Run_Game_NewGame</a> if ENTER was pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51082"></span>51082</td>
+<td class="instruction">LD HL,(58373)</td>
+<td class="comment-1" rowspan="4">Jump back to <a href="50822.html#51066">Run_Game_AskNewGame_Loop</a> unless the message has finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51085"></span>51085</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51086"></span>51086</td>
+<td class="instruction">CP 255</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51088"></span>51088</td>
+<td class="instruction">JR NZ,<a href="50822.html#51066">Run_Game_AskNewGame_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51090"></span>51090</td>
+<td class="instruction">JR <a href="50822.html#51060">Run_Game_AskNewGame</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="50822.html#51060">Run_Game_AskNewGame</a> to start the message again.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51092"></span>
+<div class="comments">
+<div class="paragraph">
+Act on the result from <a href="51155.html">Handle_Pointer_Action</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Run_Game_HandleAction</td>
+<td class="address-2"><span id="51092"></span>51092</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">Fetch the action code.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51093"></span>51093</td>
+<td class="instruction">CP 128</td>
+<td class="comment-1" rowspan="2">Jump back to <a href="50822.html#50835">Run_Game_DrawRoom</a> if the room needs to be drawn again.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51095"></span>51095</td>
+<td class="instruction">JP Z,<a href="50822.html#50835">Run_Game_DrawRoom</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51098"></span>51098</td>
+<td class="instruction">CP 129</td>
+<td class="comment-1" rowspan="2">Jump back to <a href="50822.html#50920">Run_Game_Loop</a> if there is nothing else to do.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51100"></span>51100</td>
+<td class="instruction">JP Z,<a href="50822.html#50920">Run_Game_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51103"></span>51103</td>
+<td class="instruction">CP 130</td>
+<td class="comment-1" rowspan="2">Jump back to <a href="50822.html#50832">Run_Game_LoadCharacter</a> if a game has been loaded or saved.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51105"></span>51105</td>
+<td class="instruction">JP Z,<a href="50822.html#50832">Run_Game_LoadCharacter</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51108"></span>
+<div class="comments">
+<div class="paragraph">
+Anything else is a direction to move in.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51108"></span>51108</td>
+<td class="instruction">CALL <a href="52987.html">Move_Character</a></td>
+<td class="comment-1" rowspan="1">Call <a href="52987.html">Move_Character</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51111"></span>51111</td>
+<td class="instruction">JP NZ,<a href="50822.html#50835">Run_Game_DrawRoom</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="50822.html#50835">Run_Game_DrawRoom</a> if the character has moved to another room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51114"></span>51114</td>
+<td class="instruction">JP <a href="50822.html#50920">Run_Game_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="50822.html#50920">Run_Game_Loop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51117"></span>
+<div class="comments">
+<div class="paragraph">
+The player chose a new game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Run_Game_NewGame</td>
+<td class="address-2"><span id="51117"></span>51117</td>
+<td class="instruction">JP <a href="50822.html#50946">Run_Game_Restart</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="50822.html#50946">Run_Game_Restart</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="50761.html">50761</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#50822">Map</a></td>
+<td class="next">
+Next: <a href="51120.html">51120</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../../asm/C686.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

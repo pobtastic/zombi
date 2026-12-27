@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Graphics</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Graphics. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Graphics" />
+<meta property="og:description" content="Zombi: Graphics. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/graphics/graphics.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/graphics/graphics.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Graphics",
+"name": "Zombi: Graphics",
+"description": "Zombi: Graphics. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/graphics/graphics.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Graphics"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/graphics/graphics.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Graphics">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Graphics</td>
+</tr>
+</table>
+<ul class="contents">
+<li><a href="#characters">Characters</a></li>
+<li><a href="#dead-characters">Dead Characters</a></li>
+<li><a href="#zombie">Zombie</a></li>
+<li><a href="#punk">Punk</a></li>
+<li><a href="#pointers">Pointers</a></li>
+<li><a href="#objects">Objects</a></li>
+<li><a href="#fixtures">Fixtures</a></li>
+<li><a href="#screens">Screens</a></li>
+</ul>
+<div><span id="characters"></span></div>
+<div class="box box-1">
+<div class="box-title">Characters</div>
+<div class="paragraph">
+The portraits are part of the screen at <a href="../asm/4000.html">ControlPanel</a>, and <a href="../asm/C649.html">Initialise_Game</a> copies them to
+<a href="../asm/5B00.html">PortraitsBuffer</a>. They get shorter as the character loses stamina (see <a href="../asm/D3B7.html">Display_Portrait</a>).
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="portrait-alexandre" src="../images/scr/portrait-alexandre.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="portrait-sylvie" src="../images/scr/portrait-sylvie.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="portrait-yannick" src="../images/scr/portrait-yannick.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="portrait-patrick" src="../images/scr/portrait-patrick.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Alexandre</td>
+<td class="centre" colspan="1" rowspan="1">Sylvie</td>
+<td class="centre" colspan="1" rowspan="1">Yannick</td>
+<td class="centre" colspan="1" rowspan="1">Patrick</td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="dead-characters"></span></div>
+<div class="box box-2">
+<div class="box-title">Dead Characters</div>
+<div class="paragraph">
+The portrait changes to one of the pictures at <a href="../asm/E820.html">Graphics_DeadPortraits</a> when a character has died
+by stepping out of the building.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="dead-portrait-1" src="../images/udgs/dead-portrait-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="dead-portrait-2" src="../images/udgs/dead-portrait-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="dead-portrait-3" src="../images/udgs/dead-portrait-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="dead-portrait-4" src="../images/udgs/dead-portrait-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Alexandre</td>
+<td class="centre" colspan="1" rowspan="1">Sylvie</td>
+<td class="centre" colspan="1" rowspan="1">Yannick</td>
+<td class="centre" colspan="1" rowspan="1">Patrick</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+The cross at <a href="../asm/E4A0.html">Graphics_Cross</a> is used when they die anywhere else.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="cross" src="../images/udgs/cross.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Cross</td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="zombie"></span></div>
+<div class="box box-1">
+<div class="box-title">Zombie</div>
+<div class="paragraph">
+The picture is at <a href="../asm/F2A0.html">Graphics_Zombie</a>, and its mask is at <a href="../asm/F120.html">Graphics_ZombieMask</a>. <a href="../asm/DC0C.html">Draw_Zombie</a> draws it over the
+room.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="zombie" src="../images/udgs/zombie.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="zombie-mask" src="../images/udgs/zombie-mask.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="zombie-room" src="../images/udgs/zombie-room.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Picture</td>
+<td class="centre" colspan="1" rowspan="1">Mask</td>
+<td class="centre" colspan="1" rowspan="1">In The Game</td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="punk"></span></div>
+<div class="box box-2">
+<div class="box-title">Punk</div>
+<div class="paragraph">
+The punks arrive after all of the zombies have been cleared. The picture is at
+<a href="../asm/E520.html">Graphics_Punk</a>, and its mask is at <a href="../asm/E6A0.html">Graphics_PunkMask</a>.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="punk" src="../images/udgs/punk.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="punk-mask" src="../images/udgs/punk-mask.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="punk-room" src="../images/udgs/punk-room.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Picture</td>
+<td class="centre" colspan="1" rowspan="1">Mask</td>
+<td class="centre" colspan="1" rowspan="1">In The Game</td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="pointers"></span></div>
+<div class="box box-1">
+<div class="box-title">Pointers</div>
+<div class="paragraph">
+The arrow (<a href="../asm/DE41.html">Graphics_ArrowPointer</a>) is the normal pointer. The hand (<a href="../asm/E024.html">Graphics_HandPointer</a>) is for putting
+down an object, or fighting a zombie without a gun. The target (<a href="../asm/DE01.html">Graphics_TargetPointer</a>) is for
+shooting at a zombie.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="pointer-arrow" src="../images/udgs/pointer-arrow.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="pointer-hand" src="../images/udgs/pointer-hand.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="pointer-target" src="../images/udgs/pointer-target.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Arrow</td>
+<td class="centre" colspan="1" rowspan="1">Hand</td>
+<td class="centre" colspan="1" rowspan="1">Target</td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="objects"></span></div>
+<div class="box box-2">
+<div class="box-title">Objects</div>
+<div class="paragraph">
+These can all be picked up. The pictures are at <a href="../asm/F730.html">Graphics_Objects</a> and the details of each
+object are at <a href="../asm/F420.html">Objects</a>.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="rifle" src="../images/udgs/rifle.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="pistol" src="../images/udgs/pistol.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="revolver" src="../images/udgs/revolver.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="torch" src="../images/udgs/torch.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="hammer" src="../images/udgs/hammer.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Rifle</td>
+<td class="centre" colspan="1" rowspan="1">Pistol</td>
+<td class="centre" colspan="1" rowspan="1">Revolver</td>
+<td class="centre" colspan="1" rowspan="1">Torch</td>
+<td class="centre" colspan="1" rowspan="1">Hammer</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sledgehammer" src="../images/udgs/sledgehammer.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shopping-trolley" src="../images/udgs/shopping-trolley.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="walkie-talkie" src="../images/udgs/walkie-talkie.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="video-cassette" src="../images/udgs/video-cassette.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="hose" src="../images/udgs/hose.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Sledgehammer</td>
+<td class="centre" colspan="1" rowspan="1">Shopping trolley</td>
+<td class="centre" colspan="1" rowspan="1">Walkie-talkie</td>
+<td class="centre" colspan="1" rowspan="1">Video cassette</td>
+<td class="centre" colspan="1" rowspan="1">Hose</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="gloves" src="../images/udgs/gloves.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="jerry-can" src="../images/udgs/jerry-can.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="cage-trolley" src="../images/udgs/cage-trolley.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="first-aid-kit" src="../images/udgs/first-aid-kit.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="fuse" src="../images/udgs/fuse.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Gloves</td>
+<td class="centre" colspan="1" rowspan="1">Jerry can</td>
+<td class="centre" colspan="1" rowspan="1">Cage trolley</td>
+<td class="centre" colspan="1" rowspan="1">First aid kit</td>
+<td class="centre" colspan="1" rowspan="1">Fuse</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="binoculars" src="../images/udgs/binoculars.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="characters-body" src="../images/udgs/characters-body.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="lift-keys" src="../images/udgs/lift-keys.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="rope" src="../images/udgs/rope.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="book" src="../images/udgs/book.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Binoculars</td>
+<td class="centre" colspan="1" rowspan="1">Character's body</td>
+<td class="centre" colspan="1" rowspan="1">Lift keys</td>
+<td class="centre" colspan="1" rowspan="1">Rope</td>
+<td class="centre" colspan="1" rowspan="1">Book</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="screwdriver" src="../images/udgs/screwdriver.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="zombie-body" src="../images/udgs/zombie-body.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="truck-key" src="../images/udgs/truck-key.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="helicopter-key" src="../images/udgs/helicopter-key.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Screwdriver</td>
+<td class="centre" colspan="1" rowspan="1">Zombie body</td>
+<td class="centre" colspan="1" rowspan="1">Truck key</td>
+<td class="centre" colspan="1" rowspan="1">Helicopter key</td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="fixtures"></span></div>
+<div class="box box-1">
+<div class="box-title">Fixtures</div>
+<div class="paragraph">
+These stay where they are. Most of them are drawn over part of the room when
+they are open or have been used.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="truck-door" src="../images/udgs/truck-door.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="helicopter-door" src="../images/udgs/helicopter-door.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="fuel-cap" src="../images/udgs/fuel-cap.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="restaurant-window" src="../images/udgs/restaurant-window.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="hardware-window" src="../images/udgs/hardware-window.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Truck door</td>
+<td class="centre" colspan="1" rowspan="1">Helicopter door</td>
+<td class="centre" colspan="1" rowspan="1">Helicopter fuel cap</td>
+<td class="centre" colspan="1" rowspan="1">Restaurant window</td>
+<td class="centre" colspan="1" rowspan="1">Hardware shop window</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="fuse-box" src="../images/udgs/fuse-box.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="medicine-cabinet" src="../images/udgs/medicine-cabinet.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="cupboard" src="../images/udgs/cupboard.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tool-drawer" src="../images/udgs/tool-drawer.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bed" src="../images/udgs/bed.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Fuse box</td>
+<td class="centre" colspan="1" rowspan="1">Medicine cabinet</td>
+<td class="centre" colspan="1" rowspan="1">Cupboard</td>
+<td class="centre" colspan="1" rowspan="1">Tool drawer</td>
+<td class="centre" colspan="1" rowspan="1">Bed</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="video-recorder" src="../images/udgs/video-recorder.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="television-screen" src="../images/udgs/television-screen.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="truck-ignition" src="../images/udgs/truck-ignition.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="fuel-gauge" src="../images/udgs/fuel-gauge.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="power-switch" src="../images/udgs/power-switch.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Video recorder</td>
+<td class="centre" colspan="1" rowspan="1">Television screen</td>
+<td class="centre" colspan="1" rowspan="1">Truck ignition</td>
+<td class="centre" colspan="1" rowspan="1">Helicopter fuel gauge</td>
+<td class="centre" colspan="1" rowspan="1">Power switch</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="van-fuel-cap" src="../images/udgs/van-fuel-cap.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Van fuel cap</td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="screens"></span></div>
+<div class="box box-2">
+<div class="box-title">Screens</div>
+<div class="paragraph">
+The <a href="../loader/4000.html">loading screen</a> is shown first, and then <a href="../asm/4000.html">ControlPanel</a> replaces it
+for the rest of the game.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="loading-screen" src="../images/scr/loading-screen.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Loading Screen</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="control-panel" src="../images/scr/control-panel.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Control Panel</td>
+</tr>
+</table>
+</div>
+</div>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../dec/graphics/graphics.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

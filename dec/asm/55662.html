@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Routine at 55662</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Routine at 55662. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Routine at 55662" />
+<meta property="og:description" content="Zombi: Routine at 55662. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/55662.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/55662.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Routine at 55662",
+"name": "Zombi: Routine at 55662",
+"description": "Zombi: Routine at 55662. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/55662.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 55662"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/55662.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55651.html">55651</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55662">Map</a></td>
+<td class="next">
+Next: <a href="55788.html">55788</a>
+</td>
+</tr>
+</table>
+<div class="description">55662: Draw Pointer</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="53356.html">Prepare_Room</a> and <a href="55794.html">Display_Status_Bars</a>.
+</div>
+<div class="paragraph">
+Draws the pointer on the screen, after saving what is underneath it. If there is a zombie then this is the target when a gun is being used, or otherwise the hand.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Pointer</td>
+<td class="address-2"><span id="55662"></span>55662</td>
+<td class="instruction">LD HL,(58349)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="58349.html">PointerScreenAddress</a> to *<a href="58351.html">PreviousPointerScreenAddress</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55665"></span>55665</td>
+<td class="instruction">LD (58351),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55668"></span>55668</td>
+<td class="instruction">LD A,(58387)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="58387.html">PointerEnabledFlag</a> is 0, as the pointer is hidden.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55671"></span>55671</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55672"></span>55672</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55673"></span>55673</td>
+<td class="instruction">CALL <a href="55616.html">Save_Pointer_Background</a></td>
+<td class="comment-1" rowspan="1">Call <a href="55616.html">Save_Pointer_Background</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55676"></span>55676</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="2">Write 1 to *<a href="58386.html">PointerDrawnFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55678"></span>55678</td>
+<td class="instruction">LD (58386),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55681"></span>55681</td>
+<td class="instruction">LD B,16</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the 16 rows of the pointer.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55683"></span>
+<div class="comments">
+<div class="paragraph">
+Choose which pointer to draw.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55683"></span>55683</td>
+<td class="instruction">LD HL,(58335)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="58335.html">PointerGraphic</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55686"></span>55686</td>
+<td class="instruction">LD A,(58337)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="55662.html#55709">Draw_Pointer_SetPosition</a> if *<a href="58337.html">ZombieStrength</a> shows that there is no zombie.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55689"></span>55689</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55690"></span>55690</td>
+<td class="instruction">JR Z,<a href="55662.html#55709">Draw_Pointer_SetPosition</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55692"></span>55692</td>
+<td class="instruction">LD HL,57380</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="57380.html">Graphics_HandPointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55695"></span>55695</td>
+<td class="instruction">LD A,(58340)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="55662.html#55709">Draw_Pointer_SetPosition</a> if *<a href="58340.html">EquippedObject</a> is less than 9, as this isn't a gun.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55698"></span>55698</td>
+<td class="instruction">CP 9</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55700"></span>55700</td>
+<td class="instruction">JR C,<a href="55662.html#55709">Draw_Pointer_SetPosition</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55702"></span>55702</td>
+<td class="instruction">CP 12</td>
+<td class="comment-1" rowspan="2">Jump to <a href="55662.html#55709">Draw_Pointer_SetPosition</a> if it is 12 or more, as this isn't a gun either.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55704"></span>55704</td>
+<td class="instruction">JR NC,<a href="55662.html#55709">Draw_Pointer_SetPosition</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55706"></span>55706</td>
+<td class="instruction">LD HL,56833</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="56833.html">Graphics_TargetPointer</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55709"></span>
+<div class="comments">
+<div class="paragraph">
+The graphic has been chosen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Pointer_SetPosition</td>
+<td class="address-2"><span id="55709"></span>55709</td>
+<td class="instruction">LD DE,(58349)</td>
+<td class="comment-1" rowspan="1">Fetch the screen position from *<a href="58349.html">PointerScreenAddress</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55713"></span>
+<div class="comments">
+<div class="paragraph">
+Collect both halves of the row in the shadow registers, with a third byte for when it is shifted.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Pointer_Row</td>
+<td class="address-2"><span id="55713"></span>55713</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="4">Fetch the first mask byte into <span class="register">B'</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55714"></span>55714</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55715"></span>55715</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55716"></span>55716</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55717"></span>55717</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="4">Fetch the first pixel byte into <span class="register">H'</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55718"></span>55718</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55719"></span>55719</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55720"></span>55720</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55721"></span>55721</td>
+<td class="instruction">LD DE,255</td>
+<td class="comment-1" rowspan="1">Set the third mask byte in <span class="register">E'</span> to 255 and the third pixel byte in <span class="register">D'</span> to 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55724"></span>55724</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="1">Switch back to the normal registers.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55725"></span>55725</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="5">Fetch the second mask byte into <span class="register">C'</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55726"></span>55726</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55727"></span>55727</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55728"></span>55728</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55729"></span>55729</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55730"></span>55730</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="5">Fetch the second pixel byte into <span class="register">L'</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55731"></span>55731</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55732"></span>55732</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55733"></span>55733</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55734"></span>55734</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55735"></span>
+<div class="comments">
+<div class="paragraph">
+Shift the row to the right, so that the pointer can move by less than one character square.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55735"></span>55735</td>
+<td class="instruction">LD A,(58347)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="58347.html">PointerHorizontalPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55738"></span>55738</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55740"></span>55740</td>
+<td class="instruction">JR Z,<a href="55662.html#55759">Draw_Pointer_DrawRow</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="55662.html#55759">Draw_Pointer_DrawRow</a> if there is nothing to shift.</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Pointer_Shift_Loop</td>
+<td class="address-2"><span id="55742"></span>55742</td>
+<td class="instruction">SCF</td>
+<td class="comment-1" rowspan="4">Shift the mask to the right by one pixel, adding a set bit on the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55743"></span>55743</td>
+<td class="instruction">RR B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55745"></span>55745</td>
+<td class="instruction">RR C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55747"></span>55747</td>
+<td class="instruction">RR E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55749"></span>55749</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="4">Shift the pixels to the right by one pixel, adding a reset bit on the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55750"></span>55750</td>
+<td class="instruction">RR H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55752"></span>55752</td>
+<td class="instruction">RR L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55754"></span>55754</td>
+<td class="instruction">RR D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55756"></span>55756</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1">Decrease the shift counter by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55757"></span>55757</td>
+<td class="instruction">JR NZ,<a href="55662.html#55742">Draw_Pointer_Shift_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="55662.html#55742">Draw_Pointer_Shift_Loop</a> until the row is in the right place.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55759"></span>
+<div class="comments">
+<div class="paragraph">
+Draw all three bytes. The mask cuts a hole in what is on the screen, and then the pixels are merged into it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Pointer_DrawRow</td>
+<td class="address-2"><span id="55759"></span>55759</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="7">Draw the first byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55760"></span>55760</td>
+<td class="instruction">LD A,(DE)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55761"></span>55761</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55762"></span>55762</td>
+<td class="instruction">AND B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55763"></span>55763</td>
+<td class="instruction">OR H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55764"></span>55764</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55765"></span>55765</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55766"></span>55766</td>
+<td class="instruction">INC E</td>
+<td class="comment-1" rowspan="1">Move right by one byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55767"></span>55767</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="6">Draw the second byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55768"></span>55768</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55769"></span>55769</td>
+<td class="instruction">AND C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55770"></span>55770</td>
+<td class="instruction">OR L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55771"></span>55771</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55772"></span>55772</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55773"></span>55773</td>
+<td class="instruction">INC E</td>
+<td class="comment-1" rowspan="1">Move right by one byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55774"></span>55774</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="6">Draw the third byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55775"></span>55775</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55776"></span>55776</td>
+<td class="instruction">AND E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55777"></span>55777</td>
+<td class="instruction">OR D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55778"></span>55778</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55779"></span>55779</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55780"></span>55780</td>
+<td class="instruction">DEC E</td>
+<td class="comment-1" rowspan="2">Move back to the start of the row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55781"></span>55781</td>
+<td class="instruction">DEC E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55782"></span>55782</td>
+<td class="instruction">CALL <a href="55367.html">Step_ScreenRowDown_Destination</a></td>
+<td class="comment-1" rowspan="1">Call <a href="55367.html">Step_ScreenRowDown_Destination</a> to move down one row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55785"></span>55785</td>
+<td class="instruction">DJNZ <a href="55662.html#55713">Draw_Pointer_Row</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one and loop back to <a href="55662.html#55713">Draw_Pointer_Row</a> until the pointer is drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55787"></span>55787</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55651.html">55651</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55662">Map</a></td>
+<td class="next">
+Next: <a href="55788.html">55788</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../../asm/D96E.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Data at 57380</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Data at 57380. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Data at 57380" />
+<meta property="og:description" content="Zombi: Data at 57380. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/57380.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/57380.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Data at 57380",
+"name": "Zombi: Data at 57380",
+"description": "Zombi: Data at 57380. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/57380.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 57380"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/57380.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="57297.html">57297</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#57380">Map</a></td>
+<td class="next">
+Next: <a href="57444.html">57444</a>
+</td>
+</tr>
+</table>
+<div class="description">57380: Graphics: Hand Pointer</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The pointer when holding an object to put down. Each row is two pairs of mask and pixel bytes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_HandPointer</td>
+<td class="address-1"><span id="57380"></span>57380</td>
+<td class="instruction">DEFB 7,0,255,0</td>
+<td class="comment-1" rowspan="16"><img alt="pointer-hand" src="../../images/udgs/pointer-hand.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57384"></span>57384</td>
+<td class="instruction">DEFB 3,112,224,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57388"></span>57388</td>
+<td class="instruction">DEFB 1,120,192,14</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57392"></span>57392</td>
+<td class="instruction">DEFB 0,60,128,30</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57396"></span>57396</td>
+<td class="instruction">DEFB 128,31,0,60</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57400"></span>57400</td>
+<td class="instruction">DEFB 192,15,1,248</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57404"></span>57404</td>
+<td class="instruction">DEFB 128,23,1,248</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57408"></span>57408</td>
+<td class="instruction">DEFB 0,59,1,248</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57412"></span>57412</td>
+<td class="instruction">DEFB 0,47,1,248</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57416"></span>57416</td>
+<td class="instruction">DEFB 0,119,1,252</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57420"></span>57420</td>
+<td class="instruction">DEFB 0,95,1,252</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57424"></span>57424</td>
+<td class="instruction">DEFB 0,111,1,248</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57428"></span>57428</td>
+<td class="instruction">DEFB 0,63,3,240</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57432"></span>57432</td>
+<td class="instruction">DEFB 128,15,7,224</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57436"></span>57436</td>
+<td class="instruction">DEFB 224,1,15,192</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57440"></span>57440</td>
+<td class="instruction">DEFB 255,0,31,0</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="57297.html">57297</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#57380">Map</a></td>
+<td class="next">
+Next: <a href="57444.html">57444</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../../asm/E024.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

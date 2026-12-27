@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Routine at 55641</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Routine at 55641. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Routine at 55641" />
+<meta property="og:description" content="Zombi: Routine at 55641. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/55641.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/55641.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Routine at 55641",
+"name": "Zombi: Routine at 55641",
+"description": "Zombi: Routine at 55641. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/55641.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 55641"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/55641.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55616.html">55616</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55641">Map</a></td>
+<td class="next">
+Next: <a href="55646.html">55646</a>
+</td>
+</tr>
+</table>
+<div class="description">55641: Add Offset</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="51155.html">Handle_Pointer_Action</a>, <a href="52847.html">Drop_All_Items</a>, <a href="52930.html">Find_Next_Object</a>, <a href="53923.html">Test_Zombie_Appears</a>, <a href="54797.html">Play_Sound</a>, <a href="56532.html">Load_Character</a> and <a href="56701.html">Display_Container_Object</a>.
+</div>
+<div class="paragraph">
+Adds a small number to an address.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Number to add</td>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Address</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Updated address</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Add_Offset</td>
+<td class="address-2"><span id="55641"></span>55641</td>
+<td class="instruction">ADD A,L</td>
+<td class="comment-1" rowspan="2">Add the number to the low byte of the address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55642"></span>55642</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55643"></span>55643</td>
+<td class="instruction">RET NC</td>
+<td class="comment-1" rowspan="1">Return if the high byte doesn't need to change.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55644"></span>55644</td>
+<td class="instruction">INC H</td>
+<td class="comment-1" rowspan="1">Increase the high byte by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55645"></span>55645</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55616.html">55616</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55641">Map</a></td>
+<td class="next">
+Next: <a href="55646.html">55646</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../../asm/D959.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

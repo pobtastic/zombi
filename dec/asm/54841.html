@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Routine at 54841</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Routine at 54841. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Routine at 54841" />
+<meta property="og:description" content="Zombi: Routine at 54841. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/54841.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/54841.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Routine at 54841",
+"name": "Zombi: Routine at 54841",
+"description": "Zombi: Routine at 54841. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/54841.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 54841"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/54841.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54797.html">54797</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54841">Map</a></td>
+<td class="next">
+Next: <a href="54907.html">54907</a>
+</td>
+</tr>
+</table>
+<div class="description">54841: Draw Room Outline</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="56004.html">Draw_Room</a>.
+</div>
+<div class="paragraph">
+Draws all of the lines for a room.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Pointer to the outline data</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Room_Outline</td>
+<td class="address-2"><span id="54841"></span>54841</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="2">Fetch the texture level and write it to *<a href="58360.html">LineTextureLevel</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54842"></span>54842</td>
+<td class="instruction">LD (58360),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54845"></span>54845</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the first position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54846"></span>54846</td>
+<td class="instruction">LD A,255</td>
+<td class="comment-1" rowspan="2">Write 255 to *<a href="58300.html">LinePattern</a>, which is a solid line.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54848"></span>54848</td>
+<td class="instruction">LD (58300),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54851"></span>54851</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="58362.html">LinePatternFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54852"></span>54852</td>
+<td class="instruction">LD (58362),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54855"></span>54855</td>
+<td class="instruction">LD DE,4660</td>
+<td class="comment-1" rowspan="2">Write 4660 to *<a href="58358.html">LineRandomSeed</a>. Every room starts with the same seed, so it looks the same each time.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54858"></span>54858</td>
+<td class="instruction">LD (58358),DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54862"></span>54862</td>
+<td class="instruction">LD D,(HL)</td>
+<td class="comment-1" rowspan="1">Fetch the vertical starting position into <span class="register">D</span>.</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Room_Outline_StartPosition</td>
+<td class="address-2"><span id="54863"></span>54863</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the horizontal position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54864"></span>54864</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="1">Fetch it into <span class="register">E</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54865"></span>54865</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the next pair of co-ordinates.</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Room_Outline_NextLine</td>
+<td class="address-2"><span id="54866"></span>54866</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="4">Fetch the end of the line into <span class="register">BC</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54867"></span>54867</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54868"></span>54868</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54869"></span>54869</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54870"></span>54870</td>
+<td class="instruction">CALL <a href="54907.html">Draw_Line</a></td>
+<td class="comment-1" rowspan="1">Call <a href="54907.html">Draw_Line</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54873"></span>54873</td>
+<td class="instruction">LD E,C</td>
+<td class="comment-1" rowspan="2">The next line starts from where this one finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54874"></span>54874</td>
+<td class="instruction">LD D,B</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="54875"></span>
+<div class="comments">
+<div class="paragraph">
+Find out what is next.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Room_Outline_TestCode</td>
+<td class="address-2"><span id="54875"></span>54875</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Fetch the next byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54876"></span>54876</td>
+<td class="instruction">CP 255</td>
+<td class="comment-1" rowspan="2">Jump to <a href="54841.html#54906">Draw_Room_Outline_Return</a> if this is the terminator.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54878"></span>54878</td>
+<td class="instruction">JR Z,<a href="54841.html#54906">Draw_Room_Outline_Return</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54880"></span>54880</td>
+<td class="instruction">CP 254</td>
+<td class="comment-1" rowspan="2">Jump to <a href="54841.html#54893">Draw_Room_Outline_SetPattern</a> if this changes the line pattern.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54882"></span>54882</td>
+<td class="instruction">JR Z,<a href="54841.html#54893">Draw_Room_Outline_SetPattern</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54884"></span>54884</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="2">Jump back to <a href="54841.html#54866">Draw_Room_Outline_NextLine</a> if this is another pair of co-ordinates.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54885"></span>54885</td>
+<td class="instruction">JP P,<a href="54841.html#54866">Draw_Room_Outline_NextLine</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="54888"></span>
+<div class="comments">
+<div class="paragraph">
+Bit 7 is set, so this is a new place to start from.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54888"></span>54888</td>
+<td class="instruction">AND %01111111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-6, which is the vertical position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54890"></span>54890</td>
+<td class="instruction">LD D,A</td>
+<td class="comment-1" rowspan="1">Copy it into <span class="register">D</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54891"></span>54891</td>
+<td class="instruction">JR <a href="54841.html#54863">Draw_Room_Outline_StartPosition</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="54841.html#54863">Draw_Room_Outline_StartPosition</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="54893"></span>
+<div class="comments">
+<div class="paragraph">
+Change to a new line pattern, which also turns off the texture for the rest of the room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Room_Outline_SetPattern</td>
+<td class="address-2"><span id="54893"></span>54893</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Fetch the new pattern.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54894"></span>54894</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54895"></span>54895</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the next byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54896"></span>54896</td>
+<td class="instruction">LD (58300),A</td>
+<td class="comment-1" rowspan="1">Write the pattern to *<a href="58300.html">LinePattern</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54899"></span>54899</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="2">Write 1 to *<a href="58362.html">LinePatternFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54901"></span>54901</td>
+<td class="instruction">LD (58362),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54904"></span>54904</td>
+<td class="instruction">JR <a href="54841.html#54875">Draw_Room_Outline_TestCode</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="54841.html#54875">Draw_Room_Outline_TestCode</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="54906"></span>
+<div class="comments">
+<div class="paragraph">
+All of the lines have been drawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Room_Outline_Return</td>
+<td class="address-2"><span id="54906"></span>54906</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54797.html">54797</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54841">Map</a></td>
+<td class="next">
+Next: <a href="54907.html">54907</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../../asm/D639.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

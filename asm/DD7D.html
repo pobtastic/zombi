@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Routine at DD7D</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Routine at DD7D. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Routine at DD7D" />
+<meta property="og:description" content="Zombi: Routine at DD7D. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/DD7D.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/DD7D.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Routine at DD7D",
+"name": "Zombi: Routine at DD7D",
+"description": "Zombi: Routine at DD7D. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/DD7D.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at DD7D"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/DD7D.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="DD5F.html">DD5F</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#dd7d">Map</a></td>
+<td class="next">
+Next: <a href="DDCF.html">DDCF</a>
+</td>
+</tr>
+</table>
+<div class="description">DD7D: Display Container Object</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="C686.html">Run_Game</a> and <a href="DCD4.html">Load_Character</a>.
+</div>
+<div class="paragraph">
+Draws the current object from inside the open container, if there is one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Display_Container_Object</td>
+<td class="address-2"><span id="dd7d"></span>DD7D</td>
+<td class="instruction">LD HL,$5035</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at 5035 (screen buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dd80"></span>DD80</td>
+<td class="instruction">LD E,$00</td>
+<td class="comment-1" rowspan="1">Set the byte to write to 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dd82"></span>DD82</td>
+<td class="instruction">LD BC,$2004</td>
+<td class="comment-1" rowspan="1">Set a height of 20 and a width of 04.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dd85"></span>DD85</td>
+<td class="instruction">CALL <a href="DDF2.html">Fill_Screen_Area</a></td>
+<td class="comment-1" rowspan="1">Call <a href="DDF2.html">Fill_Screen_Area</a> to clear what was there before.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="dd88"></span>
+<div class="comments">
+<div class="paragraph">
+An open container which is being held is used before one in the room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dd88"></span>DD88</td>
+<td class="instruction">LD A,($E3FD)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="DD7D.html#dd94">Display_Container_Object_FindObject</a> if *<a href="E3FD.html">HeldContainer</a> is set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dd8b"></span>DD8B</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dd8c"></span>DD8C</td>
+<td class="instruction">JR NZ,<a href="DD7D.html#dd94">Display_Container_Object_FindObject</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dd8e"></span>DD8E</td>
+<td class="instruction">LD A,($E3FC)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="DD7D.html#ddce">Display_Container_Object_Return</a> if *<a href="E3FC.html">RoomContainer</a> shows that there isn't one in the room either.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dd91"></span>DD91</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dd92"></span>DD92</td>
+<td class="instruction">JR Z,<a href="DD7D.html#ddce">Display_Container_Object_Return</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="dd94"></span>
+<div class="comments">
+<div class="paragraph">
+Look for something inside the container, starting with the last one which was shown.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Display_Container_Object_FindObject</td>
+<td class="address-2"><span id="dd94"></span>DD94</td>
+<td class="instruction">OR %10000000</td>
+<td class="comment-1" rowspan="1">Set bit 7 of the container number.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dd96"></span>DD96</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">Copy the location into <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dd97"></span>DD97</td>
+<td class="instruction">LD HL,($E3DC)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="E3DC.html">ContainerObjectPointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dd9a"></span>DD9A</td>
+<td class="instruction">LD E,$02</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">E</span> of 02, so that every object is searched even when starting part of the way through.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dd9c"></span>DD9C</td>
+<td class="instruction">LD A,($E3DE)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="E3DE.html">ContainerObject</a> into <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dd9f"></span>DD9F</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label">Display_Container_Object_Loop</td>
+<td class="address-2"><span id="dda0"></span>DDA0</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="DD7D.html#ddb4">Display_Container_Object_Next</a> if this object isn't in the container.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dda1"></span>DDA1</td>
+<td class="instruction">CP C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dda2"></span>DDA2</td>
+<td class="instruction">JR NZ,<a href="DD7D.html#ddb4">Display_Container_Object_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dda4"></span>DDA4</td>
+<td class="instruction">LD ($E3DC),HL</td>
+<td class="comment-1" rowspan="1">Write the object pointer to *<a href="E3DC.html">ContainerObjectPointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dda7"></span>DDA7</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="2">Write the object number to *<a href="E3DE.html">ContainerObject</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dda8"></span>DDA8</td>
+<td class="instruction">LD ($E3DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ddab"></span>DDAB</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="4">These four instructions have no effect.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ddac"></span>DDAC</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ddad"></span>DDAD</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ddae"></span>DDAE</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ddaf"></span>DDAF</td>
+<td class="instruction">CALL <a href="DB6C.html">Draw_Object</a></td>
+<td class="comment-1" rowspan="1">Call <a href="DB6C.html">Draw_Object</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ddb2"></span>DDB2</td>
+<td class="instruction">EI</td>
+<td class="comment-1" rowspan="1">Enable interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ddb3"></span>DDB3</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ddb4"></span>
+<div class="comments">
+<div class="paragraph">
+Try the next object.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Display_Container_Object_Next</td>
+<td class="address-2"><span id="ddb4"></span>DDB4</td>
+<td class="instruction">LD A,$07</td>
+<td class="comment-1" rowspan="2">Move on to the next object using <a href="D959.html">Add_Offset</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ddb6"></span>DDB6</td>
+<td class="instruction">CALL <a href="D959.html">Add_Offset</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ddb9"></span>DDB9</td>
+<td class="instruction">INC B</td>
+<td class="comment-1" rowspan="1">Increase the object number by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ddba"></span>DDBA</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="3">Jump back to <a href="DD7D.html#dda0">Display_Container_Object_Loop</a> if this isn't the end of the objects.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ddbb"></span>DDBB</td>
+<td class="instruction">CP $6F</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ddbd"></span>DDBD</td>
+<td class="instruction">JR NZ,<a href="DD7D.html#dda0">Display_Container_Object_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ddbf"></span>DDBF</td>
+<td class="instruction">LD HL,$F420</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="F420.html">Objects</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ddc2"></span>DDC2</td>
+<td class="instruction">LD B,$00</td>
+<td class="comment-1" rowspan="1">Set the object number to 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ddc4"></span>DDC4</td>
+<td class="instruction">DEC E</td>
+<td class="comment-1" rowspan="1">Decrease the counter by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ddc5"></span>DDC5</td>
+<td class="instruction">JR NZ,<a href="DD7D.html#dda0">Display_Container_Object_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="DD7D.html#dda0">Display_Container_Object_Loop</a> to search from the beginning, but only once.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ddc7"></span>
+<div class="comments">
+<div class="paragraph">
+The container is empty.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ddc7"></span>DDC7</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="E3DE.html">ContainerObject</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ddc8"></span>DDC8</td>
+<td class="instruction">LD ($E3DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ddcb"></span>DDCB</td>
+<td class="instruction">LD ($E3DC),HL</td>
+<td class="comment-1" rowspan="1">Write <a href="F420.html">Objects</a> to *<a href="E3DC.html">ContainerObjectPointer</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ddce"></span>
+<div class="comments">
+<div class="paragraph">
+There is nothing else to draw.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Display_Container_Object_Return</td>
+<td class="address-2"><span id="ddce"></span>DDCE</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="DD5F.html">DD5F</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#dd7d">Map</a></td>
+<td class="next">
+Next: <a href="DDCF.html">DDCF</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../dec/asm/56701.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

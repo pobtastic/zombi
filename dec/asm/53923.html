@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Routine at 53923</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Routine at 53923. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Routine at 53923" />
+<meta property="og:description" content="Zombi: Routine at 53923. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/53923.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/53923.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Routine at 53923",
+"name": "Zombi: Routine at 53923",
+"description": "Zombi: Routine at 53923. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/53923.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 53923"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/53923.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="53798.html">53798</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#53923">Map</a></td>
+<td class="next">
+Next: <a href="54086.html">54086</a>
+</td>
+</tr>
+</table>
+<div class="description">53923: Test Zombie Appears</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="50822.html">Run_Game</a>.
+</div>
+<div class="paragraph">
+Decides if a zombie (or a punk) should appear in the current room. Once all of the zombies have been cleared, this also moves the game on to the next stage.
+</div>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">F</td>
+<td class="register-desc">The carry flag is set if one has appeared</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53923"></span>
+<div class="comments">
+<div class="paragraph">
+Until all three of the doors are blocked, more zombies will always get in.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Test_Zombie_Appears</td>
+<td class="address-2"><span id="53923"></span>53923</td>
+<td class="instruction">LD A,(58378)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="53923.html#53935">Test_Zombie_Appears_TestRoom</a> if *<a href="58378.html">BlockedDoors</a> is 7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53926"></span>53926</td>
+<td class="instruction">CP 7</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53928"></span>53928</td>
+<td class="instruction">JR Z,<a href="53923.html#53935">Test_Zombie_Appears_TestRoom</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53930"></span>53930</td>
+<td class="instruction">LD A,16</td>
+<td class="comment-1" rowspan="2">Write 16 to *<a href="58371.html">EncounterCountdown</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53932"></span>53932</td>
+<td class="instruction">LD (58371),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53935"></span>
+<div class="comments">
+<div class="paragraph">
+There can only be one zombie at a time, and some rooms are always safe.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Test_Zombie_Appears_TestRoom</td>
+<td class="address-2"><span id="53935"></span>53935</td>
+<td class="instruction">LD A,(58337)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="58337.html">ZombieStrength</a> is not 0, as there is already a zombie here.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53938"></span>53938</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53939"></span>53939</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53940"></span>53940</td>
+<td class="instruction">LD A,(58322)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="58322.html">CurrentRoom</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53943"></span>53943</td>
+<td class="instruction">CP 11</td>
+<td class="comment-1" rowspan="2">Return if this is the cold store (room 11), where bodies are disposed of.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53945"></span>53945</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53946"></span>53946</td>
+<td class="instruction">CP 75</td>
+<td class="comment-1" rowspan="2">Return if this is the first truck cab (room 75).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53948"></span>53948</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53949"></span>53949</td>
+<td class="instruction">CP 76</td>
+<td class="comment-1" rowspan="2">Return if this is the helicopter cockpit (room 76).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53951"></span>53951</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53952"></span>53952</td>
+<td class="instruction">CP 80</td>
+<td class="comment-1" rowspan="2">Return if this is the second truck cab (room 80).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53954"></span>53954</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53955"></span>53955</td>
+<td class="instruction">CP 81</td>
+<td class="comment-1" rowspan="2">Return if this is the third truck cab (room 81).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53957"></span>53957</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53958"></span>53958</td>
+<td class="instruction">CP 62</td>
+<td class="comment-1" rowspan="2">Return if this is the roof with the helicopter (room 62).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53960"></span>53960</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53961"></span>53961</td>
+<td class="instruction">CP 61</td>
+<td class="comment-1" rowspan="2">Return if this is the way to the roof (room 61).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53963"></span>53963</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53964"></span>
+<div class="comments">
+<div class="paragraph">
+Zombies never run out in rooms 64 to 74, which are outside.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53964"></span>53964</td>
+<td class="instruction">CP 64</td>
+<td class="comment-1" rowspan="2">Jump to <a href="53923.html#53972">Test_Zombie_Appears_TestCountdown</a> if the room is less than 64.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53966"></span>53966</td>
+<td class="instruction">JR C,<a href="53923.html#53972">Test_Zombie_Appears_TestCountdown</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53968"></span>53968</td>
+<td class="instruction">CP 75</td>
+<td class="comment-1" rowspan="2">Jump to <a href="53923.html#54058">Test_Zombie_Appears_TestDelay</a> if the room is less than 75.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53970"></span>53970</td>
+<td class="instruction">JR C,<a href="53923.html#54058">Test_Zombie_Appears_TestDelay</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53972"></span>
+<div class="comments">
+<div class="paragraph">
+Inside, only so many of them will appear.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Test_Zombie_Appears_TestCountdown</td>
+<td class="address-2"><span id="53972"></span>53972</td>
+<td class="instruction">LD A,(58371)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="53923.html#54058">Test_Zombie_Appears_TestDelay</a> if *<a href="58371.html">EncounterCountdown</a> is not 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53975"></span>53975</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53976"></span>53976</td>
+<td class="instruction">JR NZ,<a href="53923.html#54058">Test_Zombie_Appears_TestDelay</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53978"></span>
+<div class="comments">
+<div class="paragraph">
+There are no more to come, so test if all of the bodies have been removed from the building.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53978"></span>53978</td>
+<td class="instruction">LD HL,62727</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="62496.html#62727">Object_FirstZombieBody</a> (33).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53981"></span>53981</td>
+<td class="instruction">LD B,10</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the 10 bodies in the first group.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53983"></span>53983</td>
+<td class="instruction">LD C,2</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">C</span> for the 2 groups of bodies.</td>
+</tr>
+<tr>
+<td class="asm-label">Test_Zombie_Appears_TestBody_Loop</td>
+<td class="address-2"><span id="53985"></span>53985</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Fetch the location of the body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53986"></span>53986</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="53923.html#54051">Test_Zombie_Appears_None</a> if it is being held, or is inside something.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53987"></span>53987</td>
+<td class="instruction">JP M,<a href="53923.html#54051">Test_Zombie_Appears_None</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53990"></span>53990</td>
+<td class="instruction">JR Z,<a href="53923.html#53996">Test_Zombie_Appears_NextBody</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="53923.html#53996">Test_Zombie_Appears_NextBody</a> if it isn't being used, or has been disposed of.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53992"></span>53992</td>
+<td class="instruction">CP 64</td>
+<td class="comment-1" rowspan="2">Jump to <a href="53923.html#54051">Test_Zombie_Appears_None</a> if it is in a room which is less than 64, as this is still inside.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53994"></span>53994</td>
+<td class="instruction">JR C,<a href="53923.html#54051">Test_Zombie_Appears_None</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53996"></span>
+<div class="comments">
+<div class="paragraph">
+Carry on with the next body.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Test_Zombie_Appears_NextBody</td>
+<td class="address-2"><span id="53996"></span>53996</td>
+<td class="instruction">LD A,7</td>
+<td class="comment-1" rowspan="2">Move on to the next object using <a href="55641.html">Add_Offset</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53998"></span>53998</td>
+<td class="instruction">CALL <a href="55641.html">Add_Offset</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54001"></span>54001</td>
+<td class="instruction">DJNZ <a href="53923.html#53985">Test_Zombie_Appears_TestBody_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the bodies counter by one and loop back to <a href="53923.html#53985">Test_Zombie_Appears_TestBody_Loop</a> until the group is finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54003"></span>54003</td>
+<td class="instruction">LD HL,63021</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="62496.html#63021">Object_EleventhZombieBody</a> (75).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54006"></span>54006</td>
+<td class="instruction">LD B,36</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the 36 bodies in the second group.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54008"></span>54008</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="1">Decrease the groups counter by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54009"></span>54009</td>
+<td class="instruction">JR NZ,<a href="53923.html#53985">Test_Zombie_Appears_TestBody_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="53923.html#53985">Test_Zombie_Appears_TestBody_Loop</a> if there is another group to test.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="54011"></span>
+<div class="comments">
+<div class="paragraph">
+The building is clear, so move on to the next stage.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54011"></span>54011</td>
+<td class="instruction">LD HL,58376</td>
+<td class="comment-1" rowspan="4">Jump to <a href="53923.html#54053">Test_Zombie_Appears_TestPunks</a> if *<a href="58376.html">GameStage</a> is not 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54014"></span>54014</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54015"></span>54015</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54016"></span>54016</td>
+<td class="instruction">JR NZ,<a href="53923.html#54053">Test_Zombie_Appears_TestPunks</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54018"></span>54018</td>
+<td class="instruction">INC (HL)</td>
+<td class="comment-1" rowspan="1">Increase *<a href="58376.html">GameStage</a> by one.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="54019"></span>
+<div class="comments">
+<div class="paragraph">
+All of the zombies are gone, but now the punks arrive. They get in by opening one of the blocked doors.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54019"></span>54019</td>
+<td class="instruction">LD A,5</td>
+<td class="comment-1" rowspan="2">Write 5 to *<a href="58378.html">BlockedDoors</a>, which opens the main entrance again.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54021"></span>54021</td>
+<td class="instruction">LD (58378),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54024"></span>54024</td>
+<td class="instruction">LD A,32</td>
+<td class="comment-1" rowspan="2">Write 32 to *<a href="62496.html#62852">Object_FirstTruckIgnition_Flags</a>, to lock it again.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54026"></span>54026</td>
+<td class="instruction">LD (62852),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54029"></span>54029</td>
+<td class="instruction">LD HL,16717</td>
+<td class="comment-1" rowspan="2">Write 77 and 65 to *<a href="56961.html#57066">Map_FirstTruck</a> and *<a href="56961.html#57067">Map_MainEntrance</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54032"></span>54032</td>
+<td class="instruction">LD (57066),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54035"></span>54035</td>
+<td class="instruction">LD A,78</td>
+<td class="comment-1" rowspan="2">Write 78 to *<a href="56961.html#57068">Map_PunksVan</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54037"></span>54037</td>
+<td class="instruction">LD (57068),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54040"></span>54040</td>
+<td class="instruction">LD A,19</td>
+<td class="comment-1" rowspan="2">Write 19 to *<a href="57297.html#57315">RoomFlags_MainEntranceCorridor</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54042"></span>54042</td>
+<td class="instruction">LD (57315),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54045"></span>54045</td>
+<td class="instruction">LD HL,57066</td>
+<td class="comment-1" rowspan="2">Write <a href="56961.html#57066">Map_FirstTruck</a> to *<a href="57444.html#57472">RoomLink_FirstTruck</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54048"></span>54048</td>
+<td class="instruction">LD (57472),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="54051"></span>
+<div class="comments">
+<div class="paragraph">
+Nothing has appeared.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Test_Zombie_Appears_None</td>
+<td class="address-2"><span id="54051"></span>54051</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Reset the carry flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54052"></span>54052</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="54053"></span>
+<div class="comments">
+<div class="paragraph">
+The building was already clear of zombies, so this time it was the punks.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Test_Zombie_Appears_TestPunks</td>
+<td class="address-2"><span id="54053"></span>54053</td>
+<td class="instruction">CP 1</td>
+<td class="comment-1" rowspan="2">Return if the stage is not 1, as the punks have already been cleared.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54055"></span>54055</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="54056"></span>
+<div class="comments">
+<div class="paragraph">
+Move on to the last stage, where the player has to escape.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54056"></span>54056</td>
+<td class="instruction">INC (HL)</td>
+<td class="comment-1" rowspan="1">Increase *<a href="58376.html">GameStage</a> by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54057"></span>54057</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="54058"></span>
+<div class="comments">
+<div class="paragraph">
+A zombie can appear here, but not too soon after the last one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Test_Zombie_Appears_TestDelay</td>
+<td class="address-2"><span id="54058"></span>54058</td>
+<td class="instruction">LD HL,58339</td>
+<td class="comment-1" rowspan="4">Return if *<a href="58339.html">EncounterDelay</a> is not 0, as it is too soon.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54061"></span>54061</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54062"></span>54062</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54063"></span>54063</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="54064"></span>
+<div class="comments">
+<div class="paragraph">
+Here it comes!
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54064"></span>54064</td>
+<td class="instruction">LD (HL),40</td>
+<td class="comment-1" rowspan="1">Write 40 to *<a href="58339.html">EncounterDelay</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54066"></span>54066</td>
+<td class="instruction">LD HL,58371</td>
+<td class="comment-1" rowspan="5">Decrease *<a href="58371.html">EncounterCountdown</a> by one, unless it is already 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54069"></span>54069</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54070"></span>54070</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54071"></span>54071</td>
+<td class="instruction">JR Z,<a href="53923.html#54074">Test_Zombie_Appears_Create</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54073"></span>54073</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="54074"></span>
+<div class="comments">
+<div class="paragraph">
+Set up the zombie.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Test_Zombie_Appears_Create</td>
+<td class="address-2"><span id="54074"></span>54074</td>
+<td class="instruction">LD A,224</td>
+<td class="comment-1" rowspan="2">Write 224 to *<a href="58337.html">ZombieStrength</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54076"></span>54076</td>
+<td class="instruction">LD (58337),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54079"></span>54079</td>
+<td class="instruction">LD A,120</td>
+<td class="comment-1" rowspan="2">Write 120 to *<a href="58338.html">ZombieAttackTimer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54081"></span>54081</td>
+<td class="instruction">LD (58338),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54084"></span>54084</td>
+<td class="instruction">SCF</td>
+<td class="comment-1" rowspan="1">Set the carry flag to show that a zombie has appeared.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54085"></span>54085</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="53798.html">53798</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#53923">Map</a></td>
+<td class="next">
+Next: <a href="54086.html">54086</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../../asm/D2A3.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Routine at 55897</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Routine at 55897. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Routine at 55897" />
+<meta property="og:description" content="Zombi: Routine at 55897. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/55897.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/55897.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Routine at 55897",
+"name": "Zombi: Routine at 55897",
+"description": "Zombi: Routine at 55897. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/55897.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 55897"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/55897.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55890.html">55890</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55897">Map</a></td>
+<td class="next">
+Next: <a href="55964.html">55964</a>
+</td>
+</tr>
+</table>
+<div class="description">55897: Display Clock</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="56230.html">Handle_Interrupt</a>.
+</div>
+<div class="paragraph">
+Prints the time whenever the seconds have changed. The colon flashes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Display_Clock</td>
+<td class="address-2"><span id="55897"></span>55897</td>
+<td class="instruction">LD A,(58366)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="58366.html">DisplayedClockTicks</a> into <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55900"></span>55900</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55901"></span>55901</td>
+<td class="instruction">LD A,(58304)</td>
+<td class="comment-1" rowspan="3">Return if it is the same as *<a href="58304.html">ClockTicks</a>, as the clock hasn't changed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55904"></span>55904</td>
+<td class="instruction">CP C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55905"></span>55905</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55906"></span>55906</td>
+<td class="instruction">LD (58366),A</td>
+<td class="comment-1" rowspan="1">Write the new value to *<a href="58366.html">DisplayedClockTicks</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55909"></span>55909</td>
+<td class="instruction">LD HL,58306</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at *<a href="58306.html">ClockHours</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55912"></span>55912</td>
+<td class="instruction">LD B,2</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the 2 parts of the clock.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55914"></span>55914</td>
+<td class="instruction">LD DE,18649</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at 18649 (screen buffer).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55917"></span>
+<div class="comments">
+<div class="paragraph">
+Each part is two digits, with one in each half of the byte.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Display_Clock_Loop</td>
+<td class="address-2"><span id="55917"></span>55917</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="2">Fetch the hours or the minutes, and keep a copy in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55918"></span>55918</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55919"></span>55919</td>
+<td class="instruction">RRCA</td>
+<td class="comment-1" rowspan="4">Move the first digit into bits 0-3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55920"></span>55920</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55921"></span>55921</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55922"></span>55922</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55923"></span>55923</td>
+<td class="instruction">AND %00001111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55925"></span>55925</td>
+<td class="instruction">OR %00110000</td>
+<td class="comment-1" rowspan="1">Convert the digit into a character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55927"></span>55927</td>
+<td class="instruction">CALL <a href="56475.html">Print_Character</a></td>
+<td class="comment-1" rowspan="1">Call <a href="56475.html">Print_Character</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55930"></span>55930</td>
+<td class="instruction">INC E</td>
+<td class="comment-1" rowspan="1">Move right by one character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55931"></span>55931</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">Fetch the copy again for the second digit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55932"></span>55932</td>
+<td class="instruction">AND %00001111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55934"></span>55934</td>
+<td class="instruction">OR %00110000</td>
+<td class="comment-1" rowspan="1">Convert the digit into a character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55936"></span>55936</td>
+<td class="instruction">CALL <a href="56475.html">Print_Character</a></td>
+<td class="comment-1" rowspan="1">Call <a href="56475.html">Print_Character</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55939"></span>55939</td>
+<td class="instruction">DEC B</td>
+<td class="comment-1" rowspan="1">Decrease the counter by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55940"></span>55940</td>
+<td class="instruction">JR Z,<a href="55897.html#55963">Display_Clock_Return</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="55897.html#55963">Display_Clock_Return</a> if both parts have been printed.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55942"></span>
+<div class="comments">
+<div class="paragraph">
+Print the colon, or a space to make it flash.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55942"></span>55942</td>
+<td class="instruction">INC E</td>
+<td class="comment-1" rowspan="1">Move right by one character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55943"></span>55943</td>
+<td class="instruction">LD A,(58304)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="58304.html">ClockTicks</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55946"></span>55946</td>
+<td class="instruction">AND %00010000</td>
+<td class="comment-1" rowspan="1">Keep only bit 4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55948"></span>55948</td>
+<td class="instruction">JR Z,<a href="55897.html#55954">Display_Clock_Space</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="55897.html#55954">Display_Clock_Space</a> if this isn't set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55950"></span>55950</td>
+<td class="instruction">LD A,58</td>
+<td class="comment-1" rowspan="1">Set the character to a colon.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55952"></span>55952</td>
+<td class="instruction">JR <a href="55897.html#55956">Display_Clock_PrintSeparator</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="55897.html#55956">Display_Clock_PrintSeparator</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55954"></span>
+<div class="comments">
+<div class="paragraph">
+The colon is off.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Display_Clock_Space</td>
+<td class="address-2"><span id="55954"></span>55954</td>
+<td class="instruction">LD A,32</td>
+<td class="comment-1" rowspan="1">Set the character to a space.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55956"></span>
+<div class="comments">
+<div class="paragraph">
+Print whichever was chosen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Display_Clock_PrintSeparator</td>
+<td class="address-2"><span id="55956"></span>55956</td>
+<td class="instruction">CALL <a href="56475.html">Print_Character</a></td>
+<td class="comment-1" rowspan="1">Call <a href="56475.html">Print_Character</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55959"></span>55959</td>
+<td class="instruction">INC E</td>
+<td class="comment-1" rowspan="1">Move right by one character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55960"></span>55960</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1">Move on to the minutes, which are stored just before the hours.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55961"></span>55961</td>
+<td class="instruction">JR <a href="55897.html#55917">Display_Clock_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="55897.html#55917">Display_Clock_Loop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55963"></span>
+<div class="comments">
+<div class="paragraph">
+The clock has been printed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Display_Clock_Return</td>
+<td class="address-2"><span id="55963"></span>55963</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55890.html">55890</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55897">Map</a></td>
+<td class="next">
+Next: <a href="55964.html">55964</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../../asm/DA59.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

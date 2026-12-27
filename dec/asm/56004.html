@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Routine at 56004</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Routine at 56004. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Routine at 56004" />
+<meta property="og:description" content="Zombi: Routine at 56004. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/56004.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/56004.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Routine at 56004",
+"name": "Zombi: Routine at 56004",
+"description": "Zombi: Routine at 56004. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/56004.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 56004"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/56004.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55964.html">55964</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56004">Map</a></td>
+<td class="next">
+Next: <a href="56134.html">56134</a>
+</td>
+</tr>
+</table>
+<div class="description">56004: Draw Room</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="50822.html">Run_Game</a>.
+</div>
+<div class="paragraph">
+Draws the outline of a room, then the tiles and finally any objects which are in it.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Room number</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Room</td>
+<td class="address-2"><span id="56004"></span>56004</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Stash the room number on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56005"></span>56005</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">Copy the room number into <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56006"></span>56006</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="3">Create an offset from the room number (two bytes for each) in <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56007"></span>56007</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56008"></span>56008</td>
+<td class="instruction">LD D,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56010"></span>56010</td>
+<td class="instruction">LD HL,24574</td>
+<td class="comment-1" rowspan="6">Fetch the offset of the outline from <a href="24576.html">Table_RoomOutlineOffsets</a>. Rooms are numbered from 1, so this starts from two bytes before the table.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56013"></span>56013</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56014"></span>56014</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56015"></span>56015</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56016"></span>56016</td>
+<td class="instruction">LD H,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56017"></span>56017</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56018"></span>56018</td>
+<td class="instruction">LD DE,24742</td>
+<td class="comment-1" rowspan="2">Add <a href="24742.html">RoomOutlines</a> to get the address of the outline.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56021"></span>56021</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56022"></span>56022</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the room number on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56023"></span>56023</td>
+<td class="instruction">CALL <a href="54841.html">Draw_Room_Outline</a></td>
+<td class="comment-1" rowspan="1">Call <a href="54841.html">Draw_Room_Outline</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56026"></span>56026</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the room number from the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56027"></span>
+<div class="comments">
+<div class="paragraph">
+Find the tiles for this room, by counting the terminators before it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56027"></span>56027</td>
+<td class="instruction">LD HL,49780</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="49780.html">RoomLayouts</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56030"></span>56030</td>
+<td class="instruction">LD E,C</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">E</span> from the room number.</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Room_FindTiles</td>
+<td class="address-2"><span id="56031"></span>56031</td>
+<td class="instruction">DEC E</td>
+<td class="comment-1" rowspan="1">Decrease the room counter by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56032"></span>56032</td>
+<td class="instruction">JR Z,<a href="56004.html#56044">Draw_Room_NextTile</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="56004.html#56044">Draw_Room_NextTile</a> if this is the right room.</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Room_FindTiles_Loop</td>
+<td class="address-2"><span id="56034"></span>56034</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Fetch the tile number.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56035"></span>56035</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the next byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56036"></span>56036</td>
+<td class="instruction">CP 255</td>
+<td class="comment-1" rowspan="2">Jump back to <a href="56004.html#56031">Draw_Room_FindTiles</a> if this is the terminator.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56038"></span>56038</td>
+<td class="instruction">JR Z,<a href="56004.html#56031">Draw_Room_FindTiles</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56040"></span>56040</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Skip the position of the tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56041"></span>56041</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56042"></span>56042</td>
+<td class="instruction">JR <a href="56004.html#56034">Draw_Room_FindTiles_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="56004.html#56034">Draw_Room_FindTiles_Loop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56044"></span>
+<div class="comments">
+<div class="paragraph">
+Draw all of the tiles in the room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Room_NextTile</td>
+<td class="address-2"><span id="56044"></span>56044</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Fetch the tile number.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56045"></span>56045</td>
+<td class="instruction">CP 255</td>
+<td class="comment-1" rowspan="2">Jump to <a href="56004.html#56103">Draw_Room_Objects</a> if this is the terminator.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56047"></span>56047</td>
+<td class="instruction">JR Z,<a href="56004.html#56103">Draw_Room_Objects</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56049"></span>56049</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">Copy the tile number into <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56050"></span>56050</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Fetch the horizontal position into <span class="register">E</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56051"></span>56051</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56052"></span>56052</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Fetch the vertical position into <span class="register">D</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56053"></span>56053</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56054"></span>56054</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Move on to the next tile, and stash the pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56055"></span>56055</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56056"></span>56056</td>
+<td class="instruction">CALL <a href="55015.html">Get_Buffer_Address</a></td>
+<td class="comment-1" rowspan="1">Call <a href="55015.html">Get_Buffer_Address</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56059"></span>56059</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the address on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56060"></span>56060</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="2">Copy the tile number into <span class="register">BC</span> and stash it on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56062"></span>56062</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56063"></span>56063</td>
+<td class="instruction">LD DE,225</td>
+<td class="comment-1" rowspan="1">Set the length of <a href="39544.html">Table_RoomTileWidths</a> in <span class="register">DE</span>, as the heights come straight after the widths.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56066"></span>56066</td>
+<td class="instruction">LD HL,39544</td>
+<td class="comment-1" rowspan="3">Fetch the width of the tile from <a href="39544.html">Table_RoomTileWidths</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56069"></span>56069</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56070"></span>56070</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56071"></span>56071</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="2">Fetch the height of the tile from <a href="39769.html">Table_RoomTileHeights</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56072"></span>56072</td>
+<td class="instruction">LD B,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56073"></span>56073</td>
+<td class="instruction">LD HL,39094</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="39094.html">Table_RoomTileOffsets</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56076"></span>56076</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Restore the tile number from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56077"></span>56077</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="5">Fetch the offset of the tile, using two bytes for each.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56078"></span>56078</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56079"></span>56079</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56080"></span>56080</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56081"></span>56081</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56082"></span>56082</td>
+<td class="instruction">LD HL,39994</td>
+<td class="comment-1" rowspan="2">Add <a href="39994.html">Graphics_RoomTiles</a> to get the address of the tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56085"></span>56085</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56086"></span>56086</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Restore the address to draw to from the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56087"></span>
+<div class="comments">
+<div class="paragraph">
+Copy the tile into the room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Room_TileRow_Loop</td>
+<td class="address-2"><span id="56087"></span>56087</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="2">Stash the size and the address on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56088"></span>56088</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56089"></span>56089</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="2">Copy one row of the tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56091"></span>56091</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56093"></span>56093</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="2">Restore the address and the size from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56094"></span>56094</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56095"></span>56095</td>
+<td class="instruction">CALL <a href="55349.html">Step_Drawing_Row_Down</a></td>
+<td class="comment-1" rowspan="1">Call <a href="55349.html">Step_Drawing_Row_Down</a> to move down one row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56098"></span>56098</td>
+<td class="instruction">DJNZ <a href="56004.html#56087">Draw_Room_TileRow_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one and loop back to <a href="56004.html#56087">Draw_Room_TileRow_Loop</a> until the tile is drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56100"></span>56100</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the tiles pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56101"></span>56101</td>
+<td class="instruction">JR <a href="56004.html#56044">Draw_Room_NextTile</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="56004.html#56044">Draw_Room_NextTile</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56103"></span>
+<div class="comments">
+<div class="paragraph">
+Draw all of the objects which are in the room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Room_Objects</td>
+<td class="address-2"><span id="56103"></span>56103</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="58364.html">RoomContainer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56104"></span>56104</td>
+<td class="instruction">LD (58364),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56107"></span>56107</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="2">Restore the room number from the stack into <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56108"></span>56108</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56109"></span>56109</td>
+<td class="instruction">LD HL,62496</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="62496.html">Objects</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56112"></span>56112</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="1">Set the object number in <span class="register">B</span> to 0.</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Room_Objects_Loop</td>
+<td class="address-2"><span id="56114"></span>56114</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="2">Stash the object number, the room number and the object pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56115"></span>56115</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56116"></span>56116</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Call <a href="56154.html">Draw_Room_Object</a> if the object is in this room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56117"></span>56117</td>
+<td class="instruction">CP (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56118"></span>56118</td>
+<td class="instruction">CALL Z,<a href="56154.html">Draw_Room_Object</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56121"></span>56121</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the object pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56122"></span>56122</td>
+<td class="instruction">LD DE,7</td>
+<td class="comment-1" rowspan="2">Add 0007 to move on to the next object.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56125"></span>56125</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56126"></span>56126</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the object number and the room number from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56127"></span>56127</td>
+<td class="instruction">INC B</td>
+<td class="comment-1" rowspan="1">Increase the object number by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56128"></span>56128</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="3">Jump back to <a href="56004.html#56114">Draw_Room_Objects_Loop</a> until all 111 objects have been tested.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56129"></span>56129</td>
+<td class="instruction">CP 111</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56131"></span>56131</td>
+<td class="instruction">JR NZ,<a href="56004.html#56114">Draw_Room_Objects_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56133"></span>56133</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55964.html">55964</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56004">Map</a></td>
+<td class="next">
+Next: <a href="56134.html">56134</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../../asm/DAC4.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

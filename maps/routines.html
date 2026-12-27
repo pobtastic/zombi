@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Routines</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Routines. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Routines" />
+<meta property="og:description" content="Zombi: Routines. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/maps/routines.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/maps/routines.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Routines",
+"name": "Zombi: Routines",
+"description": "Zombi: Routines. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/maps/routines.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routines"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/maps/routines.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="RoutinesMap">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<div class="map-intro"></div>
+<table class="map">
+<tr>
+<th>Address</th>
+<th>Description</th>
+</tr>
+<tr>
+<td class="map-c"><span id="c649"></span><a href="../asm/C649.html">C649</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/C649.html">Initialise Game</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="c686"></span><a href="../asm/C686.html">C686</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/C686.html">Run Game</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="c7b0"></span><a href="../asm/C7B0.html">C7B0</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/C7B0.html">Leave Rope</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="c7c8"></span><a href="../asm/C7C8.html">C7C8</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/C7C8.html">Place Object</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="c7d3"></span><a href="../asm/C7D3.html">C7D3</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/C7D3.html">Handle Pointer Action</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="cb29"></span><a href="../asm/CB29.html">CB29</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/CB29.html">Handle Panel Action</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="cdb2"></span><a href="../asm/CDB2.html">CDB2</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/CDB2.html">Load Tape Block</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="cdc0"></span><a href="../asm/CDC0.html">CDC0</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/CDC0.html">Put Down Object</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="ce68"></span><a href="../asm/CE68.html">CE68</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/CE68.html">Decrease Item Count</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="ce6f"></span><a href="../asm/CE6F.html">CE6F</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/CE6F.html">Drop All Items</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="ce96"></span><a href="../asm/CE96.html">CE96</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/CE96.html">Find Held Object Position</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="cea9"></span><a href="../asm/CEA9.html">CEA9</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/CEA9.html">Find Container Object Position</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="cec2"></span><a href="../asm/CEC2.html">CEC2</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/CEC2.html">Find Next Object</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="cede"></span><a href="../asm/CEDE.html">CEDE</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/CEDE.html">Find Previous Object</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="cefb"></span><a href="../asm/CEFB.html">CEFB</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/CEFB.html">Move Character</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d06c"></span><a href="../asm/D06C.html">D06C</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D06C.html">Prepare Room</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d0c7"></span><a href="../asm/D0C7.html">D0C7</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D0C7.html">Display Room</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d0e3"></span><a href="../asm/D0E3.html">D0E3</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D0E3.html">Colour Play Area</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d0fd"></span><a href="../asm/D0FD.html">D0FD</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D0FD.html">Fill Play Area Attributes</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d100"></span><a href="../asm/D100.html">D100</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D100.html">Fill Attributes</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d110"></span><a href="../asm/D110.html">D110</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D110.html">Reset Game</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d226"></span><a href="../asm/D226.html">D226</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D226.html">Set Room Colours</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d2a3"></span><a href="../asm/D2A3.html">D2A3</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D2A3.html">Test Zombie Appears</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d346"></span><a href="../asm/D346.html">D346</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D346.html">Decrease Encounter Delay</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d353"></span><a href="../asm/D353.html">D353</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D353.html">Scroll Message</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d390"></span><a href="../asm/D390.html">D390</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D390.html">Display Portraits</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d3b7"></span><a href="../asm/D3B7.html">D3B7</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D3B7.html">Display Portrait</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d3fe"></span><a href="../asm/D3FE.html">D3FE</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D3FE.html">Update Characters</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d505"></span><a href="../asm/D505.html">D505</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D505.html">Find Room Link</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d531"></span><a href="../asm/D531.html">D531</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D531.html">Change Control Method</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d556"></span><a href="../asm/D556.html">D556</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D556.html">Display Message And Wait</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d574"></span><a href="../asm/D574.html">D574</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D574.html">Display Game Won</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d60d"></span><a href="../asm/D60D.html">D60D</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D60D.html">Play Sound</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d639"></span><a href="../asm/D639.html">D639</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D639.html">Draw Room Outline</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d67b"></span><a href="../asm/D67B.html">D67B</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D67B.html">Draw Line</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d6e7"></span><a href="../asm/D6E7.html">D6E7</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D6E7.html">Get Buffer Address</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d71b"></span><a href="../asm/D71B.html">D71B</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D71B.html">Get Screen Address</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d749"></span><a href="../asm/D749.html">D749</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D749.html">Draw Line Pixel</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d7f6"></span><a href="../asm/D7F6.html">D7F6</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D7F6.html">Step Line Horizontally</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d7fc"></span><a href="../asm/D7FC.html">D7FC</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D7FC.html">Step Pixel Right</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d806"></span><a href="../asm/D806.html">D806</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D806.html">Step Pixel Left</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d810"></span><a href="../asm/D810.html">D810</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D810.html">Step Line Vertically</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d816"></span><a href="../asm/D816.html">D816</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D816.html">Step Buffer Row Down</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d81d"></span><a href="../asm/D81D.html">D81D</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D81D.html">Step Buffer Row Up</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d826"></span><a href="../asm/D826.html">D826</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D826.html">Step Screen Row Down</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d835"></span><a href="../asm/D835.html">D835</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D835.html">Step Drawing Row Down</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d847"></span><a href="../asm/D847.html">D847</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D847.html">Step Screen Row Down From Destination</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d84d"></span><a href="../asm/D84D.html">D84D</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D84D.html">Divide Number</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d8b8"></span><a href="../asm/D8B8.html">D8B8</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D8B8.html">Read Controls</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d911"></span><a href="../asm/D911.html">D911</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D911.html">Run Control Handler</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d919"></span><a href="../asm/D919.html">D919</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D919.html">Move Pointer Up</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d921"></span><a href="../asm/D921.html">D921</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D921.html">Move Pointer Down</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d929"></span><a href="../asm/D929.html">D929</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D929.html">Move Pointer Left</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d931"></span><a href="../asm/D931.html">D931</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D931.html">Move Pointer Right</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d939"></span><a href="../asm/D939.html">D939</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D939.html">Set Fire Pressed</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d940"></span><a href="../asm/D940.html">D940</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D940.html">Save Pointer Background</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d959"></span><a href="../asm/D959.html">D959</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D959.html">Add Offset</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d963"></span><a href="../asm/D963.html">D963</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D963.html">Update Pointer</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d96e"></span><a href="../asm/D96E.html">D96E</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D96E.html">Draw Pointer</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="d9f2"></span><a href="../asm/D9F2.html">D9F2</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D9F2.html">Display Status Bars</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="da4c"></span><a href="../asm/DA4C.html">DA4C</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/DA4C.html">Decrease Status Level</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="da52"></span><a href="../asm/DA52.html">DA52</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/DA52.html">Increase Status Level</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="da59"></span><a href="../asm/DA59.html">DA59</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/DA59.html">Display Clock</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="da9c"></span><a href="../asm/DA9C.html">DA9C</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/DA9C.html">Update Clock</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="dac4"></span><a href="../asm/DAC4.html">DAC4</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/DAC4.html">Draw Room</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="db46"></span><a href="../asm/DB46.html">DB46</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/DB46.html">Draw Held Object</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="db5a"></span><a href="../asm/DB5A.html">DB5A</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/DB5A.html">Draw Room Object</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="db6c"></span><a href="../asm/DB6C.html">DB6C</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/DB6C.html">Draw Object</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="dba6"></span><a href="../asm/DBA6.html">DBA6</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/DBA6.html">Handle Interrupt</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="dbe6"></span><a href="../asm/DBE6.html">DBE6</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/DBE6.html">Update Zombie Attack</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="dc0c"></span><a href="../asm/DC0C.html">DC0C</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/DC0C.html">Draw Zombie</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="dc4a"></span><a href="../asm/DC4A.html">DC4A</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/DC4A.html">Restore Pointer Background</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="dc6c"></span><a href="../asm/DC6C.html">DC6C</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/DC6C.html">Draw Inverted Graphic</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="dc7f"></span><a href="../asm/DC7F.html">DC7F</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/DC7F.html">Draw Merged Graphic</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="dc91"></span><a href="../asm/DC91.html">DC91</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/DC91.html">Print String</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="dc9b"></span><a href="../asm/DC9B.html">DC9B</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/DC9B.html">Print Character</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="dcb6"></span><a href="../asm/DCB6.html">DCB6</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/DCB6.html">Get Character Record</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="dccd"></span><a href="../asm/DCCD.html">DCCD</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/DCCD.html">Save Character</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="dcd4"></span><a href="../asm/DCD4.html">DCD4</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/DCD4.html">Load Character</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="dd7d"></span><a href="../asm/DD7D.html">DD7D</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/DD7D.html">Display Container Object</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="ddda"></span><a href="../asm/DDDA.html">DDDA</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/DDDA.html">Clear Held Object</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="ddf2"></span><a href="../asm/DDF2.html">DDF2</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/DDF2.html">Fill Screen Area</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="ff00"></span><a href="../asm/FF00.html">FF00</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/FF00.html">Load Game</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="ff24"></span><a href="../asm/FF24.html">FF24</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/FF24.html">Load Game Block</a></div>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../dec/maps/routines.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

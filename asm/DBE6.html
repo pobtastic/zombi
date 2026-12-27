@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Routine at DBE6</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Routine at DBE6. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Routine at DBE6" />
+<meta property="og:description" content="Zombi: Routine at DBE6. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/DBE6.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/DBE6.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Routine at DBE6",
+"name": "Zombi: Routine at DBE6",
+"description": "Zombi: Routine at DBE6. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/DBE6.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at DBE6"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/DBE6.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="DBA6.html">DBA6</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#dbe6">Map</a></td>
+<td class="next">
+Next: <a href="DC0C.html">DC0C</a>
+</td>
+</tr>
+</table>
+<div class="description">DBE6: Update Zombie Attack</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="C686.html">Run_Game</a>.
+</div>
+<div class="paragraph">
+Counts down to the next attack while there is a zombie in the room. An attack lowers the food and health levels by five.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Zombie_Attack</td>
+<td class="address-2"><span id="dbe6"></span>DBE6</td>
+<td class="instruction">LD A,($E3E1)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="E3E1.html">ZombieStrength</a> is 00, as there is no zombie.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dbe9"></span>DBE9</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dbea"></span>DBEA</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dbeb"></span>DBEB</td>
+<td class="instruction">LD HL,$E3E2</td>
+<td class="comment-1" rowspan="4">Jump to <a href="DBE6.html#dc0a">Update_Zombie_Attack_Decrease</a> if *<a href="E3E2.html">ZombieAttackTimer</a> is not 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dbee"></span>DBEE</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dbef"></span>DBEF</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dbf0"></span>DBF0</td>
+<td class="instruction">JR NZ,<a href="DBE6.html#dc0a">Update_Zombie_Attack_Decrease</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="dbf2"></span>
+<div class="comments">
+<div class="paragraph">
+The zombie attacks!
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dbf2"></span>DBF2</td>
+<td class="instruction">LD B,$05</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> of 05.</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Zombie_Attack_Loop</td>
+<td class="address-2"><span id="dbf4"></span>DBF4</td>
+<td class="instruction">LD DE,$E3DA</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at *<a href="E3DA.html">HealthLevel</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dbf7"></span>DBF7</td>
+<td class="instruction">CALL <a href="DA4C.html">Decrease_Status_Level</a></td>
+<td class="comment-1" rowspan="1">Call <a href="DA4C.html">Decrease_Status_Level</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dbfa"></span>DBFA</td>
+<td class="instruction">LD DE,$E3D9</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at *<a href="E3D9.html">FoodLevel</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dbfd"></span>DBFD</td>
+<td class="instruction">CALL <a href="DA4C.html">Decrease_Status_Level</a></td>
+<td class="comment-1" rowspan="1">Call <a href="DA4C.html">Decrease_Status_Level</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dc00"></span>DC00</td>
+<td class="instruction">DJNZ <a href="DBE6.html#dbf4">Update_Zombie_Attack_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="DBE6.html#dbf4">Update_Zombie_Attack_Loop</a> until both have been lowered by 05.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="dc02"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../audio/zombie-attack.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/zombie-attack.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dc02"></span>DC02</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Play the "zombie attack" sound (01) using <a href="D60D.html">Play_Sound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dc04"></span>DC04</td>
+<td class="instruction">CALL <a href="D60D.html">Play_Sound</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dc07"></span>DC07</td>
+<td class="instruction">LD (HL),$32</td>
+<td class="comment-1" rowspan="1">Write 32 to *<a href="E3E2.html">ZombieAttackTimer</a>, so that the next attack comes sooner than the first one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dc09"></span>DC09</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="dc0a"></span>
+<div class="comments">
+<div class="paragraph">
+See <a href="../reference/pokes.html#immunity">Immunity</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Zombie_Attack_Decrease</td>
+<td class="address-2"><span id="dc0a"></span>DC0A</td>
+<td class="instruction">DEC (HL)</td>
+<td class="comment-1" rowspan="1">Take one from the time left until the next attack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dc0b"></span>DC0B</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="DBA6.html">DBA6</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#dbe6">Map</a></td>
+<td class="next">
+Next: <a href="DC0C.html">DC0C</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../dec/asm/56294.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

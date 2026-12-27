@@ -1,0 +1,3243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Data at 49780</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Data at 49780. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Data at 49780" />
+<meta property="og:description" content="Zombi: Data at 49780. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/49780.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/49780.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Data at 49780",
+"name": "Zombi: Data at 49780",
+"description": "Zombi: Data at 49780. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/49780.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 49780"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/49780.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="49779.html">49779</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#49780">Map</a></td>
+<td class="next">
+Next: <a href="50757.html">50757</a>
+</td>
+</tr>
+</table>
+<div class="description">49780: Room Layouts</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The tiles in each room. Each entry is the tile number, followed by the horizontal and vertical position to draw it at.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49780"></span>
+<div class="comments">
+<div class="paragraph">
+Room 1: Basement stairs.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">RoomLayouts</td>
+<td class="address-1"><span id="49780"></span>49780</td>
+<td class="instruction">DEFB 0,8,60</td>
+<td class="comment-1" rowspan="1">Tile 0 at 8,60. <img alt="tile-00" src="../../images/udgs/tile-00.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49783"></span>49783</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49784"></span>
+<div class="comments">
+<div class="paragraph">
+Room 2: Basement corridor.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49784"></span>49784</td>
+<td class="instruction">DEFB 1,80,60</td>
+<td class="comment-1" rowspan="1">Tile 1 at 80,60. <img alt="tile-01" src="../../images/udgs/tile-01.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49787"></span>49787</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49788"></span>
+<div class="comments">
+<div class="paragraph">
+Room 3: Basement corridor.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49788"></span>49788</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49789"></span>
+<div class="comments">
+<div class="paragraph">
+Room 4: Basement corridor.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49789"></span>49789</td>
+<td class="instruction">DEFB 2,96,47</td>
+<td class="comment-1" rowspan="1">Tile 2 at 96,47. <img alt="tile-02" src="../../images/udgs/tile-02.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49792"></span>49792</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49793"></span>
+<div class="comments">
+<div class="paragraph">
+Room 5: Basement corridor.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49793"></span>49793</td>
+<td class="instruction">DEFB 3,96,52</td>
+<td class="comment-1" rowspan="1">Tile 3 at 96,52. <img alt="tile-03" src="../../images/udgs/tile-03.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49796"></span>49796</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49797"></span>
+<div class="comments">
+<div class="paragraph">
+Room 6: Basement corridor.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49797"></span>49797</td>
+<td class="instruction">DEFB 4,104,56</td>
+<td class="comment-1" rowspan="1">Tile 4 at 104,56. <img alt="tile-04" src="../../images/udgs/tile-04.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49800"></span>49800</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49801"></span>
+<div class="comments">
+<div class="paragraph">
+Room 7: Basement corridor.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49801"></span>49801</td>
+<td class="instruction">DEFB 5,56,53</td>
+<td class="comment-1" rowspan="1">Tile 5 at 56,53. <img alt="tile-05" src="../../images/udgs/tile-05.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49804"></span>49804</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49805"></span>
+<div class="comments">
+<div class="paragraph">
+Room 8: Basement lift.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49805"></span>49805</td>
+<td class="instruction">DEFB 6,40,22</td>
+<td class="comment-1" rowspan="1">Tile 6 at 40,22. <img alt="tile-06" src="../../images/udgs/tile-06.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49808"></span>49808</td>
+<td class="instruction">DEFB 7,56,9</td>
+<td class="comment-1" rowspan="1">Tile 7 at 56,9. <img alt="tile-07" src="../../images/udgs/tile-07.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49811"></span>49811</td>
+<td class="instruction">DEFB 8,104,19</td>
+<td class="comment-1" rowspan="1">Tile 8 at 104,19. <img alt="tile-08" src="../../images/udgs/tile-08.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49814"></span>49814</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49815"></span>
+<div class="comments">
+<div class="paragraph">
+Room 9: Basement corridor.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49815"></span>49815</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49816"></span>
+<div class="comments">
+<div class="paragraph">
+Room 10: Basement corridor.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49816"></span>49816</td>
+<td class="instruction">DEFB 9,136,33</td>
+<td class="comment-1" rowspan="1">Tile 9 at 136,33. <img alt="tile-09" src="../../images/udgs/tile-09.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49819"></span>49819</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49820"></span>
+<div class="comments">
+<div class="paragraph">
+Room 11: Cold store.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49820"></span>49820</td>
+<td class="instruction">DEFB 10,48,9</td>
+<td class="comment-1" rowspan="1">Tile 10 at 48,9. <img alt="tile-0a" src="../../images/udgs/tile-0a.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49823"></span>49823</td>
+<td class="instruction">DEFB 10,64,9</td>
+<td class="comment-1" rowspan="1">Tile 10 at 64,9. <img alt="tile-0a" src="../../images/udgs/tile-0a.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49826"></span>49826</td>
+<td class="instruction">DEFB 10,88,9</td>
+<td class="comment-1" rowspan="1">Tile 10 at 88,9. <img alt="tile-0a" src="../../images/udgs/tile-0a.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49829"></span>49829</td>
+<td class="instruction">DEFB 10,104,9</td>
+<td class="comment-1" rowspan="1">Tile 10 at 104,9. <img alt="tile-0a" src="../../images/udgs/tile-0a.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49832"></span>49832</td>
+<td class="instruction">DEFB 11,128,38</td>
+<td class="comment-1" rowspan="1">Tile 11 at 128,38. <img alt="tile-0b" src="../../images/udgs/tile-0b.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49835"></span>49835</td>
+<td class="instruction">DEFB 12,120,33</td>
+<td class="comment-1" rowspan="1">Tile 12 at 120,33. <img alt="tile-0c" src="../../images/udgs/tile-0c.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49838"></span>49838</td>
+<td class="instruction">DEFB 13,16,35</td>
+<td class="comment-1" rowspan="1">Tile 13 at 16,35. <img alt="tile-0d" src="../../images/udgs/tile-0d.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49841"></span>49841</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49842"></span>
+<div class="comments">
+<div class="paragraph">
+Room 12: Basement corridor.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49842"></span>49842</td>
+<td class="instruction">DEFB 14,120,33</td>
+<td class="comment-1" rowspan="1">Tile 14 at 120,33. <img alt="tile-0e" src="../../images/udgs/tile-0e.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49845"></span>49845</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49846"></span>
+<div class="comments">
+<div class="paragraph">
+Room 13: Basement corridor.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49846"></span>49846</td>
+<td class="instruction">DEFB 15,104,30</td>
+<td class="comment-1" rowspan="1">Tile 15 at 104,30. <img alt="tile-0f" src="../../images/udgs/tile-0f.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49849"></span>49849</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49850"></span>
+<div class="comments">
+<div class="paragraph">
+Room 14: Basement corridor.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49850"></span>49850</td>
+<td class="instruction">DEFB 16,96,20</td>
+<td class="comment-1" rowspan="1">Tile 16 at 96,20. <img alt="tile-10" src="../../images/udgs/tile-10.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49853"></span>49853</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49854"></span>
+<div class="comments">
+<div class="paragraph">
+Room 15: Basement corridor.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49854"></span>49854</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49855"></span>
+<div class="comments">
+<div class="paragraph">
+Room 16: Basement corridor.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49855"></span>49855</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49856"></span>
+<div class="comments">
+<div class="paragraph">
+Room 17: Fuse box.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49856"></span>49856</td>
+<td class="instruction">DEFB 17,112,16</td>
+<td class="comment-1" rowspan="1">Tile 17 at 112,16. <img alt="tile-11" src="../../images/udgs/tile-11.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49859"></span>49859</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49860"></span>
+<div class="comments">
+<div class="paragraph">
+Room 18: Stairs to the basement.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49860"></span>49860</td>
+<td class="instruction">DEFB 18,40,49</td>
+<td class="comment-1" rowspan="1">Tile 18 at 40,49. <img alt="tile-12" src="../../images/udgs/tile-12.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49863"></span>49863</td>
+<td class="instruction">DEFB 19,64,0</td>
+<td class="comment-1" rowspan="1">Tile 19 at 64,0. <img alt="tile-13" src="../../images/udgs/tile-13.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49866"></span>49866</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49867"></span>
+<div class="comments">
+<div class="paragraph">
+Room 19: First level corridor.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49867"></span>49867</td>
+<td class="instruction">DEFB 20,64,22</td>
+<td class="comment-1" rowspan="1">Tile 20 at 64,22. <img alt="tile-14" src="../../images/udgs/tile-14.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49870"></span>49870</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49871"></span>
+<div class="comments">
+<div class="paragraph">
+Room 20: Food shop.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49871"></span>49871</td>
+<td class="instruction">DEFB 21,0,19</td>
+<td class="comment-1" rowspan="1">Tile 21 at 0,19. <img alt="tile-15" src="../../images/udgs/tile-15.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49874"></span>49874</td>
+<td class="instruction">DEFB 22,136,0</td>
+<td class="comment-1" rowspan="1">Tile 22 at 136,0. <img alt="tile-16" src="../../images/udgs/tile-16.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49877"></span>49877</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49878"></span>
+<div class="comments">
+<div class="paragraph">
+Room 21: Bookshop.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49878"></span>49878</td>
+<td class="instruction">DEFB 23,40,25</td>
+<td class="comment-1" rowspan="1">Tile 23 at 40,25. <img alt="tile-17" src="../../images/udgs/tile-17.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49881"></span>49881</td>
+<td class="instruction">DEFB 23,64,25</td>
+<td class="comment-1" rowspan="1">Tile 23 at 64,25. <img alt="tile-17" src="../../images/udgs/tile-17.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49884"></span>49884</td>
+<td class="instruction">DEFB 23,96,39</td>
+<td class="comment-1" rowspan="1">Tile 23 at 96,39. <img alt="tile-17" src="../../images/udgs/tile-17.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49887"></span>49887</td>
+<td class="instruction">DEFB 23,80,11</td>
+<td class="comment-1" rowspan="1">Tile 23 at 80,11. <img alt="tile-17" src="../../images/udgs/tile-17.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49890"></span>49890</td>
+<td class="instruction">DEFB 23,48,39</td>
+<td class="comment-1" rowspan="1">Tile 23 at 48,39. <img alt="tile-17" src="../../images/udgs/tile-17.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49893"></span>49893</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49894"></span>
+<div class="comments">
+<div class="paragraph">
+Room 22: First level corridor.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49894"></span>49894</td>
+<td class="instruction">DEFB 24,56,24</td>
+<td class="comment-1" rowspan="1">Tile 24 at 56,24. <img alt="tile-18" src="../../images/udgs/tile-18.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49897"></span>49897</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49898"></span>
+<div class="comments">
+<div class="paragraph">
+Room 23: First level corridor.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49898"></span>49898</td>
+<td class="instruction">DEFB 25,88,17</td>
+<td class="comment-1" rowspan="1">Tile 25 at 88,17. <img alt="tile-19" src="../../images/udgs/tile-19.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49901"></span>49901</td>
+<td class="instruction">DEFB 26,32,30</td>
+<td class="comment-1" rowspan="1">Tile 26 at 32,30. <img alt="tile-1a" src="../../images/udgs/tile-1a.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49904"></span>49904</td>
+<td class="instruction">DEFB 27,64,41</td>
+<td class="comment-1" rowspan="1">Tile 27 at 64,41. <img alt="tile-1b" src="../../images/udgs/tile-1b.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49907"></span>49907</td>
+<td class="instruction">DEFB 27,72,43</td>
+<td class="comment-1" rowspan="1">Tile 27 at 72,43. <img alt="tile-1b" src="../../images/udgs/tile-1b.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49910"></span>49910</td>
+<td class="instruction">DEFB 27,80,46</td>
+<td class="comment-1" rowspan="1">Tile 27 at 80,46. <img alt="tile-1b" src="../../images/udgs/tile-1b.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49913"></span>49913</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49914"></span>
+<div class="comments">
+<div class="paragraph">
+Room 24: First level corridor.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49914"></span>49914</td>
+<td class="instruction">DEFB 28,64,12</td>
+<td class="comment-1" rowspan="1">Tile 28 at 64,12. <img alt="tile-1c" src="../../images/udgs/tile-1c.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49917"></span>49917</td>
+<td class="instruction">DEFB 29,8,10</td>
+<td class="comment-1" rowspan="1">Tile 29 at 8,10. <img alt="tile-1d" src="../../images/udgs/tile-1d.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49920"></span>49920</td>
+<td class="instruction">DEFB 30,24,17</td>
+<td class="comment-1" rowspan="1">Tile 30 at 24,17. <img alt="tile-1e" src="../../images/udgs/tile-1e.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49923"></span>49923</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49924"></span>
+<div class="comments">
+<div class="paragraph">
+Room 25: First level escalator.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49924"></span>49924</td>
+<td class="instruction">DEFB 31,24,16</td>
+<td class="comment-1" rowspan="1">Tile 31 at 24,16. <img alt="tile-1f" src="../../images/udgs/tile-1f.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49927"></span>49927</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49928"></span>
+<div class="comments">
+<div class="paragraph">
+Room 26: Plant shop.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49928"></span>49928</td>
+<td class="instruction">DEFB 32,48,11</td>
+<td class="comment-1" rowspan="1">Tile 32 at 48,11. <img alt="tile-20" src="../../images/udgs/tile-20.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49931"></span>49931</td>
+<td class="instruction">DEFB 32,64,11</td>
+<td class="comment-1" rowspan="1">Tile 32 at 64,11. <img alt="tile-20" src="../../images/udgs/tile-20.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49934"></span>49934</td>
+<td class="instruction">DEFB 32,96,11</td>
+<td class="comment-1" rowspan="1">Tile 32 at 96,11. <img alt="tile-20" src="../../images/udgs/tile-20.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49937"></span>49937</td>
+<td class="instruction">DEFB 33,48,35</td>
+<td class="comment-1" rowspan="1">Tile 33 at 48,35. <img alt="tile-21" src="../../images/udgs/tile-21.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49940"></span>49940</td>
+<td class="instruction">DEFB 33,72,35</td>
+<td class="comment-1" rowspan="1">Tile 33 at 72,35. <img alt="tile-21" src="../../images/udgs/tile-21.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49943"></span>49943</td>
+<td class="instruction">DEFB 33,96,35</td>
+<td class="comment-1" rowspan="1">Tile 33 at 96,35. <img alt="tile-21" src="../../images/udgs/tile-21.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49946"></span>49946</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49947"></span>
+<div class="comments">
+<div class="paragraph">
+Room 27: First level corridor.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49947"></span>49947</td>
+<td class="instruction">DEFB 34,64,17</td>
+<td class="comment-1" rowspan="1">Tile 34 at 64,17. <img alt="tile-22" src="../../images/udgs/tile-22.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49950"></span>49950</td>
+<td class="instruction">DEFB 35,24,6</td>
+<td class="comment-1" rowspan="1">Tile 35 at 24,6. <img alt="tile-23" src="../../images/udgs/tile-23.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49953"></span>49953</td>
+<td class="instruction">DEFB 36,104,12</td>
+<td class="comment-1" rowspan="1">Tile 36 at 104,12. <img alt="tile-24" src="../../images/udgs/tile-24.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49956"></span>49956</td>
+<td class="instruction">DEFB 37,40,26</td>
+<td class="comment-1" rowspan="1">Tile 37 at 40,26. <img alt="tile-25" src="../../images/udgs/tile-25.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49959"></span>49959</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49960"></span>
+<div class="comments">
+<div class="paragraph">
+Room 28: Optician.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49960"></span>49960</td>
+<td class="instruction">DEFB 38,0,12</td>
+<td class="comment-1" rowspan="1">Tile 38 at 0,12. <img alt="tile-26" src="../../images/udgs/tile-26.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49963"></span>49963</td>
+<td class="instruction">DEFB 39,48,57</td>
+<td class="comment-1" rowspan="1">Tile 39 at 48,57. <img alt="tile-27" src="../../images/udgs/tile-27.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49966"></span>49966</td>
+<td class="instruction">DEFB 40,24,20</td>
+<td class="comment-1" rowspan="1">Tile 40 at 24,20. <img alt="tile-28" src="../../images/udgs/tile-28.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49969"></span>49969</td>
+<td class="instruction">DEFB 41,104,25</td>
+<td class="comment-1" rowspan="1">Tile 41 at 104,25. <img alt="tile-29" src="../../images/udgs/tile-29.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49972"></span>49972</td>
+<td class="instruction">DEFB 42,128,27</td>
+<td class="comment-1" rowspan="1">Tile 42 at 128,27. <img alt="tile-2a" src="../../images/udgs/tile-2a.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49975"></span>49975</td>
+<td class="instruction">DEFB 43,128,2</td>
+<td class="comment-1" rowspan="1">Tile 43 at 128,2. <img alt="tile-2b" src="../../images/udgs/tile-2b.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49978"></span>49978</td>
+<td class="instruction">DEFB 27,144,54</td>
+<td class="comment-1" rowspan="1">Tile 27 at 144,54. <img alt="tile-1b" src="../../images/udgs/tile-1b.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49981"></span>49981</td>
+<td class="instruction">DEFB 27,152,56</td>
+<td class="comment-1" rowspan="1">Tile 27 at 152,56. <img alt="tile-1b" src="../../images/udgs/tile-1b.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49984"></span>49984</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49985"></span>
+<div class="comments">
+<div class="paragraph">
+Room 29: Hi-fi shop.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49985"></span>49985</td>
+<td class="instruction">DEFB 44,32,18</td>
+<td class="comment-1" rowspan="1">Tile 44 at 32,18. <img alt="tile-2c" src="../../images/udgs/tile-2c.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49988"></span>49988</td>
+<td class="instruction">DEFB 45,96,15</td>
+<td class="comment-1" rowspan="1">Tile 45 at 96,15. <img alt="tile-2d" src="../../images/udgs/tile-2d.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49991"></span>49991</td>
+<td class="instruction">DEFB 45,72,15</td>
+<td class="comment-1" rowspan="1">Tile 45 at 72,15. <img alt="tile-2d" src="../../images/udgs/tile-2d.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49994"></span>49994</td>
+<td class="instruction">DEFB 45,64,26</td>
+<td class="comment-1" rowspan="1">Tile 45 at 64,26. <img alt="tile-2d" src="../../images/udgs/tile-2d.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49997"></span>49997</td>
+<td class="instruction">DEFB 45,88,26</td>
+<td class="comment-1" rowspan="1">Tile 45 at 88,26. <img alt="tile-2d" src="../../images/udgs/tile-2d.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50000"></span>50000</td>
+<td class="instruction">DEFB 45,104,37</td>
+<td class="comment-1" rowspan="1">Tile 45 at 104,37. <img alt="tile-2d" src="../../images/udgs/tile-2d.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50003"></span>50003</td>
+<td class="instruction">DEFB 45,80,37</td>
+<td class="comment-1" rowspan="1">Tile 45 at 80,37. <img alt="tile-2d" src="../../images/udgs/tile-2d.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50006"></span>50006</td>
+<td class="instruction">DEFB 46,32,5</td>
+<td class="comment-1" rowspan="1">Tile 46 at 32,5. <img alt="tile-2e" src="../../images/udgs/tile-2e.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50009"></span>50009</td>
+<td class="instruction">DEFB 47,32,45</td>
+<td class="comment-1" rowspan="1">Tile 47 at 32,45. <img alt="tile-2f" src="../../images/udgs/tile-2f.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50012"></span>50012</td>
+<td class="instruction">DEFB 48,8,64</td>
+<td class="comment-1" rowspan="1">Tile 48 at 8,64. <img alt="tile-30" src="../../images/udgs/tile-30.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50015"></span>50015</td>
+<td class="instruction">DEFB 49,8,40</td>
+<td class="comment-1" rowspan="1">Tile 49 at 8,40. <img alt="tile-31" src="../../images/udgs/tile-31.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50018"></span>50018</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50019"></span>
+<div class="comments">
+<div class="paragraph">
+Room 30: First level corridor.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50019"></span>50019</td>
+<td class="instruction">DEFB 50,32,26</td>
+<td class="comment-1" rowspan="1">Tile 50 at 32,26. <img alt="tile-32" src="../../images/udgs/tile-32.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50022"></span>50022</td>
+<td class="instruction">DEFB 51,0,2</td>
+<td class="comment-1" rowspan="1">Tile 51 at 0,2. <img alt="tile-33" src="../../images/udgs/tile-33.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50025"></span>50025</td>
+<td class="instruction">DEFB 52,104,11</td>
+<td class="comment-1" rowspan="1">Tile 52 at 104,11. <img alt="tile-34" src="../../images/udgs/tile-34.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50028"></span>50028</td>
+<td class="instruction">DEFB 53,40,46</td>
+<td class="comment-1" rowspan="1">Tile 53 at 40,46. <img alt="tile-35" src="../../images/udgs/tile-35.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50031"></span>50031</td>
+<td class="instruction">DEFB 54,72,32</td>
+<td class="comment-1" rowspan="1">Tile 54 at 72,32. <img alt="tile-36" src="../../images/udgs/tile-36.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50034"></span>50034</td>
+<td class="instruction">DEFB 55,72,12</td>
+<td class="comment-1" rowspan="1">Tile 55 at 72,12. <img alt="tile-37" src="../../images/udgs/tile-37.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50037"></span>50037</td>
+<td class="instruction">DEFB 56,56,23</td>
+<td class="comment-1" rowspan="1">Tile 56 at 56,23. <img alt="tile-38" src="../../images/udgs/tile-38.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50040"></span>50040</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50041"></span>
+<div class="comments">
+<div class="paragraph">
+Room 31: First level corridor.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50041"></span>50041</td>
+<td class="instruction">DEFB 57,72,22</td>
+<td class="comment-1" rowspan="1">Tile 57 at 72,22. <img alt="tile-39" src="../../images/udgs/tile-39.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50044"></span>50044</td>
+<td class="instruction">DEFB 58,24,13</td>
+<td class="comment-1" rowspan="1">Tile 58 at 24,13. <img alt="tile-3a" src="../../images/udgs/tile-3a.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50047"></span>50047</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50048"></span>
+<div class="comments">
+<div class="paragraph">
+Room 32: First level corridor.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50048"></span>50048</td>
+<td class="instruction">DEFB 59,64,13</td>
+<td class="comment-1" rowspan="1">Tile 59 at 64,13. <img alt="tile-3b" src="../../images/udgs/tile-3b.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50051"></span>50051</td>
+<td class="instruction">DEFB 60,32,19</td>
+<td class="comment-1" rowspan="1">Tile 60 at 32,19. <img alt="tile-3c" src="../../images/udgs/tile-3c.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50054"></span>50054</td>
+<td class="instruction">DEFB 61,32,59</td>
+<td class="comment-1" rowspan="1">Tile 61 at 32,59. <img alt="tile-3d" src="../../images/udgs/tile-3d.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50057"></span>50057</td>
+<td class="instruction">DEFB 62,128,8</td>
+<td class="comment-1" rowspan="1">Tile 62 at 128,8. <img alt="tile-3e" src="../../images/udgs/tile-3e.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50060"></span>50060</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50061"></span>
+<div class="comments">
+<div class="paragraph">
+Room 33: First level lift.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50061"></span>50061</td>
+<td class="instruction">DEFB 63,8,25</td>
+<td class="comment-1" rowspan="1">Tile 63 at 8,25. <img alt="tile-3f" src="../../images/udgs/tile-3f.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50064"></span>50064</td>
+<td class="instruction">DEFB 64,8,55</td>
+<td class="comment-1" rowspan="1">Tile 64 at 8,55. <img alt="tile-40" src="../../images/udgs/tile-40.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50067"></span>50067</td>
+<td class="instruction">DEFB 65,72,7</td>
+<td class="comment-1" rowspan="1">Tile 65 at 72,7. <img alt="tile-41" src="../../images/udgs/tile-41.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50070"></span>50070</td>
+<td class="instruction">DEFB 66,48,22</td>
+<td class="comment-1" rowspan="1">Tile 66 at 48,22. <img alt="tile-42" src="../../images/udgs/tile-42.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50073"></span>50073</td>
+<td class="instruction">DEFB 67,72,36</td>
+<td class="comment-1" rowspan="1">Tile 67 at 72,36. <img alt="tile-43" src="../../images/udgs/tile-43.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50076"></span>50076</td>
+<td class="instruction">DEFB 68,64,50</td>
+<td class="comment-1" rowspan="1">Tile 68 at 64,50. <img alt="tile-44" src="../../images/udgs/tile-44.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50079"></span>50079</td>
+<td class="instruction">DEFB 69,120,9</td>
+<td class="comment-1" rowspan="1">Tile 69 at 120,9. <img alt="tile-45" src="../../images/udgs/tile-45.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50082"></span>50082</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50083"></span>
+<div class="comments">
+<div class="paragraph">
+Room 34: Furniture shop.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50083"></span>50083</td>
+<td class="instruction">DEFB 70,48,49</td>
+<td class="comment-1" rowspan="1">Tile 70 at 48,49. <img alt="tile-46" src="../../images/udgs/tile-46.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50086"></span>50086</td>
+<td class="instruction">DEFB 70,80,49</td>
+<td class="comment-1" rowspan="1">Tile 70 at 80,49. <img alt="tile-46" src="../../images/udgs/tile-46.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50089"></span>50089</td>
+<td class="instruction">DEFB 71,64,8</td>
+<td class="comment-1" rowspan="1">Tile 71 at 64,8. <img alt="tile-47" src="../../images/udgs/tile-47.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50092"></span>50092</td>
+<td class="instruction">DEFB 72,48,27</td>
+<td class="comment-1" rowspan="1">Tile 72 at 48,27. <img alt="tile-48" src="../../images/udgs/tile-48.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50095"></span>50095</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50096"></span>
+<div class="comments">
+<div class="paragraph">
+Room 35: Restaurant.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50096"></span>50096</td>
+<td class="instruction">DEFB 73,8,51</td>
+<td class="comment-1" rowspan="1">Tile 73 at 8,51. <img alt="tile-49" src="../../images/udgs/tile-49.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50099"></span>50099</td>
+<td class="instruction">DEFB 74,16,74</td>
+<td class="comment-1" rowspan="1">Tile 74 at 16,74. <img alt="tile-4a" src="../../images/udgs/tile-4a.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50102"></span>50102</td>
+<td class="instruction">DEFB 75,112,41</td>
+<td class="comment-1" rowspan="1">Tile 75 at 112,41. <img alt="tile-4b" src="../../images/udgs/tile-4b.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50105"></span>50105</td>
+<td class="instruction">DEFB 76,40,31</td>
+<td class="comment-1" rowspan="1">Tile 76 at 40,31. <img alt="tile-4c" src="../../images/udgs/tile-4c.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50108"></span>50108</td>
+<td class="instruction">DEFB 76,64,31</td>
+<td class="comment-1" rowspan="1">Tile 76 at 64,31. <img alt="tile-4c" src="../../images/udgs/tile-4c.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50111"></span>50111</td>
+<td class="instruction">DEFB 76,88,31</td>
+<td class="comment-1" rowspan="1">Tile 76 at 88,31. <img alt="tile-4c" src="../../images/udgs/tile-4c.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50114"></span>50114</td>
+<td class="instruction">DEFB 77,0,31</td>
+<td class="comment-1" rowspan="1">Tile 77 at 0,31. <img alt="tile-4d" src="../../images/udgs/tile-4d.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50117"></span>50117</td>
+<td class="instruction">DEFB 78,0,17</td>
+<td class="comment-1" rowspan="1">Tile 78 at 0,17. <img alt="tile-4e" src="../../images/udgs/tile-4e.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50120"></span>50120</td>
+<td class="instruction">DEFB 79,40,11</td>
+<td class="comment-1" rowspan="1">Tile 79 at 40,11. <img alt="tile-4f" src="../../images/udgs/tile-4f.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50123"></span>50123</td>
+<td class="instruction">DEFB 80,72,11</td>
+<td class="comment-1" rowspan="1">Tile 80 at 72,11. <img alt="tile-50" src="../../images/udgs/tile-50.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50126"></span>50126</td>
+<td class="instruction">DEFB 81,104,11</td>
+<td class="comment-1" rowspan="1">Tile 81 at 104,11. <img alt="tile-51" src="../../images/udgs/tile-51.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50129"></span>50129</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50130"></span>
+<div class="comments">
+<div class="paragraph">
+Room 36: Second level lift.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50130"></span>50130</td>
+<td class="instruction">DEFB 7,64,9</td>
+<td class="comment-1" rowspan="1">Tile 7 at 64,9. <img alt="tile-07" src="../../images/udgs/tile-07.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50133"></span>50133</td>
+<td class="instruction">DEFB 6,48,22</td>
+<td class="comment-1" rowspan="1">Tile 6 at 48,22. <img alt="tile-06" src="../../images/udgs/tile-06.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50136"></span>50136</td>
+<td class="instruction">DEFB 82,104,35</td>
+<td class="comment-1" rowspan="1">Tile 82 at 104,35. <img alt="tile-52" src="../../images/udgs/tile-52.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50139"></span>50139</td>
+<td class="instruction">DEFB 83,120,60</td>
+<td class="comment-1" rowspan="1">Tile 83 at 120,60. <img alt="tile-53" src="../../images/udgs/tile-53.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50142"></span>50142</td>
+<td class="instruction">DEFB 84,128,39</td>
+<td class="comment-1" rowspan="1">Tile 84 at 128,39. <img alt="tile-54" src="../../images/udgs/tile-54.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50145"></span>50145</td>
+<td class="instruction">DEFB 85,16,6</td>
+<td class="comment-1" rowspan="1">Tile 85 at 16,6. <img alt="tile-55" src="../../images/udgs/tile-55.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50148"></span>50148</td>
+<td class="instruction">DEFB 86,32,6</td>
+<td class="comment-1" rowspan="1">Tile 86 at 32,6. <img alt="tile-56" src="../../images/udgs/tile-56.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50151"></span>50151</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50152"></span>
+<div class="comments">
+<div class="paragraph">
+Room 37: Second level corridor.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50152"></span>50152</td>
+<td class="instruction">DEFB 87,72,10</td>
+<td class="comment-1" rowspan="1">Tile 87 at 72,10. <img alt="tile-57" src="../../images/udgs/tile-57.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50155"></span>50155</td>
+<td class="instruction">DEFB 88,56,26</td>
+<td class="comment-1" rowspan="1">Tile 88 at 56,26. <img alt="tile-58" src="../../images/udgs/tile-58.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50158"></span>50158</td>
+<td class="instruction">DEFB 89,112,33</td>
+<td class="comment-1" rowspan="1">Tile 89 at 112,33. <img alt="tile-59" src="../../images/udgs/tile-59.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50161"></span>50161</td>
+<td class="instruction">DEFB 90,104,49</td>
+<td class="comment-1" rowspan="1">Tile 90 at 104,49. <img alt="tile-5a" src="../../images/udgs/tile-5a.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50164"></span>50164</td>
+<td class="instruction">DEFB 91,144,10</td>
+<td class="comment-1" rowspan="1">Tile 91 at 144,10. <img alt="tile-5b" src="../../images/udgs/tile-5b.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50167"></span>50167</td>
+<td class="instruction">DEFB 92,128,3</td>
+<td class="comment-1" rowspan="1">Tile 92 at 128,3. <img alt="tile-5c" src="../../images/udgs/tile-5c.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50170"></span>50170</td>
+<td class="instruction">DEFB 93,40,9</td>
+<td class="comment-1" rowspan="1">Tile 93 at 40,9. <img alt="tile-5d" src="../../images/udgs/tile-5d.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50173"></span>50173</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50174"></span>
+<div class="comments">
+<div class="paragraph">
+Room 38: Hardware shop.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50174"></span>50174</td>
+<td class="instruction">DEFB 94,8,8</td>
+<td class="comment-1" rowspan="1">Tile 94 at 8,8. <img alt="tile-5e" src="../../images/udgs/tile-5e.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50177"></span>50177</td>
+<td class="instruction">DEFB 95,40,41</td>
+<td class="comment-1" rowspan="1">Tile 95 at 40,41. <img alt="tile-5f" src="../../images/udgs/tile-5f.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50180"></span>50180</td>
+<td class="instruction">DEFB 96,96,15</td>
+<td class="comment-1" rowspan="1">Tile 96 at 96,15. <img alt="tile-60" src="../../images/udgs/tile-60.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50183"></span>50183</td>
+<td class="instruction">DEFB 96,96,22</td>
+<td class="comment-1" rowspan="1">Tile 96 at 96,22. <img alt="tile-60" src="../../images/udgs/tile-60.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50186"></span>50186</td>
+<td class="instruction">DEFB 96,96,37</td>
+<td class="comment-1" rowspan="1">Tile 96 at 96,37. <img alt="tile-60" src="../../images/udgs/tile-60.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50189"></span>50189</td>
+<td class="instruction">DEFB 97,128,56</td>
+<td class="comment-1" rowspan="1">Tile 97 at 128,56. <img alt="tile-61" src="../../images/udgs/tile-61.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50192"></span>50192</td>
+<td class="instruction">DEFB 98,96,9</td>
+<td class="comment-1" rowspan="1">Tile 98 at 96,9. <img alt="tile-62" src="../../images/udgs/tile-62.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50195"></span>50195</td>
+<td class="instruction">DEFB 99,96,31</td>
+<td class="comment-1" rowspan="1">Tile 99 at 96,31. <img alt="tile-63" src="../../images/udgs/tile-63.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50198"></span>50198</td>
+<td class="instruction">DEFB 100,144,12</td>
+<td class="comment-1" rowspan="1">Tile 100 at 144,12. <img alt="tile-64" src="../../images/udgs/tile-64.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50201"></span>50201</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50202"></span>
+<div class="comments">
+<div class="paragraph">
+Room 39: Computer shop.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50202"></span>50202</td>
+<td class="instruction">DEFB 101,88,26</td>
+<td class="comment-1" rowspan="1">Tile 101 at 88,26. <img alt="tile-65" src="../../images/udgs/tile-65.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50205"></span>50205</td>
+<td class="instruction">DEFB 102,112,35</td>
+<td class="comment-1" rowspan="1">Tile 102 at 112,35. <img alt="tile-66" src="../../images/udgs/tile-66.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50208"></span>50208</td>
+<td class="instruction">DEFB 103,120,14</td>
+<td class="comment-1" rowspan="1">Tile 103 at 120,14. <img alt="tile-67" src="../../images/udgs/tile-67.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50211"></span>50211</td>
+<td class="instruction">DEFB 104,40,8</td>
+<td class="comment-1" rowspan="1">Tile 104 at 40,8. <img alt="tile-68" src="../../images/udgs/tile-68.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50214"></span>50214</td>
+<td class="instruction">DEFB 105,0,20</td>
+<td class="comment-1" rowspan="1">Tile 105 at 0,20. <img alt="tile-69" src="../../images/udgs/tile-69.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50217"></span>50217</td>
+<td class="instruction">DEFB 106,8,10</td>
+<td class="comment-1" rowspan="1">Tile 106 at 8,10. <img alt="tile-6a" src="../../images/udgs/tile-6a.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50220"></span>50220</td>
+<td class="instruction">DEFB 107,16,31</td>
+<td class="comment-1" rowspan="1">Tile 107 at 16,31. <img alt="tile-6b" src="../../images/udgs/tile-6b.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50223"></span>50223</td>
+<td class="instruction">DEFB 108,40,40</td>
+<td class="comment-1" rowspan="1">Tile 108 at 40,40. <img alt="tile-6c" src="../../images/udgs/tile-6c.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50226"></span>50226</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50227"></span>
+<div class="comments">
+<div class="paragraph">
+Room 40: Second level corridor.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50227"></span>50227</td>
+<td class="instruction">DEFB 109,112,7</td>
+<td class="comment-1" rowspan="1">Tile 109 at 112,7. <img alt="tile-6d" src="../../images/udgs/tile-6d.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50230"></span>50230</td>
+<td class="instruction">DEFB 110,0,2</td>
+<td class="comment-1" rowspan="1">Tile 110 at 0,2. <img alt="tile-6e" src="../../images/udgs/tile-6e.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50233"></span>50233</td>
+<td class="instruction">DEFB 111,136,2</td>
+<td class="comment-1" rowspan="1">Tile 111 at 136,2. <img alt="tile-6f" src="../../images/udgs/tile-6f.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50236"></span>50236</td>
+<td class="instruction">DEFB 112,48,13</td>
+<td class="comment-1" rowspan="1">Tile 112 at 48,13. <img alt="tile-70" src="../../images/udgs/tile-70.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50239"></span>50239</td>
+<td class="instruction">DEFB 113,64,14</td>
+<td class="comment-1" rowspan="1">Tile 113 at 64,14. <img alt="tile-71" src="../../images/udgs/tile-71.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50242"></span>50242</td>
+<td class="instruction">DEFB 114,56,24</td>
+<td class="comment-1" rowspan="1">Tile 114 at 56,24. <img alt="tile-72" src="../../images/udgs/tile-72.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50245"></span>50245</td>
+<td class="instruction">DEFB 115,96,32</td>
+<td class="comment-1" rowspan="1">Tile 115 at 96,32. <img alt="tile-73" src="../../images/udgs/tile-73.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50248"></span>50248</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50249"></span>
+<div class="comments">
+<div class="paragraph">
+Room 41: Gun shop.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50249"></span>50249</td>
+<td class="instruction">DEFB 116,40,36</td>
+<td class="comment-1" rowspan="1">Tile 116 at 40,36. <img alt="tile-74" src="../../images/udgs/tile-74.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50252"></span>50252</td>
+<td class="instruction">DEFB 117,128,30</td>
+<td class="comment-1" rowspan="1">Tile 117 at 128,30. <img alt="tile-75" src="../../images/udgs/tile-75.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50255"></span>50255</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50256"></span>
+<div class="comments">
+<div class="paragraph">
+Room 42: Second level corridor.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50256"></span>50256</td>
+<td class="instruction">DEFB 118,72,16</td>
+<td class="comment-1" rowspan="1">Tile 118 at 72,16. <img alt="tile-76" src="../../images/udgs/tile-76.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50259"></span>50259</td>
+<td class="instruction">DEFB 119,64,25</td>
+<td class="comment-1" rowspan="1">Tile 119 at 64,25. <img alt="tile-77" src="../../images/udgs/tile-77.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50262"></span>50262</td>
+<td class="instruction">DEFB 120,88,29</td>
+<td class="comment-1" rowspan="1">Tile 120 at 88,29. <img alt="tile-78" src="../../images/udgs/tile-78.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50265"></span>50265</td>
+<td class="instruction">DEFB 121,72,0</td>
+<td class="comment-1" rowspan="1">Tile 121 at 72,0. <img alt="tile-79" src="../../images/udgs/tile-79.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50268"></span>50268</td>
+<td class="instruction">DEFB 122,128,5</td>
+<td class="comment-1" rowspan="1">Tile 122 at 128,5. <img alt="tile-7a" src="../../images/udgs/tile-7a.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50271"></span>50271</td>
+<td class="instruction">DEFB 123,16,7</td>
+<td class="comment-1" rowspan="1">Tile 123 at 16,7. <img alt="tile-7b" src="../../images/udgs/tile-7b.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50274"></span>50274</td>
+<td class="instruction">DEFB 124,104,11</td>
+<td class="comment-1" rowspan="1">Tile 124 at 104,11. <img alt="tile-7c" src="../../images/udgs/tile-7c.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50277"></span>50277</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50278"></span>
+<div class="comments">
+<div class="paragraph">
+Room 43: Second level corridor.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50278"></span>50278</td>
+<td class="instruction">DEFB 125,96,20</td>
+<td class="comment-1" rowspan="1">Tile 125 at 96,20. <img alt="tile-7d" src="../../images/udgs/tile-7d.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50281"></span>50281</td>
+<td class="instruction">DEFB 126,104,27</td>
+<td class="comment-1" rowspan="1">Tile 126 at 104,27. <img alt="tile-7e" src="../../images/udgs/tile-7e.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50284"></span>50284</td>
+<td class="instruction">DEFB 127,104,34</td>
+<td class="comment-1" rowspan="1">Tile 127 at 104,34. <img alt="tile-7f" src="../../images/udgs/tile-7f.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50287"></span>50287</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50288"></span>
+<div class="comments">
+<div class="paragraph">
+Room 44: Second level corridor.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50288"></span>50288</td>
+<td class="instruction">DEFB 128,32,46</td>
+<td class="comment-1" rowspan="1">Tile 128 at 32,46. <img alt="tile-80" src="../../images/udgs/tile-80.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50291"></span>50291</td>
+<td class="instruction">DEFB 129,88,22</td>
+<td class="comment-1" rowspan="1">Tile 129 at 88,22. <img alt="tile-81" src="../../images/udgs/tile-81.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50294"></span>50294</td>
+<td class="instruction">DEFB 130,80,60</td>
+<td class="comment-1" rowspan="1">Tile 130 at 80,60. <img alt="tile-82" src="../../images/udgs/tile-82.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50297"></span>50297</td>
+<td class="instruction">DEFB 131,104,65</td>
+<td class="comment-1" rowspan="1">Tile 131 at 104,65. <img alt="tile-83" src="../../images/udgs/tile-83.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50300"></span>50300</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50301"></span>
+<div class="comments">
+<div class="paragraph">
+Room 45: Second level escalator.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50301"></span>50301</td>
+<td class="instruction">DEFB 132,24,16</td>
+<td class="comment-1" rowspan="1">Tile 132 at 24,16. <img alt="tile-84" src="../../images/udgs/tile-84.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50304"></span>50304</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50305"></span>
+<div class="comments">
+<div class="paragraph">
+Room 46: Balcony.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50305"></span>50305</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50306"></span>
+<div class="comments">
+<div class="paragraph">
+Room 47: Office.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50306"></span>50306</td>
+<td class="instruction">DEFB 133,104,17</td>
+<td class="comment-1" rowspan="1">Tile 133 at 104,17. <img alt="tile-85" src="../../images/udgs/tile-85.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50309"></span>50309</td>
+<td class="instruction">DEFB 134,64,31</td>
+<td class="comment-1" rowspan="1">Tile 134 at 64,31. <img alt="tile-86" src="../../images/udgs/tile-86.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50312"></span>50312</td>
+<td class="instruction">DEFB 135,112,35</td>
+<td class="comment-1" rowspan="1">Tile 135 at 112,35. <img alt="tile-87" src="../../images/udgs/tile-87.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50315"></span>50315</td>
+<td class="instruction">DEFB 136,0,15</td>
+<td class="comment-1" rowspan="1">Tile 136 at 0,15. <img alt="tile-88" src="../../images/udgs/tile-88.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50318"></span>50318</td>
+<td class="instruction">DEFB 137,16,12</td>
+<td class="comment-1" rowspan="1">Tile 137 at 16,12. <img alt="tile-89" src="../../images/udgs/tile-89.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50321"></span>50321</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50322"></span>
+<div class="comments">
+<div class="paragraph">
+Room 48: Video shop.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50322"></span>50322</td>
+<td class="instruction">DEFB 138,0,13</td>
+<td class="comment-1" rowspan="1">Tile 138 at 0,13. <img alt="tile-8a" src="../../images/udgs/tile-8a.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50325"></span>50325</td>
+<td class="instruction">DEFB 139,0,47</td>
+<td class="comment-1" rowspan="1">Tile 139 at 0,47. <img alt="tile-8b" src="../../images/udgs/tile-8b.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50328"></span>50328</td>
+<td class="instruction">DEFB 140,40,20</td>
+<td class="comment-1" rowspan="1">Tile 140 at 40,20. <img alt="tile-8c" src="../../images/udgs/tile-8c.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50331"></span>50331</td>
+<td class="instruction">DEFB 141,48,10</td>
+<td class="comment-1" rowspan="1">Tile 141 at 48,10. <img alt="tile-8d" src="../../images/udgs/tile-8d.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50334"></span>50334</td>
+<td class="instruction">DEFB 142,72,39</td>
+<td class="comment-1" rowspan="1">Tile 142 at 72,39. <img alt="tile-8e" src="../../images/udgs/tile-8e.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50337"></span>50337</td>
+<td class="instruction">DEFB 142,72,29</td>
+<td class="comment-1" rowspan="1">Tile 142 at 72,29. <img alt="tile-8e" src="../../images/udgs/tile-8e.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50340"></span>50340</td>
+<td class="instruction">DEFB 142,72,19</td>
+<td class="comment-1" rowspan="1">Tile 142 at 72,19. <img alt="tile-8e" src="../../images/udgs/tile-8e.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50343"></span>50343</td>
+<td class="instruction">DEFB 143,40,52</td>
+<td class="comment-1" rowspan="1">Tile 143 at 40,52. <img alt="tile-8f" src="../../images/udgs/tile-8f.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50346"></span>50346</td>
+<td class="instruction">DEFB 144,16,36</td>
+<td class="comment-1" rowspan="1">Tile 144 at 16,36. <img alt="tile-90" src="../../images/udgs/tile-90.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50349"></span>50349</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50350"></span>
+<div class="comments">
+<div class="paragraph">
+Room 49: Third level lift.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50350"></span>50350</td>
+<td class="instruction">DEFB 145,72,12</td>
+<td class="comment-1" rowspan="1">Tile 145 at 72,12. <img alt="tile-91" src="../../images/udgs/tile-91.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50353"></span>50353</td>
+<td class="instruction">DEFB 146,48,22</td>
+<td class="comment-1" rowspan="1">Tile 146 at 48,22. <img alt="tile-92" src="../../images/udgs/tile-92.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50356"></span>50356</td>
+<td class="instruction">DEFB 147,0,5</td>
+<td class="comment-1" rowspan="1">Tile 147 at 0,5. <img alt="tile-93" src="../../images/udgs/tile-93.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50359"></span>50359</td>
+<td class="instruction">DEFB 148,128,19</td>
+<td class="comment-1" rowspan="1">Tile 148 at 128,19. <img alt="tile-94" src="../../images/udgs/tile-94.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50362"></span>50362</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50363"></span>
+<div class="comments">
+<div class="paragraph">
+Room 50: Third level corridor.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50363"></span>50363</td>
+<td class="instruction">DEFB 149,128,3</td>
+<td class="comment-1" rowspan="1">Tile 149 at 128,3. <img alt="tile-95" src="../../images/udgs/tile-95.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50366"></span>50366</td>
+<td class="instruction">DEFB 150,136,46</td>
+<td class="comment-1" rowspan="1">Tile 150 at 136,46. <img alt="tile-96" src="../../images/udgs/tile-96.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50369"></span>50369</td>
+<td class="instruction">DEFB 151,104,24</td>
+<td class="comment-1" rowspan="1">Tile 151 at 104,24. <img alt="tile-97" src="../../images/udgs/tile-97.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50372"></span>50372</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50373"></span>
+<div class="comments">
+<div class="paragraph">
+Room 51: Pharmacy.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50373"></span>50373</td>
+<td class="instruction">DEFB 152,40,10</td>
+<td class="comment-1" rowspan="1">Tile 152 at 40,10. <img alt="tile-98" src="../../images/udgs/tile-98.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50376"></span>50376</td>
+<td class="instruction">DEFB 152,72,10</td>
+<td class="comment-1" rowspan="1">Tile 152 at 72,10. <img alt="tile-98" src="../../images/udgs/tile-98.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50379"></span>50379</td>
+<td class="instruction">DEFB 152,40,34</td>
+<td class="comment-1" rowspan="1">Tile 152 at 40,34. <img alt="tile-98" src="../../images/udgs/tile-98.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50382"></span>50382</td>
+<td class="instruction">DEFB 152,72,34</td>
+<td class="comment-1" rowspan="1">Tile 152 at 72,34. <img alt="tile-98" src="../../images/udgs/tile-98.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50385"></span>50385</td>
+<td class="instruction">DEFB 152,40,45</td>
+<td class="comment-1" rowspan="1">Tile 152 at 40,45. <img alt="tile-98" src="../../images/udgs/tile-98.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50388"></span>50388</td>
+<td class="instruction">DEFB 152,72,45</td>
+<td class="comment-1" rowspan="1">Tile 152 at 72,45. <img alt="tile-98" src="../../images/udgs/tile-98.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50391"></span>50391</td>
+<td class="instruction">DEFB 153,72,22</td>
+<td class="comment-1" rowspan="1">Tile 153 at 72,22. <img alt="tile-99" src="../../images/udgs/tile-99.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50394"></span>50394</td>
+<td class="instruction">DEFB 154,152,6</td>
+<td class="comment-1" rowspan="1">Tile 154 at 152,6. <img alt="tile-9a" src="../../images/udgs/tile-9a.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50397"></span>50397</td>
+<td class="instruction">DEFB 155,144,47</td>
+<td class="comment-1" rowspan="1">Tile 155 at 144,47. <img alt="tile-9b" src="../../images/udgs/tile-9b.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50400"></span>50400</td>
+<td class="instruction">DEFB 156,136,19</td>
+<td class="comment-1" rowspan="1">Tile 156 at 136,19. <img alt="tile-9c" src="../../images/udgs/tile-9c.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50403"></span>50403</td>
+<td class="instruction">DEFB 157,0,48</td>
+<td class="comment-1" rowspan="1">Tile 157 at 0,48. <img alt="tile-9d" src="../../images/udgs/tile-9d.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50406"></span>50406</td>
+<td class="instruction">DEFB 158,8,69</td>
+<td class="comment-1" rowspan="1">Tile 158 at 8,69. <img alt="tile-9e" src="../../images/udgs/tile-9e.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50409"></span>50409</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50410"></span>
+<div class="comments">
+<div class="paragraph">
+Room 52: Third level corridor.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50410"></span>50410</td>
+<td class="instruction">DEFB 159,136,50</td>
+<td class="comment-1" rowspan="1">Tile 159 at 136,50. <img alt="tile-9f" src="../../images/udgs/tile-9f.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50413"></span>50413</td>
+<td class="instruction">DEFB 160,112,10</td>
+<td class="comment-1" rowspan="1">Tile 160 at 112,10. <img alt="tile-a0" src="../../images/udgs/tile-a0.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50416"></span>50416</td>
+<td class="instruction">DEFB 161,64,21</td>
+<td class="comment-1" rowspan="1">Tile 161 at 64,21. <img alt="tile-a1" src="../../images/udgs/tile-a1.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50419"></span>50419</td>
+<td class="instruction">DEFB 162,72,2</td>
+<td class="comment-1" rowspan="1">Tile 162 at 72,2. <img alt="tile-a2" src="../../images/udgs/tile-a2.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50422"></span>50422</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50423"></span>
+<div class="comments">
+<div class="paragraph">
+Room 53: Sports shop.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50423"></span>50423</td>
+<td class="instruction">DEFB 163,96,10</td>
+<td class="comment-1" rowspan="1">Tile 163 at 96,10. <img alt="tile-a3" src="../../images/udgs/tile-a3.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50426"></span>50426</td>
+<td class="instruction">DEFB 164,0,14</td>
+<td class="comment-1" rowspan="1">Tile 164 at 0,14. <img alt="tile-a4" src="../../images/udgs/tile-a4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50429"></span>50429</td>
+<td class="instruction">DEFB 164,0,24</td>
+<td class="comment-1" rowspan="1">Tile 164 at 0,24. <img alt="tile-a4" src="../../images/udgs/tile-a4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50432"></span>50432</td>
+<td class="instruction">DEFB 164,0,36</td>
+<td class="comment-1" rowspan="1">Tile 164 at 0,36. <img alt="tile-a4" src="../../images/udgs/tile-a4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50435"></span>50435</td>
+<td class="instruction">DEFB 164,32,16</td>
+<td class="comment-1" rowspan="1">Tile 164 at 32,16. <img alt="tile-a4" src="../../images/udgs/tile-a4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50438"></span>50438</td>
+<td class="instruction">DEFB 164,32,49</td>
+<td class="comment-1" rowspan="1">Tile 164 at 32,49. <img alt="tile-a4" src="../../images/udgs/tile-a4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50441"></span>50441</td>
+<td class="instruction">DEFB 165,56,9</td>
+<td class="comment-1" rowspan="1">Tile 165 at 56,9. <img alt="tile-a5" src="../../images/udgs/tile-a5.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50444"></span>50444</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50445"></span>
+<div class="comments">
+<div class="paragraph">
+Room 54: Third level corridor.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50445"></span>50445</td>
+<td class="instruction">DEFB 166,0,1</td>
+<td class="comment-1" rowspan="1">Tile 166 at 0,1. <img alt="tile-a6" src="../../images/udgs/tile-a6.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50448"></span>50448</td>
+<td class="instruction">DEFB 167,80,22</td>
+<td class="comment-1" rowspan="1">Tile 167 at 80,22. <img alt="tile-a7" src="../../images/udgs/tile-a7.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50451"></span>50451</td>
+<td class="instruction">DEFB 168,120,43</td>
+<td class="comment-1" rowspan="1">Tile 168 at 120,43. <img alt="tile-a8" src="../../images/udgs/tile-a8.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50454"></span>50454</td>
+<td class="instruction">DEFB 169,104,15</td>
+<td class="comment-1" rowspan="1">Tile 169 at 104,15. <img alt="tile-a9" src="../../images/udgs/tile-a9.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50457"></span>50457</td>
+<td class="instruction">DEFB 170,72,0</td>
+<td class="comment-1" rowspan="1">Tile 170 at 72,0. <img alt="tile-aa" src="../../images/udgs/tile-aa.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50460"></span>50460</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50461"></span>
+<div class="comments">
+<div class="paragraph">
+Room 55: Third level corridor.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50461"></span>50461</td>
+<td class="instruction">DEFB 171,80,22</td>
+<td class="comment-1" rowspan="1">Tile 171 at 80,22. <img alt="tile-ab" src="../../images/udgs/tile-ab.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50464"></span>50464</td>
+<td class="instruction">DEFB 172,88,31</td>
+<td class="comment-1" rowspan="1">Tile 172 at 88,31. <img alt="tile-ac" src="../../images/udgs/tile-ac.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50467"></span>50467</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50468"></span>
+<div class="comments">
+<div class="paragraph">
+Room 56: Third level corridor.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50468"></span>50468</td>
+<td class="instruction">DEFB 173,40,22</td>
+<td class="comment-1" rowspan="1">Tile 173 at 40,22. <img alt="tile-ad" src="../../images/udgs/tile-ad.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50471"></span>50471</td>
+<td class="instruction">DEFB 174,32,30</td>
+<td class="comment-1" rowspan="1">Tile 174 at 32,30. <img alt="tile-ae" src="../../images/udgs/tile-ae.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50474"></span>50474</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50475"></span>
+<div class="comments">
+<div class="paragraph">
+Room 57: Third level escalator.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50475"></span>50475</td>
+<td class="instruction">DEFB 175,24,16</td>
+<td class="comment-1" rowspan="1">Tile 175 at 24,16. <img alt="tile-af" src="../../images/udgs/tile-af.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50478"></span>50478</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50479"></span>
+<div class="comments">
+<div class="paragraph">
+Room 58: Electronics shop.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50479"></span>50479</td>
+<td class="instruction">DEFB 176,72,38</td>
+<td class="comment-1" rowspan="1">Tile 176 at 72,38. <img alt="tile-b0" src="../../images/udgs/tile-b0.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50482"></span>50482</td>
+<td class="instruction">DEFB 177,72,47</td>
+<td class="comment-1" rowspan="1">Tile 177 at 72,47. <img alt="tile-b1" src="../../images/udgs/tile-b1.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50485"></span>50485</td>
+<td class="instruction">DEFB 178,64,17</td>
+<td class="comment-1" rowspan="1">Tile 178 at 64,17. <img alt="tile-b2" src="../../images/udgs/tile-b2.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50488"></span>50488</td>
+<td class="instruction">DEFB 179,64,1</td>
+<td class="comment-1" rowspan="1">Tile 179 at 64,1. <img alt="tile-b3" src="../../images/udgs/tile-b3.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50491"></span>50491</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50492"></span>
+<div class="comments">
+<div class="paragraph">
+Room 59: Control room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50492"></span>50492</td>
+<td class="instruction">DEFB 180,104,34</td>
+<td class="comment-1" rowspan="1">Tile 180 at 104,34. <img alt="tile-b4" src="../../images/udgs/tile-b4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50495"></span>50495</td>
+<td class="instruction">DEFB 181,120,45</td>
+<td class="comment-1" rowspan="1">Tile 181 at 120,45. <img alt="tile-b5" src="../../images/udgs/tile-b5.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50498"></span>50498</td>
+<td class="instruction">DEFB 182,32,22</td>
+<td class="comment-1" rowspan="1">Tile 182 at 32,22. <img alt="tile-b6" src="../../images/udgs/tile-b6.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50501"></span>50501</td>
+<td class="instruction">DEFB 183,88,27</td>
+<td class="comment-1" rowspan="1">Tile 183 at 88,27. <img alt="tile-b7" src="../../images/udgs/tile-b7.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50504"></span>50504</td>
+<td class="instruction">DEFB 184,0,14</td>
+<td class="comment-1" rowspan="1">Tile 184 at 0,14. <img alt="tile-b8" src="../../images/udgs/tile-b8.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50507"></span>50507</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50508"></span>
+<div class="comments">
+<div class="paragraph">
+Room 60: Fourth level escalator.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50508"></span>50508</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50509"></span>
+<div class="comments">
+<div class="paragraph">
+Room 61: Way to the roof.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50509"></span>50509</td>
+<td class="instruction">DEFB 187,40,20</td>
+<td class="comment-1" rowspan="1">Tile 187 at 40,20. <img alt="tile-bb" src="../../images/udgs/tile-bb.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50512"></span>50512</td>
+<td class="instruction">DEFB 188,64,0</td>
+<td class="comment-1" rowspan="1">Tile 188 at 64,0. <img alt="tile-bc" src="../../images/udgs/tile-bc.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50515"></span>50515</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50516"></span>
+<div class="comments">
+<div class="paragraph">
+Room 62: Roof.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50516"></span>50516</td>
+<td class="instruction">DEFB 189,48,12</td>
+<td class="comment-1" rowspan="1">Tile 189 at 48,12. <img alt="tile-bd" src="../../images/udgs/tile-bd.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50519"></span>50519</td>
+<td class="instruction">DEFB 190,40,28</td>
+<td class="comment-1" rowspan="1">Tile 190 at 40,28. <img alt="tile-be" src="../../images/udgs/tile-be.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50522"></span>50522</td>
+<td class="instruction">DEFB 191,32,33</td>
+<td class="comment-1" rowspan="1">Tile 191 at 32,33. <img alt="tile-bf" src="../../images/udgs/tile-bf.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50525"></span>50525</td>
+<td class="instruction">DEFB 192,8,21</td>
+<td class="comment-1" rowspan="1">Tile 192 at 8,21. <img alt="tile-c0" src="../../images/udgs/tile-c0.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50528"></span>50528</td>
+<td class="instruction">DEFB 193,24,38</td>
+<td class="comment-1" rowspan="1">Tile 193 at 24,38. <img alt="tile-c1" src="../../images/udgs/tile-c1.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50531"></span>50531</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50532"></span>
+<div class="comments">
+<div class="paragraph">
+Room 63: Lift.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50532"></span>50532</td>
+<td class="instruction">DEFB 194,0,17</td>
+<td class="comment-1" rowspan="1">Tile 194 at 0,17. <img alt="tile-c2" src="../../images/udgs/tile-c2.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50535"></span>50535</td>
+<td class="instruction">DEFB 195,144,16</td>
+<td class="comment-1" rowspan="1">Tile 195 at 144,16. <img alt="tile-c3" src="../../images/udgs/tile-c3.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50538"></span>50538</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50539"></span>
+<div class="comments">
+<div class="paragraph">
+Room 64: Left entrance.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50539"></span>50539</td>
+<td class="instruction">DEFB 196,120,17</td>
+<td class="comment-1" rowspan="1">Tile 196 at 120,17. <img alt="tile-c4" src="../../images/udgs/tile-c4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50542"></span>50542</td>
+<td class="instruction">DEFB 197,120,26</td>
+<td class="comment-1" rowspan="1">Tile 197 at 120,26. <img alt="tile-c5" src="../../images/udgs/tile-c5.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50545"></span>50545</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50546"></span>
+<div class="comments">
+<div class="paragraph">
+Room 65: Main entrance.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50546"></span>50546</td>
+<td class="instruction">DEFB 198,0,14</td>
+<td class="comment-1" rowspan="1">Tile 198 at 0,14. <img alt="tile-c6" src="../../images/udgs/tile-c6.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50549"></span>50549</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50550"></span>
+<div class="comments">
+<div class="paragraph">
+Room 66: Right entrance.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50550"></span>50550</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50551"></span>
+<div class="comments">
+<div class="paragraph">
+Room 67: Outside.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50551"></span>50551</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50552"></span>
+<div class="comments">
+<div class="paragraph">
+Room 68: Outside.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50552"></span>50552</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50553"></span>
+<div class="comments">
+<div class="paragraph">
+Room 69: Outside.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50553"></span>50553</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50554"></span>
+<div class="comments">
+<div class="paragraph">
+Room 70: Outside.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50554"></span>50554</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50555"></span>
+<div class="comments">
+<div class="paragraph">
+Room 71: Outside.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50555"></span>50555</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50556"></span>
+<div class="comments">
+<div class="paragraph">
+Room 72: Outside.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50556"></span>50556</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50557"></span>
+<div class="comments">
+<div class="paragraph">
+Room 73: Outside.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50557"></span>50557</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50558"></span>
+<div class="comments">
+<div class="paragraph">
+Room 74: Outside.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50558"></span>50558</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50559"></span>
+<div class="comments">
+<div class="paragraph">
+Room 75: First truck cab.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50559"></span>50559</td>
+<td class="instruction">DEFB 199,0,52</td>
+<td class="comment-1" rowspan="1">Tile 199 at 0,52. <img alt="tile-c7" src="../../images/udgs/tile-c7.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50562"></span>50562</td>
+<td class="instruction">DEFB 200,144,52</td>
+<td class="comment-1" rowspan="1">Tile 200 at 144,52. <img alt="tile-c8" src="../../images/udgs/tile-c8.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50565"></span>50565</td>
+<td class="instruction">DEFB 201,32,76</td>
+<td class="comment-1" rowspan="1">Tile 201 at 32,76. <img alt="tile-c9" src="../../images/udgs/tile-c9.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50568"></span>50568</td>
+<td class="instruction">DEFB 202,48,75</td>
+<td class="comment-1" rowspan="1">Tile 202 at 48,75. <img alt="tile-ca" src="../../images/udgs/tile-ca.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50571"></span>50571</td>
+<td class="instruction">DEFB 203,32,40</td>
+<td class="comment-1" rowspan="1">Tile 203 at 32,40. <img alt="tile-cb" src="../../images/udgs/tile-cb.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50574"></span>50574</td>
+<td class="instruction">DEFB 204,72,58</td>
+<td class="comment-1" rowspan="1">Tile 204 at 72,58. <img alt="tile-cc" src="../../images/udgs/tile-cc.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50577"></span>50577</td>
+<td class="instruction">DEFB 205,72,48</td>
+<td class="comment-1" rowspan="1">Tile 205 at 72,48. <img alt="tile-cd" src="../../images/udgs/tile-cd.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50580"></span>50580</td>
+<td class="instruction">DEFB 206,16,48</td>
+<td class="comment-1" rowspan="1">Tile 206 at 16,48. <img alt="tile-ce" src="../../images/udgs/tile-ce.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50583"></span>50583</td>
+<td class="instruction">DEFB 207,96,49</td>
+<td class="comment-1" rowspan="1">Tile 207 at 96,49. <img alt="tile-cf" src="../../images/udgs/tile-cf.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50586"></span>50586</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50587"></span>
+<div class="comments">
+<div class="paragraph">
+Room 76: Helicopter cockpit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50587"></span>50587</td>
+<td class="instruction">DEFB 208,56,64</td>
+<td class="comment-1" rowspan="1">Tile 208 at 56,64. <img alt="tile-d0" src="../../images/udgs/tile-d0.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50590"></span>50590</td>
+<td class="instruction">DEFB 209,0,1</td>
+<td class="comment-1" rowspan="1">Tile 209 at 0,1. <img alt="tile-d1" src="../../images/udgs/tile-d1.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50593"></span>50593</td>
+<td class="instruction">DEFB 210,112,1</td>
+<td class="comment-1" rowspan="1">Tile 210 at 112,1. <img alt="tile-d2" src="../../images/udgs/tile-d2.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50596"></span>50596</td>
+<td class="instruction">DEFB 211,16,55</td>
+<td class="comment-1" rowspan="1">Tile 211 at 16,55. <img alt="tile-d3" src="../../images/udgs/tile-d3.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50599"></span>50599</td>
+<td class="instruction">DEFB 212,64,52</td>
+<td class="comment-1" rowspan="1">Tile 212 at 64,52. <img alt="tile-d4" src="../../images/udgs/tile-d4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50602"></span>50602</td>
+<td class="instruction">DEFB 213,104,55</td>
+<td class="comment-1" rowspan="1">Tile 213 at 104,55. <img alt="tile-d5" src="../../images/udgs/tile-d5.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50605"></span>50605</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50606"></span>
+<div class="comments">
+<div class="paragraph">
+Room 77: First truck.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50606"></span>50606</td>
+<td class="instruction">DEFB 214,0,16</td>
+<td class="comment-1" rowspan="1">Tile 214 at 0,16. <img alt="tile-d6" src="../../images/udgs/tile-d6.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50609"></span>50609</td>
+<td class="instruction">DEFB 215,40,16</td>
+<td class="comment-1" rowspan="1">Tile 215 at 40,16. <img alt="tile-d7" src="../../images/udgs/tile-d7.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50612"></span>50612</td>
+<td class="instruction">DEFB 216,72,14</td>
+<td class="comment-1" rowspan="1">Tile 216 at 72,14. <img alt="tile-d8" src="../../images/udgs/tile-d8.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50615"></span>50615</td>
+<td class="instruction">DEFB 217,96,26</td>
+<td class="comment-1" rowspan="1">Tile 217 at 96,26. <img alt="tile-d9" src="../../images/udgs/tile-d9.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50618"></span>50618</td>
+<td class="instruction">DEFB 218,112,27</td>
+<td class="comment-1" rowspan="1">Tile 218 at 112,27. <img alt="tile-da" src="../../images/udgs/tile-da.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50621"></span>50621</td>
+<td class="instruction">DEFB 219,144,41</td>
+<td class="comment-1" rowspan="1">Tile 219 at 144,41. <img alt="tile-db" src="../../images/udgs/tile-db.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50624"></span>50624</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50625"></span>
+<div class="comments">
+<div class="paragraph">
+Room 78: Van.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50625"></span>50625</td>
+<td class="instruction">DEFB 220,32,36</td>
+<td class="comment-1" rowspan="1">Tile 220 at 32,36. <img alt="tile-dc" src="../../images/udgs/tile-dc.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50628"></span>50628</td>
+<td class="instruction">DEFB 221,56,24</td>
+<td class="comment-1" rowspan="1">Tile 221 at 56,24. <img alt="tile-dd" src="../../images/udgs/tile-dd.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50631"></span>50631</td>
+<td class="instruction">DEFB 222,104,24</td>
+<td class="comment-1" rowspan="1">Tile 222 at 104,24. <img alt="tile-de" src="../../images/udgs/tile-de.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50634"></span>50634</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50635"></span>
+<div class="comments">
+<div class="paragraph">
+Room 79: Crowd of zombies.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50635"></span>50635</td>
+<td class="instruction">DEFB 223,0,26</td>
+<td class="comment-1" rowspan="1">Tile 223 at 0,26. <img alt="tile-df" src="../../images/udgs/tile-df.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50638"></span>50638</td>
+<td class="instruction">DEFB 223,40,26</td>
+<td class="comment-1" rowspan="1">Tile 223 at 40,26. <img alt="tile-df" src="../../images/udgs/tile-df.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50641"></span>50641</td>
+<td class="instruction">DEFB 223,80,26</td>
+<td class="comment-1" rowspan="1">Tile 223 at 80,26. <img alt="tile-df" src="../../images/udgs/tile-df.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50644"></span>50644</td>
+<td class="instruction">DEFB 223,120,26</td>
+<td class="comment-1" rowspan="1">Tile 223 at 120,26. <img alt="tile-df" src="../../images/udgs/tile-df.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50647"></span>50647</td>
+<td class="instruction">DEFB 224,0,40</td>
+<td class="comment-1" rowspan="1">Tile 224 at 0,40. <img alt="tile-e0" src="../../images/udgs/tile-e0.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50650"></span>50650</td>
+<td class="instruction">DEFB 224,32,40</td>
+<td class="comment-1" rowspan="1">Tile 224 at 32,40. <img alt="tile-e0" src="../../images/udgs/tile-e0.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50653"></span>50653</td>
+<td class="instruction">DEFB 224,64,40</td>
+<td class="comment-1" rowspan="1">Tile 224 at 64,40. <img alt="tile-e0" src="../../images/udgs/tile-e0.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50656"></span>50656</td>
+<td class="instruction">DEFB 224,96,40</td>
+<td class="comment-1" rowspan="1">Tile 224 at 96,40. <img alt="tile-e0" src="../../images/udgs/tile-e0.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50659"></span>50659</td>
+<td class="instruction">DEFB 224,128,40</td>
+<td class="comment-1" rowspan="1">Tile 224 at 128,40. <img alt="tile-e0" src="../../images/udgs/tile-e0.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50662"></span>50662</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50663"></span>
+<div class="comments">
+<div class="paragraph">
+Room 80: Second truck cab.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50663"></span>50663</td>
+<td class="instruction">DEFB 199,0,52</td>
+<td class="comment-1" rowspan="1">Tile 199 at 0,52. <img alt="tile-c7" src="../../images/udgs/tile-c7.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50666"></span>50666</td>
+<td class="instruction">DEFB 200,144,52</td>
+<td class="comment-1" rowspan="1">Tile 200 at 144,52. <img alt="tile-c8" src="../../images/udgs/tile-c8.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50669"></span>50669</td>
+<td class="instruction">DEFB 201,32,76</td>
+<td class="comment-1" rowspan="1">Tile 201 at 32,76. <img alt="tile-c9" src="../../images/udgs/tile-c9.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50672"></span>50672</td>
+<td class="instruction">DEFB 202,48,75</td>
+<td class="comment-1" rowspan="1">Tile 202 at 48,75. <img alt="tile-ca" src="../../images/udgs/tile-ca.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50675"></span>50675</td>
+<td class="instruction">DEFB 203,32,40</td>
+<td class="comment-1" rowspan="1">Tile 203 at 32,40. <img alt="tile-cb" src="../../images/udgs/tile-cb.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50678"></span>50678</td>
+<td class="instruction">DEFB 204,72,58</td>
+<td class="comment-1" rowspan="1">Tile 204 at 72,58. <img alt="tile-cc" src="../../images/udgs/tile-cc.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50681"></span>50681</td>
+<td class="instruction">DEFB 205,72,48</td>
+<td class="comment-1" rowspan="1">Tile 205 at 72,48. <img alt="tile-cd" src="../../images/udgs/tile-cd.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50684"></span>50684</td>
+<td class="instruction">DEFB 206,16,48</td>
+<td class="comment-1" rowspan="1">Tile 206 at 16,48. <img alt="tile-ce" src="../../images/udgs/tile-ce.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50687"></span>50687</td>
+<td class="instruction">DEFB 207,96,49</td>
+<td class="comment-1" rowspan="1">Tile 207 at 96,49. <img alt="tile-cf" src="../../images/udgs/tile-cf.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50690"></span>50690</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50691"></span>
+<div class="comments">
+<div class="paragraph">
+Room 81: Third truck cab.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50691"></span>50691</td>
+<td class="instruction">DEFB 199,0,52</td>
+<td class="comment-1" rowspan="1">Tile 199 at 0,52. <img alt="tile-c7" src="../../images/udgs/tile-c7.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50694"></span>50694</td>
+<td class="instruction">DEFB 200,144,52</td>
+<td class="comment-1" rowspan="1">Tile 200 at 144,52. <img alt="tile-c8" src="../../images/udgs/tile-c8.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50697"></span>50697</td>
+<td class="instruction">DEFB 201,32,76</td>
+<td class="comment-1" rowspan="1">Tile 201 at 32,76. <img alt="tile-c9" src="../../images/udgs/tile-c9.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50700"></span>50700</td>
+<td class="instruction">DEFB 202,48,75</td>
+<td class="comment-1" rowspan="1">Tile 202 at 48,75. <img alt="tile-ca" src="../../images/udgs/tile-ca.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50703"></span>50703</td>
+<td class="instruction">DEFB 203,32,40</td>
+<td class="comment-1" rowspan="1">Tile 203 at 32,40. <img alt="tile-cb" src="../../images/udgs/tile-cb.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50706"></span>50706</td>
+<td class="instruction">DEFB 204,72,58</td>
+<td class="comment-1" rowspan="1">Tile 204 at 72,58. <img alt="tile-cc" src="../../images/udgs/tile-cc.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50709"></span>50709</td>
+<td class="instruction">DEFB 205,72,48</td>
+<td class="comment-1" rowspan="1">Tile 205 at 72,48. <img alt="tile-cd" src="../../images/udgs/tile-cd.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50712"></span>50712</td>
+<td class="instruction">DEFB 206,16,48</td>
+<td class="comment-1" rowspan="1">Tile 206 at 16,48. <img alt="tile-ce" src="../../images/udgs/tile-ce.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50715"></span>50715</td>
+<td class="instruction">DEFB 207,96,49</td>
+<td class="comment-1" rowspan="1">Tile 207 at 96,49. <img alt="tile-cf" src="../../images/udgs/tile-cf.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50718"></span>50718</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50719"></span>
+<div class="comments">
+<div class="paragraph">
+Room 82: Second truck.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50719"></span>50719</td>
+<td class="instruction">DEFB 214,0,16</td>
+<td class="comment-1" rowspan="1">Tile 214 at 0,16. <img alt="tile-d6" src="../../images/udgs/tile-d6.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50722"></span>50722</td>
+<td class="instruction">DEFB 215,40,16</td>
+<td class="comment-1" rowspan="1">Tile 215 at 40,16. <img alt="tile-d7" src="../../images/udgs/tile-d7.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50725"></span>50725</td>
+<td class="instruction">DEFB 216,72,14</td>
+<td class="comment-1" rowspan="1">Tile 216 at 72,14. <img alt="tile-d8" src="../../images/udgs/tile-d8.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50728"></span>50728</td>
+<td class="instruction">DEFB 217,96,26</td>
+<td class="comment-1" rowspan="1">Tile 217 at 96,26. <img alt="tile-d9" src="../../images/udgs/tile-d9.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50731"></span>50731</td>
+<td class="instruction">DEFB 218,112,27</td>
+<td class="comment-1" rowspan="1">Tile 218 at 112,27. <img alt="tile-da" src="../../images/udgs/tile-da.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50734"></span>50734</td>
+<td class="instruction">DEFB 219,144,41</td>
+<td class="comment-1" rowspan="1">Tile 219 at 144,41. <img alt="tile-db" src="../../images/udgs/tile-db.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50737"></span>50737</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50738"></span>
+<div class="comments">
+<div class="paragraph">
+Room 83: Third truck.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50738"></span>50738</td>
+<td class="instruction">DEFB 214,0,16</td>
+<td class="comment-1" rowspan="1">Tile 214 at 0,16. <img alt="tile-d6" src="../../images/udgs/tile-d6.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50741"></span>50741</td>
+<td class="instruction">DEFB 215,40,16</td>
+<td class="comment-1" rowspan="1">Tile 215 at 40,16. <img alt="tile-d7" src="../../images/udgs/tile-d7.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50744"></span>50744</td>
+<td class="instruction">DEFB 216,72,14</td>
+<td class="comment-1" rowspan="1">Tile 216 at 72,14. <img alt="tile-d8" src="../../images/udgs/tile-d8.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50747"></span>50747</td>
+<td class="instruction">DEFB 217,96,26</td>
+<td class="comment-1" rowspan="1">Tile 217 at 96,26. <img alt="tile-d9" src="../../images/udgs/tile-d9.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50750"></span>50750</td>
+<td class="instruction">DEFB 218,112,27</td>
+<td class="comment-1" rowspan="1">Tile 218 at 112,27. <img alt="tile-da" src="../../images/udgs/tile-da.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50753"></span>50753</td>
+<td class="instruction">DEFB 219,144,41</td>
+<td class="comment-1" rowspan="1">Tile 219 at 144,41. <img alt="tile-db" src="../../images/udgs/tile-db.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50756"></span>50756</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="49779.html">49779</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#49780">Map</a></td>
+<td class="next">
+Next: <a href="50757.html">50757</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../../asm/C274.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

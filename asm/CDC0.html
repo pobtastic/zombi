@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Routine at CDC0</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Routine at CDC0. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Routine at CDC0" />
+<meta property="og:description" content="Zombi: Routine at CDC0. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/CDC0.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/CDC0.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Routine at CDC0",
+"name": "Zombi: Routine at CDC0",
+"description": "Zombi: Routine at CDC0. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/CDC0.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at CDC0"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/CDC0.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CDB2.html">CDB2</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#cdc0">Map</a></td>
+<td class="next">
+Next: <a href="CE68.html">CE68</a>
+</td>
+</tr>
+</table>
+<div class="description">CDC0: Put Down Object</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="C7D3.html">Handle_Pointer_Action</a>.
+</div>
+<div class="paragraph">
+Puts the held object down in the current room at the position of the pointer, or disposes of it if it is a corpse in the cold store (room 0B).
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">D</td>
+<td class="register-desc">Vertical position</td>
+</tr>
+<tr>
+<td class="register">E</td>
+<td class="register-desc">Horizontal position</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">C</td>
+<td class="register-desc">80 if the object was put down, otherwise 81</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Put_Down_Object</td>
+<td class="address-2"><span id="cdc0"></span>CDC0</td>
+<td class="instruction">LD HL,$DE41</td>
+<td class="comment-1" rowspan="2">Write <a href="DE41.html">Graphics_ArrowPointer</a> to *<a href="E3DF.html">PointerGraphic</a>, to change the pointer back to an arrow.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdc3"></span>CDC3</td>
+<td class="instruction">LD ($E3DF),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdc6"></span>CDC6</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="E3FF.html">PutDownFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdc7"></span>CDC7</td>
+<td class="instruction">LD ($E3FF),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cdca"></span>
+<div class="comments">
+<div class="paragraph">
+Objects can't be put down in the four rooms which are only reached using <a href="E064.html">Table_RoomLinks</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdca"></span>CDCA</td>
+<td class="instruction">LD A,($E3D2)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CDC0.html#ce65">Put_Down_Object_NoChange</a> if the current room in *<a href="E3D2.html">CurrentRoom</a> is the first truck cab (4B).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdcd"></span>CDCD</td>
+<td class="instruction">CP $4B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdcf"></span>CDCF</td>
+<td class="instruction">JP Z,<a href="CDC0.html#ce65">Put_Down_Object_NoChange</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdd2"></span>CDD2</td>
+<td class="instruction">CP $4C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CDC0.html#ce65">Put_Down_Object_NoChange</a> if the current room is the helicopter cockpit (4C).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdd4"></span>CDD4</td>
+<td class="instruction">JP Z,<a href="CDC0.html#ce65">Put_Down_Object_NoChange</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdd7"></span>CDD7</td>
+<td class="instruction">CP $50</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CDC0.html#ce65">Put_Down_Object_NoChange</a> if the current room is the second truck cab (50).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdd9"></span>CDD9</td>
+<td class="instruction">JP Z,<a href="CDC0.html#ce65">Put_Down_Object_NoChange</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cddc"></span>CDDC</td>
+<td class="instruction">CP $51</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CDC0.html#ce65">Put_Down_Object_NoChange</a> if the current room is the third truck cab (51).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdde"></span>CDDE</td>
+<td class="instruction">JP Z,<a href="CDC0.html#ce65">Put_Down_Object_NoChange</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cde1"></span>
+<div class="comments">
+<div class="paragraph">
+Keep the object on the floor of the room, by limiting the position.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cde1"></span>CDE1</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CDC0.html#cdea">Put_Down_Object_TestRight</a> if the horizontal position is 20 or more.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cde2"></span>CDE2</td>
+<td class="instruction">CP $20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cde4"></span>CDE4</td>
+<td class="instruction">JR NC,<a href="CDC0.html#cdea">Put_Down_Object_TestRight</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cde6"></span>CDE6</td>
+<td class="instruction">LD E,$20</td>
+<td class="comment-1" rowspan="1">Set the horizontal position to 20.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cde8"></span>CDE8</td>
+<td class="instruction">JR <a href="CDC0.html#cdf4">Put_Down_Object_TestVertical</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="CDC0.html#cdf4">Put_Down_Object_TestVertical</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cdea"></span>
+<div class="comments">
+<div class="paragraph">
+It isn't too far to the left, so test the right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Put_Down_Object_TestRight</td>
+<td class="address-2"><span id="cdea"></span>CDEA</td>
+<td class="instruction">CP $A0</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CDC0.html#ce65">Put_Down_Object_NoChange</a> if the pointer is outside of the play area.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdec"></span>CDEC</td>
+<td class="instruction">JR NC,<a href="CDC0.html#ce65">Put_Down_Object_NoChange</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdee"></span>CDEE</td>
+<td class="instruction">CP $78</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CDC0.html#cdf4">Put_Down_Object_TestVertical</a> if the horizontal position is less than 78.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdf0"></span>CDF0</td>
+<td class="instruction">JR C,<a href="CDC0.html#cdf4">Put_Down_Object_TestVertical</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdf2"></span>CDF2</td>
+<td class="instruction">LD E,$77</td>
+<td class="comment-1" rowspan="1">Set the horizontal position to 77.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cdf4"></span>
+<div class="comments">
+<div class="paragraph">
+Do the same for the vertical position.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Put_Down_Object_TestVertical</td>
+<td class="address-2"><span id="cdf4"></span>CDF4</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CDC0.html#ce65">Put_Down_Object_NoChange</a> if the pointer is above the floor.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdf5"></span>CDF5</td>
+<td class="instruction">CP $28</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdf7"></span>CDF7</td>
+<td class="instruction">JR C,<a href="CDC0.html#ce65">Put_Down_Object_NoChange</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdf9"></span>CDF9</td>
+<td class="instruction">CP $50</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CDC0.html#ce65">Put_Down_Object_NoChange</a> if the pointer is below the play area.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdfb"></span>CDFB</td>
+<td class="instruction">JR NC,<a href="CDC0.html#ce65">Put_Down_Object_NoChange</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdfd"></span>CDFD</td>
+<td class="instruction">CP $30</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CDC0.html#ce05">Put_Down_Object_TestBottom</a> if the vertical position is 30 or more.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdff"></span>CDFF</td>
+<td class="instruction">JR NC,<a href="CDC0.html#ce05">Put_Down_Object_TestBottom</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce01"></span>CE01</td>
+<td class="instruction">LD D,$30</td>
+<td class="comment-1" rowspan="1">Set the vertical position to 30.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce03"></span>CE03</td>
+<td class="instruction">JR <a href="CDC0.html#ce0b">Put_Down_Object_RemoveItem</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="CDC0.html#ce0b">Put_Down_Object_RemoveItem</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ce05"></span>
+<div class="comments">
+<div class="paragraph">
+It isn't too high, so test the bottom.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Put_Down_Object_TestBottom</td>
+<td class="address-2"><span id="ce05"></span>CE05</td>
+<td class="instruction">CP $39</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CDC0.html#ce0b">Put_Down_Object_RemoveItem</a> if the vertical position is less than 39.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce07"></span>CE07</td>
+<td class="instruction">JR C,<a href="CDC0.html#ce0b">Put_Down_Object_RemoveItem</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce09"></span>CE09</td>
+<td class="instruction">LD D,$38</td>
+<td class="comment-1" rowspan="1">Set the vertical position to 38.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ce0b"></span>
+<div class="comments">
+<div class="paragraph">
+The object can be put down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Put_Down_Object_RemoveItem</td>
+<td class="address-2"><span id="ce0b"></span>CE0B</td>
+<td class="instruction">CALL <a href="CE68.html">Decrease_Item_Count</a></td>
+<td class="comment-1" rowspan="1">Call <a href="CE68.html">Decrease_Item_Count</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce0e"></span>CE0E</td>
+<td class="instruction">LD A,($E3E4)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="E3E4.html">EquippedObject</a> into <span class="register">H</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce11"></span>CE11</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce12"></span>CE12</td>
+<td class="instruction">LD A,($E3D6)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CDC0.html#ce1c">Put_Down_Object_TestBody</a> if the held object in *<a href="E3D6.html">HeldObject</a> isn't the one being used.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce15"></span>CE15</td>
+<td class="instruction">CP H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce16"></span>CE16</td>
+<td class="instruction">JR NZ,<a href="CDC0.html#ce1c">Put_Down_Object_TestBody</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce18"></span>CE18</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="E3E4.html">EquippedObject</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce19"></span>CE19</td>
+<td class="instruction">LD ($E3E4),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ce1c"></span>
+<div class="comments">
+<div class="paragraph">
+Object numbers 19-1C, 21-2A and 4B-6E are bodies.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Put_Down_Object_TestBody</td>
+<td class="address-2"><span id="ce1c"></span>CE1C</td>
+<td class="instruction">LD HL,($E3D4)</td>
+<td class="comment-1" rowspan="1">Fetch the held object pointer from *<a href="E3D4.html">HeldObjectPointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce1f"></span>CE1F</td>
+<td class="instruction">LD A,($E3D6)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CDC0.html#ce32">Put_Down_Object_TestCharacterBody</a> if the held object in *<a href="E3D6.html">HeldObject</a> is less than 21.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce22"></span>CE22</td>
+<td class="instruction">CP $21</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce24"></span>CE24</td>
+<td class="instruction">JR C,<a href="CDC0.html#ce32">Put_Down_Object_TestCharacterBody</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce26"></span>CE26</td>
+<td class="instruction">CP $2B</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CDC0.html#ce3a">Put_Down_Object_TestDisposal</a> if it is less than 2B, as this is a body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce28"></span>CE28</td>
+<td class="instruction">JR C,<a href="CDC0.html#ce3a">Put_Down_Object_TestDisposal</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce2a"></span>CE2A</td>
+<td class="instruction">CP $4B</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CDC0.html#ce32">Put_Down_Object_TestCharacterBody</a> if it is less than 4B.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce2c"></span>CE2C</td>
+<td class="instruction">JR C,<a href="CDC0.html#ce32">Put_Down_Object_TestCharacterBody</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce2e"></span>CE2E</td>
+<td class="instruction">CP $6F</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CDC0.html#ce3a">Put_Down_Object_TestDisposal</a> if it is less than 6F, as this is a body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce30"></span>CE30</td>
+<td class="instruction">JR C,<a href="CDC0.html#ce3a">Put_Down_Object_TestDisposal</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ce32"></span>
+<div class="comments">
+<div class="paragraph">
+The bodies of the four characters come before the others.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Put_Down_Object_TestCharacterBody</td>
+<td class="address-2"><span id="ce32"></span>CE32</td>
+<td class="instruction">CP $19</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CDC0.html#ce4e">Put_Down_Object_SetLocation</a> if the held object is less than 19.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce34"></span>CE34</td>
+<td class="instruction">JR C,<a href="CDC0.html#ce4e">Put_Down_Object_SetLocation</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce36"></span>CE36</td>
+<td class="instruction">CP $1D</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CDC0.html#ce4e">Put_Down_Object_SetLocation</a> if the held object is 1D or more.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce38"></span>CE38</td>
+<td class="instruction">JR NC,<a href="CDC0.html#ce4e">Put_Down_Object_SetLocation</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ce3a"></span>
+<div class="comments">
+<div class="paragraph">
+Bodies are disposed of in the cold store (room 0B).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Put_Down_Object_TestDisposal</td>
+<td class="address-2"><span id="ce3a"></span>CE3A</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CDC0.html#ce4e">Put_Down_Object_SetLocation</a> if this isn't the cold store (room 0B).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce3b"></span>CE3B</td>
+<td class="instruction">CP $0B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce3d"></span>CE3D</td>
+<td class="instruction">JR NZ,<a href="CDC0.html#ce4e">Put_Down_Object_SetLocation</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce3f"></span>CE3F</td>
+<td class="instruction">LD C,$00</td>
+<td class="comment-1" rowspan="1">Set the location to 00, which removes the body from the game.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce41"></span>CE41</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the object pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce42"></span>CE42</td>
+<td class="instruction">LD HL,$E33B</td>
+<td class="comment-1" rowspan="2">Write <a href="E33B.html">Messaging_CorpseDisposed</a> to *<a href="E405.html">MessagePointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce45"></span>CE45</td>
+<td class="instruction">LD ($E405),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ce48"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../audio/dispose-of-body.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/dispose-of-body.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce48"></span>CE48</td>
+<td class="instruction">LD A,$08</td>
+<td class="comment-1" rowspan="2">Play the "dispose of body" sound (08) using <a href="D60D.html">Play_Sound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce4a"></span>CE4A</td>
+<td class="instruction">CALL <a href="D60D.html">Play_Sound</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce4d"></span>CE4D</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the object pointer from the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ce4e"></span>
+<div class="comments">
+<div class="paragraph">
+Move the object into the room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Put_Down_Object_SetLocation</td>
+<td class="address-2"><span id="ce4e"></span>CE4E</td>
+<td class="instruction">LD (HL),C</td>
+<td class="comment-1" rowspan="1">Write the location of the object.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce4f"></span>CE4F</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="4">Skip the size and the graphic.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce50"></span>CE50</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce51"></span>CE51</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce52"></span>CE52</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce53"></span>CE53</td>
+<td class="instruction">LD (HL),E</td>
+<td class="comment-1" rowspan="1">Write the horizontal position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce54"></span>CE54</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Write the vertical position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce55"></span>CE55</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce56"></span>CE56</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the location on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce57"></span>CE57</td>
+<td class="instruction">CALL <a href="DCCD.html">Save_Character</a></td>
+<td class="comment-1" rowspan="1">Call <a href="DCCD.html">Save_Character</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce5a"></span>CE5A</td>
+<td class="instruction">CALL <a href="DCD4.html">Load_Character</a></td>
+<td class="comment-1" rowspan="1">Call <a href="DCD4.html">Load_Character</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce5d"></span>CE5D</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the location from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce5e"></span>CE5E</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CDC0.html#ce65">Put_Down_Object_NoChange</a> if the body was disposed of, as there is nothing to draw.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce5f"></span>CE5F</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce60"></span>CE60</td>
+<td class="instruction">JR Z,<a href="CDC0.html#ce65">Put_Down_Object_NoChange</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce62"></span>CE62</td>
+<td class="instruction">LD C,$80</td>
+<td class="comment-1" rowspan="2">Return with 80 in <span class="register">C</span>, to draw the room again.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce64"></span>CE64</td>
+<td class="instruction">RET</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ce65"></span>
+<div class="comments">
+<div class="paragraph">
+Nothing in the room has changed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Put_Down_Object_NoChange</td>
+<td class="address-2"><span id="ce65"></span>CE65</td>
+<td class="instruction">LD C,$81</td>
+<td class="comment-1" rowspan="2">Return with 81 in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce67"></span>CE67</td>
+<td class="instruction">RET</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CDB2.html">CDB2</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#cdc0">Map</a></td>
+<td class="next">
+Next: <a href="CE68.html">CE68</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../dec/asm/52672.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

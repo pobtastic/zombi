@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Data at DE81</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Data at DE81. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Data at DE81" />
+<meta property="og:description" content="Zombi: Data at DE81. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/DE81.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/DE81.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Data at DE81",
+"name": "Zombi: Data at DE81",
+"description": "Zombi: Data at DE81. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/DE81.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at DE81"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/DE81.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="DE41.html">DE41</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#de81">Map</a></td>
+<td class="next">
+Next: <a href="DFD1.html">DFD1</a>
+</td>
+</tr>
+</table>
+<div class="description">DE81: Building Map</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The room number at each position in the building, or 00 if there is no room. There are six levels, with seven rows of eight rooms in each one. The game changes this as doors are blocked. See the <a href="../graphics/locations.html">Locations</a> page.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="de81"></span>
+<div class="comments">
+<div class="paragraph">
+Basement.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">BuildingMap</td>
+<td class="address-1"><span id="de81"></span>DE81</td>
+<td class="instruction">DEFB $00,$00,$3F,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="de89"></span>DE89</td>
+<td class="instruction">DEFB $06,$07,$08,$09,$0A,$0B,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="de91"></span>DE91</td>
+<td class="instruction">DEFB $05,$00,$00,$00,$0C,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="de99"></span>DE99</td>
+<td class="instruction">DEFB $04,$10,$11,$00,$0D,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dea1"></span>DEA1</td>
+<td class="instruction">DEFB $03,$00,$00,$0F,$0E,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dea9"></span>DEA9</td>
+<td class="instruction">DEFB $02,$01,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="deb1"></span>DEB1</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="deb9"></span>
+<div class="comments">
+<div class="paragraph">
+First level.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Map_ThirdTruck</td>
+<td class="address-1"><span id="deb9"></span>DEB9</td>
+<td class="instruction">DEFB $53</td>
+<td class="comment-1" rowspan="1">Third truck (room 53).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="deba"></span>DEBA</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Map_FirstLevelLift</td>
+<td class="address-1"><span id="debb"></span>DEBB</td>
+<td class="instruction">DEFB $3F</td>
+<td class="comment-1" rowspan="1">Lift (room 3F).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="debc"></span>DEBC</td>
+<td class="instruction">DEFB $00,$46,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Map_LeftEntrance</td>
+<td class="address-1"><span id="dec1"></span>DEC1</td>
+<td class="instruction">DEFB $40</td>
+<td class="comment-1" rowspan="1">Left entrance (room 40).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dec2"></span>DEC2</td>
+<td class="instruction">DEFB $20,$21,$22,$46,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dec9"></span>DEC9</td>
+<td class="instruction">DEFB $4A,$1D,$1E,$1F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Map_RightEntrance</td>
+<td class="address-1"><span id="decd"></span>DECD</td>
+<td class="instruction">DEFB $42</td>
+<td class="comment-1" rowspan="1">Right entrance (room 42).</td>
+</tr>
+<tr>
+<td class="asm-label">Map_SecondTruck</td>
+<td class="address-1"><span id="dece"></span>DECE</td>
+<td class="instruction">DEFB $52</td>
+<td class="comment-1" rowspan="1">Second truck (room 52).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="decf"></span>DECF</td>
+<td class="instruction">DEFB $47,$47</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ded1"></span>DED1</td>
+<td class="instruction">DEFB $4A,$1A,$1B,$1C,$00,$00,$00,$45</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ded9"></span>DED9</td>
+<td class="instruction">DEFB $4A,$15,$16,$17,$18,$19,$00,$48</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dee1"></span>DEE1</td>
+<td class="instruction">DEFB $4A,$12,$13,$14,$00,$00,$00,$48</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dee9"></span>DEE9</td>
+<td class="instruction">DEFB $43</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Map_FirstTruck</td>
+<td class="address-1"><span id="deea"></span>DEEA</td>
+<td class="instruction">DEFB $4D</td>
+<td class="comment-1" rowspan="1">First truck (room 4D).</td>
+</tr>
+<tr>
+<td class="asm-label">Map_MainEntrance</td>
+<td class="address-1"><span id="deeb"></span>DEEB</td>
+<td class="instruction">DEFB $41</td>
+<td class="comment-1" rowspan="1">Main entrance (room 41).</td>
+</tr>
+<tr>
+<td class="asm-label">Map_PunksVan</td>
+<td class="address-1"><span id="deec"></span>DEEC</td>
+<td class="instruction">DEFB $49</td>
+<td class="comment-1" rowspan="1">Outside (room 49), until the van (room 4E) arrives.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="deed"></span>DEED</td>
+<td class="instruction">DEFB $49,$49,$49,$44</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="def1"></span>
+<div class="comments">
+<div class="paragraph">
+Second level.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="def1"></span>DEF1</td>
+<td class="instruction">DEFB $00,$00,$3F,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="def9"></span>DEF9</td>
+<td class="instruction">DEFB $00,$23,$24,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="df01"></span>DF01</td>
+<td class="instruction">DEFB $00,$00,$25,$26,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="df09"></span>DF09</td>
+<td class="instruction">DEFB $00,$27,$28,$29,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="df11"></span>DF11</td>
+<td class="instruction">DEFB $00,$00,$2A,$2B,$2C,$2D,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="df19"></span>DF19</td>
+<td class="instruction">DEFB $00,$00,$2E,$00,$2F,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="df21"></span>DF21</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="df29"></span>
+<div class="comments">
+<div class="paragraph">
+Third level.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="df29"></span>DF29</td>
+<td class="instruction">DEFB $00,$00,$3F,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="df31"></span>DF31</td>
+<td class="instruction">DEFB $00,$30,$31,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="df39"></span>DF39</td>
+<td class="instruction">DEFB $00,$00,$32,$33,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="df41"></span>DF41</td>
+<td class="instruction">DEFB $00,$00,$34,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="df49"></span>DF49</td>
+<td class="instruction">DEFB $00,$35,$36,$37,$38,$39,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="df51"></span>DF51</td>
+<td class="instruction">DEFB $00,$00,$00,$3A,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="df59"></span>DF59</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="df61"></span>
+<div class="comments">
+<div class="paragraph">
+Fourth level.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="df61"></span>DF61</td>
+<td class="instruction">DEFB $00,$00,$3F,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="df69"></span>DF69</td>
+<td class="instruction">DEFB $00,$00,$3B,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="df71"></span>DF71</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="df79"></span>DF79</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="df81"></span>DF81</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$3C,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="df89"></span>DF89</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="df91"></span>DF91</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="df99"></span>
+<div class="comments">
+<div class="paragraph">
+Top level.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="df99"></span>DF99</td>
+<td class="instruction">DEFB $00,$00,$3F,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfa1"></span>DFA1</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfa9"></span>DFA9</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfb1"></span>DFB1</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfb9"></span>DFB9</td>
+<td class="instruction">DEFB $00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Map_Roof</td>
+<td class="address-1"><span id="dfbd"></span>DFBD</td>
+<td class="instruction">DEFB $3E</td>
+<td class="comment-1" rowspan="1">Roof (room 3E).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfbe"></span>DFBE</td>
+<td class="instruction">DEFB $3D,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfc1"></span>DFC1</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfc9"></span>DFC9</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="DE41.html">DE41</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#de81">Map</a></td>
+<td class="next">
+Next: <a href="DFD1.html">DFD1</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../dec/asm/56961.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

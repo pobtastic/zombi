@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Data at DFD1</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Data at DFD1. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Data at DFD1" />
+<meta property="og:description" content="Zombi: Data at DFD1. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/DFD1.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/DFD1.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Data at DFD1",
+"name": "Zombi: Data at DFD1",
+"description": "Zombi: Data at DFD1. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/DFD1.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at DFD1"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/DFD1.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="DE81.html">DE81</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#dfd1">Map</a></td>
+<td class="next">
+Next: <a href="E024.html">E024</a>
+</td>
+</tr>
+</table>
+<div class="description">DFD1: Room Flags</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+One byte for each room (starting from room 01). Bits 0-5 are set when there is no way out of the room in that direction, and bits 6-7 are the type of lighting. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Bit</th>
+<th colspan="1" rowspan="1">Direction</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">0</td>
+<td class="centre" colspan="1" rowspan="1">Up the stairs</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">1</td>
+<td class="centre" colspan="1" rowspan="1">Down the stairs</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">2</td>
+<td class="centre" colspan="1" rowspan="1">Left</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">3</td>
+<td class="centre" colspan="1" rowspan="1">Forwards</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">4</td>
+<td class="centre" colspan="1" rowspan="1">Right</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">5</td>
+<td class="centre" colspan="1" rowspan="1">Backwards</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_RoomFlags</td>
+<td class="address-1"><span id="dfd1"></span>DFD1</td>
+<td class="instruction">DEFB %11111010</td>
+<td class="comment-1" rowspan="1">Room 01: Basement stairs. Exits: up the stairs and left. Lit by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfd2"></span>DFD2</td>
+<td class="instruction">DEFB %11100111</td>
+<td class="comment-1" rowspan="1">Room 02: Basement corridor. Exits: forwards and right. Lit by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfd3"></span>DFD3</td>
+<td class="instruction">DEFB %11010111</td>
+<td class="comment-1" rowspan="1">Room 03: Basement corridor. Exits: forwards and backwards. Lit by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfd4"></span>DFD4</td>
+<td class="instruction">DEFB %11000111</td>
+<td class="comment-1" rowspan="1">Room 04: Basement corridor. Exits: forwards, right and backwards. Lit by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfd5"></span>DFD5</td>
+<td class="instruction">DEFB %11010111</td>
+<td class="comment-1" rowspan="1">Room 05: Basement corridor. Exits: forwards and backwards. Lit by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfd6"></span>DFD6</td>
+<td class="instruction">DEFB %11001111</td>
+<td class="comment-1" rowspan="1">Room 06: Basement corridor. Exits: right and backwards. Lit by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfd7"></span>DFD7</td>
+<td class="instruction">DEFB %11101011</td>
+<td class="comment-1" rowspan="1">Room 07: Basement corridor. Exits: left and right. Lit by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfd8"></span>DFD8</td>
+<td class="instruction">DEFB %11100011</td>
+<td class="comment-1" rowspan="1">Room 08: Basement lift. Exits: left, forwards and right. Lit by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfd9"></span>DFD9</td>
+<td class="instruction">DEFB %11101011</td>
+<td class="comment-1" rowspan="1">Room 09: Basement corridor. Exits: left and right. Lit by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfda"></span>DFDA</td>
+<td class="instruction">DEFB %11001011</td>
+<td class="comment-1" rowspan="1">Room 0A: Basement corridor. Exits: left, right and backwards. Lit by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfdb"></span>DFDB</td>
+<td class="instruction">DEFB %01111011</td>
+<td class="comment-1" rowspan="1">Room 0B: Cold store. Exits: left. Always lit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfdc"></span>DFDC</td>
+<td class="instruction">DEFB %11010111</td>
+<td class="comment-1" rowspan="1">Room 0C: Basement corridor. Exits: forwards and backwards. Lit by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfdd"></span>DFDD</td>
+<td class="instruction">DEFB %11010111</td>
+<td class="comment-1" rowspan="1">Room 0D: Basement corridor. Exits: forwards and backwards. Lit by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfde"></span>DFDE</td>
+<td class="instruction">DEFB %11110011</td>
+<td class="comment-1" rowspan="1">Room 0E: Basement corridor. Exits: left and forwards. Lit by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfdf"></span>DFDF</td>
+<td class="instruction">DEFB %11101111</td>
+<td class="comment-1" rowspan="1">Room 0F: Basement corridor. Exits: right. Lit by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfe0"></span>DFE0</td>
+<td class="instruction">DEFB %11101011</td>
+<td class="comment-1" rowspan="1">Room 10: Basement corridor. Exits: left and right. Lit by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfe1"></span>DFE1</td>
+<td class="instruction">DEFB %11111011</td>
+<td class="comment-1" rowspan="1">Room 11: Fuse box. Exits: left. Lit by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfe2"></span>DFE2</td>
+<td class="instruction">DEFB %00101101</td>
+<td class="comment-1" rowspan="1">Room 12: Stairs to the basement. Exits: down the stairs and right. Lit during the day, or by the power.</td>
+</tr>
+<tr>
+<td class="asm-label">RoomFlags_MainEntranceCorridor</td>
+<td class="address-1"><span id="dfe3"></span>DFE3</td>
+<td class="instruction">DEFB %00010011</td>
+<td class="comment-1" rowspan="1">Room 13: First level corridor. Exits: left, forwards and backwards. Lit during the day, or by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfe4"></span>DFE4</td>
+<td class="instruction">DEFB %00110111</td>
+<td class="comment-1" rowspan="1">Room 14: Food shop. Exits: forwards. Lit during the day, or by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfe5"></span>DFE5</td>
+<td class="instruction">DEFB %00101111</td>
+<td class="comment-1" rowspan="1">Room 15: Bookshop. Exits: right. Lit during the day, or by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfe6"></span>DFE6</td>
+<td class="instruction">DEFB %00000011</td>
+<td class="comment-1" rowspan="1">Room 16: First level corridor. Exits: left, forwards, right and backwards. Lit during the day, or by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfe7"></span>DFE7</td>
+<td class="instruction">DEFB %00001011</td>
+<td class="comment-1" rowspan="1">Room 17: First level corridor. Exits: left, right and backwards. Lit during the day, or by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfe8"></span>DFE8</td>
+<td class="instruction">DEFB %00101011</td>
+<td class="comment-1" rowspan="1">Room 18: First level corridor. Exits: left and right. Lit during the day, or by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfe9"></span>DFE9</td>
+<td class="instruction">DEFB %00111010</td>
+<td class="comment-1" rowspan="1">Room 19: First level escalator. Exits: up the stairs and left. Lit during the day, or by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfea"></span>DFEA</td>
+<td class="instruction">DEFB %00101111</td>
+<td class="comment-1" rowspan="1">Room 1A: Plant shop. Exits: right. Lit during the day, or by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfeb"></span>DFEB</td>
+<td class="instruction">DEFB %00010011</td>
+<td class="comment-1" rowspan="1">Room 1B: First level corridor. Exits: left, forwards and backwards. Lit during the day, or by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfec"></span>DFEC</td>
+<td class="instruction">DEFB %00110111</td>
+<td class="comment-1" rowspan="1">Room 1C: Optician. Exits: forwards. Lit during the day, or by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfed"></span>DFED</td>
+<td class="instruction">DEFB %00101111</td>
+<td class="comment-1" rowspan="1">Room 1D: Hi-fi shop. Exits: right. Lit during the day, or by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfee"></span>DFEE</td>
+<td class="instruction">DEFB %00000011</td>
+<td class="comment-1" rowspan="1">Room 1E: First level corridor. Exits: left, forwards, right and backwards. Lit during the day, or by the power.</td>
+</tr>
+<tr>
+<td class="asm-label">RoomFlags_RightEntranceCorridor</td>
+<td class="address-1"><span id="dfef"></span>DFEF</td>
+<td class="instruction">DEFB %00001011</td>
+<td class="comment-1" rowspan="1">Room 1F: First level corridor. Exits: left, right and backwards. Lit during the day, or by the power.</td>
+</tr>
+<tr>
+<td class="asm-label">RoomFlags_LeftEntranceCorridor</td>
+<td class="address-1"><span id="dff0"></span>DFF0</td>
+<td class="instruction">DEFB %00101011</td>
+<td class="comment-1" rowspan="1">Room 20: First level corridor. Exits: left and right. Lit during the day, or by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dff1"></span>DFF1</td>
+<td class="instruction">DEFB %00000011</td>
+<td class="comment-1" rowspan="1">Room 21: First level lift. Exits: left, forwards, right and backwards. Lit during the day, or by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dff2"></span>DFF2</td>
+<td class="instruction">DEFB %00111011</td>
+<td class="comment-1" rowspan="1">Room 22: Furniture shop. Exits: left. Lit during the day, or by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dff3"></span>DFF3</td>
+<td class="instruction">DEFB %00101011</td>
+<td class="comment-1" rowspan="1">Room 23: Restaurant. Exits: left and right. Lit during the day, or by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dff4"></span>DFF4</td>
+<td class="instruction">DEFB %00010011</td>
+<td class="comment-1" rowspan="1">Room 24: Second level lift. Exits: left, forwards and backwards. Lit during the day, or by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dff5"></span>DFF5</td>
+<td class="instruction">DEFB %00000111</td>
+<td class="comment-1" rowspan="1">Room 25: Second level corridor. Exits: forwards, right and backwards. Lit during the day, or by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dff6"></span>DFF6</td>
+<td class="instruction">DEFB %00101011</td>
+<td class="comment-1" rowspan="1">Room 26: Hardware shop. Exits: left and right. Lit during the day, or by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dff7"></span>DFF7</td>
+<td class="instruction">DEFB %00101111</td>
+<td class="comment-1" rowspan="1">Room 27: Computer shop. Exits: right. Lit during the day, or by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dff8"></span>DFF8</td>
+<td class="instruction">DEFB %00000011</td>
+<td class="comment-1" rowspan="1">Room 28: Second level corridor. Exits: left, forwards, right and backwards. Lit during the day, or by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dff9"></span>DFF9</td>
+<td class="instruction">DEFB %00111011</td>
+<td class="comment-1" rowspan="1">Room 29: Gun shop. Exits: left. Lit during the day, or by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dffa"></span>DFFA</td>
+<td class="instruction">DEFB %00000111</td>
+<td class="comment-1" rowspan="1">Room 2A: Second level corridor. Exits: forwards, right and backwards. Lit during the day, or by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dffb"></span>DFFB</td>
+<td class="instruction">DEFB %00101011</td>
+<td class="comment-1" rowspan="1">Room 2B: Second level corridor. Exits: left and right. Lit during the day, or by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dffc"></span>DFFC</td>
+<td class="instruction">DEFB %00001011</td>
+<td class="comment-1" rowspan="1">Room 2C: Second level corridor. Exits: left, right and backwards. Lit during the day, or by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dffd"></span>DFFD</td>
+<td class="instruction">DEFB %00111000</td>
+<td class="comment-1" rowspan="1">Room 2D: Second level escalator. Exits: up the stairs, down the stairs and left. Lit during the day, or by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dffe"></span>DFFE</td>
+<td class="instruction">DEFB %10110111</td>
+<td class="comment-1" rowspan="1">Room 2E: Balcony. Exits: forwards. Lit during the day.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfff"></span>DFFF</td>
+<td class="instruction">DEFB %00110111</td>
+<td class="comment-1" rowspan="1">Room 2F: Office. Exits: forwards. Lit during the day, or by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e000"></span>E000</td>
+<td class="instruction">DEFB %00101111</td>
+<td class="comment-1" rowspan="1">Room 30: Video shop. Exits: right. Lit during the day, or by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e001"></span>E001</td>
+<td class="instruction">DEFB %00010011</td>
+<td class="comment-1" rowspan="1">Room 31: Third level lift. Exits: left, forwards and backwards. Lit during the day, or by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e002"></span>E002</td>
+<td class="instruction">DEFB %00000111</td>
+<td class="comment-1" rowspan="1">Room 32: Third level corridor. Exits: forwards, right and backwards. Lit during the day, or by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e003"></span>E003</td>
+<td class="instruction">DEFB %00111011</td>
+<td class="comment-1" rowspan="1">Room 33: Pharmacy. Exits: left. Lit during the day, or by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e004"></span>E004</td>
+<td class="instruction">DEFB %00010111</td>
+<td class="comment-1" rowspan="1">Room 34: Third level corridor. Exits: forwards and backwards. Lit during the day, or by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e005"></span>E005</td>
+<td class="instruction">DEFB %00101111</td>
+<td class="comment-1" rowspan="1">Room 35: Sports shop. Exits: right. Lit during the day, or by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e006"></span>E006</td>
+<td class="instruction">DEFB %00100011</td>
+<td class="comment-1" rowspan="1">Room 36: Third level corridor. Exits: left, forwards and right. Lit during the day, or by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e007"></span>E007</td>
+<td class="instruction">DEFB %00001011</td>
+<td class="comment-1" rowspan="1">Room 37: Third level corridor. Exits: left, right and backwards. Lit during the day, or by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e008"></span>E008</td>
+<td class="instruction">DEFB %00101011</td>
+<td class="comment-1" rowspan="1">Room 38: Third level corridor. Exits: left and right. Lit during the day, or by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e009"></span>E009</td>
+<td class="instruction">DEFB %00111000</td>
+<td class="comment-1" rowspan="1">Room 39: Third level escalator. Exits: up the stairs, down the stairs and left. Lit during the day, or by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e00a"></span>E00A</td>
+<td class="instruction">DEFB %00110111</td>
+<td class="comment-1" rowspan="1">Room 3A: Electronics shop. Exits: forwards. Lit during the day, or by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e00b"></span>E00B</td>
+<td class="instruction">DEFB %01110111</td>
+<td class="comment-1" rowspan="1">Room 3B: Control room. Exits: forwards. Always lit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e00c"></span>E00C</td>
+<td class="instruction">DEFB %00111100</td>
+<td class="comment-1" rowspan="1">Room 3C: Fourth level escalator. Exits: up the stairs and down the stairs. Lit during the day, or by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e00d"></span>E00D</td>
+<td class="instruction">DEFB %00111001</td>
+<td class="comment-1" rowspan="1">Room 3D: Way to the roof. Exits: down the stairs and left. Lit during the day, or by the power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e00e"></span>E00E</td>
+<td class="instruction">DEFB %10101111</td>
+<td class="comment-1" rowspan="1">Room 3E: Roof. Exits: right. Lit during the day.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e00f"></span>E00F</td>
+<td class="instruction">DEFB %01011111</td>
+<td class="comment-1" rowspan="1">Room 3F: Lift. Exits: backwards. Always lit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e010"></span>E010</td>
+<td class="instruction">DEFB %10000011</td>
+<td class="comment-1" rowspan="1">Room 40: Left entrance. Exits: left, forwards, right and backwards. Lit during the day.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e011"></span>E011</td>
+<td class="instruction">DEFB %10000011</td>
+<td class="comment-1" rowspan="1">Room 41: Main entrance. Exits: left, forwards, right and backwards. Lit during the day.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e012"></span>E012</td>
+<td class="instruction">DEFB %10100011</td>
+<td class="comment-1" rowspan="1">Room 42: Right entrance. Exits: left, forwards and right. Lit during the day.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e013"></span>E013</td>
+<td class="instruction">DEFB %10000011</td>
+<td class="comment-1" rowspan="1">Room 43: Outside. Exits: left, forwards, right and backwards. Lit during the day.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e014"></span>E014</td>
+<td class="instruction">DEFB %10000011</td>
+<td class="comment-1" rowspan="1">Room 44: Outside. Exits: left, forwards, right and backwards. Lit during the day.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e015"></span>E015</td>
+<td class="instruction">DEFB %10000111</td>
+<td class="comment-1" rowspan="1">Room 45: Outside. Exits: forwards, right and backwards. Lit during the day.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e016"></span>E016</td>
+<td class="instruction">DEFB %10010111</td>
+<td class="comment-1" rowspan="1">Room 46: Outside. Exits: forwards and backwards. Lit during the day.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e017"></span>E017</td>
+<td class="instruction">DEFB %10001011</td>
+<td class="comment-1" rowspan="1">Room 47: Outside. Exits: left, right and backwards. Lit during the day.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e018"></span>E018</td>
+<td class="instruction">DEFB %10000111</td>
+<td class="comment-1" rowspan="1">Room 48: Outside. Exits: forwards, right and backwards. Lit during the day.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e019"></span>E019</td>
+<td class="instruction">DEFB %10001011</td>
+<td class="comment-1" rowspan="1">Room 49: Outside. Exits: left, right and backwards. Lit during the day.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e01a"></span>E01A</td>
+<td class="instruction">DEFB %10010011</td>
+<td class="comment-1" rowspan="1">Room 4A: Outside. Exits: left, forwards and backwards. Lit during the day.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e01b"></span>E01B</td>
+<td class="instruction">DEFB %01111111</td>
+<td class="comment-1" rowspan="1">Room 4B: First truck cab. No exits. Always lit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e01c"></span>E01C</td>
+<td class="instruction">DEFB %01111111</td>
+<td class="comment-1" rowspan="1">Room 4C: Helicopter cockpit. No exits. Always lit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e01d"></span>E01D</td>
+<td class="instruction">DEFB %10001011</td>
+<td class="comment-1" rowspan="1">Room 4D: First truck. Exits: left, right and backwards. Lit during the day.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e01e"></span>E01E</td>
+<td class="instruction">DEFB %10101011</td>
+<td class="comment-1" rowspan="1">Room 4E: Van. Exits: left and right. Lit during the day.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e01f"></span>E01F</td>
+<td class="instruction">DEFB %01101011</td>
+<td class="comment-1" rowspan="1">Room 4F: Crowd of zombies. Exits: left and right. Always lit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e020"></span>E020</td>
+<td class="instruction">DEFB %01111111</td>
+<td class="comment-1" rowspan="1">Room 50: Second truck cab. No exits. Always lit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e021"></span>E021</td>
+<td class="instruction">DEFB %01111111</td>
+<td class="comment-1" rowspan="1">Room 51: Third truck cab. No exits. Always lit.</td>
+</tr>
+<tr>
+<td class="asm-label">RoomFlags_SecondTruck</td>
+<td class="address-1"><span id="e022"></span>E022</td>
+<td class="instruction">DEFB %10101011</td>
+<td class="comment-1" rowspan="1">Room 52: Second truck. Exits: left and right. Lit during the day.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e023"></span>E023</td>
+<td class="instruction">DEFB %10010011</td>
+<td class="comment-1" rowspan="1">Room 53: Third truck. Exits: left, forwards and backwards. Lit during the day.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="DE81.html">DE81</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#dfd1">Map</a></td>
+<td class="next">
+Next: <a href="E024.html">E024</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../dec/asm/57297.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

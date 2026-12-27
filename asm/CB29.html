@@ -1,0 +1,2226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Routine at CB29</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Routine at CB29. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Routine at CB29" />
+<meta property="og:description" content="Zombi: Routine at CB29. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/CB29.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/CB29.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Routine at CB29",
+"name": "Zombi: Routine at CB29",
+"description": "Zombi: Routine at CB29. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/CB29.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at CB29"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/CB29.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C7D3.html">C7D3</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#cb29">Map</a></td>
+<td class="next">
+Next: <a href="CDB2.html">CDB2</a>
+</td>
+</tr>
+</table>
+<div class="description">CB29: Handle Panel Action</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="C7D3.html">Handle_Pointer_Action</a>.
+</div>
+<div class="paragraph">
+Works out which part of the control panel or screen the pointer is on. This covers moving, choosing a character, cycling through the held objects, loading, saving and pausing.
+</div>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">C</td>
+<td class="register-desc">Action code (see <a href="C7D3.html">Handle_Pointer_Action</a>)</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Panel_Action</td>
+<td class="address-2"><span id="cb29"></span>CB29</td>
+<td class="instruction">LD DE,($E3EB)</td>
+<td class="comment-1" rowspan="1">Fetch the position of the pointer from *<a href="E3EB.html">PointerHorizontalPosition</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cb2d"></span>
+<div class="comments">
+<div class="paragraph">
+Convert the position from pixels to character squares.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb2d"></span>CB2D</td>
+<td class="instruction">SRL E</td>
+<td class="comment-1" rowspan="3">Divide the horizontal position by 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb2f"></span>CB2F</td>
+<td class="instruction">SRL E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb31"></span>CB31</td>
+<td class="instruction">SRL E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb33"></span>CB33</td>
+<td class="instruction">SRL D</td>
+<td class="comment-1" rowspan="3">Divide the vertical position by 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb35"></span>CB35</td>
+<td class="instruction">SRL D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb37"></span>CB37</td>
+<td class="instruction">SRL D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb39"></span>CB39</td>
+<td class="instruction">LD A,($E3DA)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CB29.html#cb7d">Handle_Panel_Action_TestPortraits</a> if the current character is dead, as they can't move.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb3c"></span>CB3C</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb3d"></span>CB3D</td>
+<td class="instruction">JR Z,<a href="CB29.html#cb7d">Handle_Panel_Action_TestPortraits</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cb3f"></span>
+<div class="comments">
+<div class="paragraph">
+The four edges of the play area are used to choose a direction. Start with the middle of the top edge.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb3f"></span>CB3F</td>
+<td class="instruction">LD C,$00</td>
+<td class="comment-1" rowspan="1">Start with no directions in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb41"></span>CB41</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CB29.html#cb61">Handle_Panel_Action_TestSideEdges</a> if the pointer is before column 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb42"></span>CB42</td>
+<td class="instruction">CP $08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb44"></span>CB44</td>
+<td class="instruction">JR C,<a href="CB29.html#cb61">Handle_Panel_Action_TestSideEdges</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb46"></span>CB46</td>
+<td class="instruction">CP $0E</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CB29.html#cb61">Handle_Panel_Action_TestSideEdges</a> if the pointer is after column 0D.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb48"></span>CB48</td>
+<td class="instruction">JR NC,<a href="CB29.html#cb61">Handle_Panel_Action_TestSideEdges</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb4a"></span>CB4A</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CB29.html#cb61">Handle_Panel_Action_TestSideEdges</a> if the pointer is above row 04.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb4b"></span>CB4B</td>
+<td class="instruction">CP $04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb4d"></span>CB4D</td>
+<td class="instruction">JR C,<a href="CB29.html#cb61">Handle_Panel_Action_TestSideEdges</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb4f"></span>CB4F</td>
+<td class="instruction">CP $09</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CB29.html#cb56">Handle_Panel_Action_TestBottomEdge</a> if the pointer is below row 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb51"></span>CB51</td>
+<td class="instruction">JR NC,<a href="CB29.html#cb56">Handle_Panel_Action_TestBottomEdge</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb53"></span>CB53</td>
+<td class="instruction">SET 3,C</td>
+<td class="comment-1" rowspan="1">Set bit 3 to move up or forwards.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb55"></span>CB55</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cb56"></span>
+<div class="comments">
+<div class="paragraph">
+Try the middle of the bottom edge.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Panel_Action_TestBottomEdge</td>
+<td class="address-2"><span id="cb56"></span>CB56</td>
+<td class="instruction">CP $0C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CB29.html#cb61">Handle_Panel_Action_TestSideEdges</a> if the pointer is above row 0C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb58"></span>CB58</td>
+<td class="instruction">JR C,<a href="CB29.html#cb61">Handle_Panel_Action_TestSideEdges</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb5a"></span>CB5A</td>
+<td class="instruction">CP $11</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CB29.html#cb61">Handle_Panel_Action_TestSideEdges</a> if the pointer is below row 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb5c"></span>CB5C</td>
+<td class="instruction">JR NC,<a href="CB29.html#cb61">Handle_Panel_Action_TestSideEdges</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb5e"></span>CB5E</td>
+<td class="instruction">SET 2,C</td>
+<td class="comment-1" rowspan="1">Set bit 2 to move down or backwards.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb60"></span>CB60</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cb61"></span>
+<div class="comments">
+<div class="paragraph">
+Try the left and right edges, which use the same rows.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Panel_Action_TestSideEdges</td>
+<td class="address-2"><span id="cb61"></span>CB61</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CB29.html#cb7d">Handle_Panel_Action_TestPortraits</a> if the pointer is above row 07.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb62"></span>CB62</td>
+<td class="instruction">CP $07</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb64"></span>CB64</td>
+<td class="instruction">JR C,<a href="CB29.html#cb7d">Handle_Panel_Action_TestPortraits</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb66"></span>CB66</td>
+<td class="instruction">CP $0E</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CB29.html#cb7d">Handle_Panel_Action_TestPortraits</a> if the pointer is below row 0D.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb68"></span>CB68</td>
+<td class="instruction">JR NC,<a href="CB29.html#cb7d">Handle_Panel_Action_TestPortraits</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb6a"></span>CB6A</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CB29.html#cb72">Handle_Panel_Action_TestRightEdge</a> if the pointer is after column 04.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb6b"></span>CB6B</td>
+<td class="instruction">CP $05</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb6d"></span>CB6D</td>
+<td class="instruction">JR NC,<a href="CB29.html#cb72">Handle_Panel_Action_TestRightEdge</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb6f"></span>CB6F</td>
+<td class="instruction">SET 1,C</td>
+<td class="comment-1" rowspan="1">Set bit 1 to move left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb71"></span>CB71</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cb72"></span>
+<div class="comments">
+<div class="paragraph">
+It isn't on the left edge, so try the right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Panel_Action_TestRightEdge</td>
+<td class="address-2"><span id="cb72"></span>CB72</td>
+<td class="instruction">CP $11</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CB29.html#cb7d">Handle_Panel_Action_TestPortraits</a> if the pointer is before column 11.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb74"></span>CB74</td>
+<td class="instruction">JR C,<a href="CB29.html#cb7d">Handle_Panel_Action_TestPortraits</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb76"></span>CB76</td>
+<td class="instruction">CP $17</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CB29.html#cb7d">Handle_Panel_Action_TestPortraits</a> if the pointer is after column 16.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb78"></span>CB78</td>
+<td class="instruction">JR NC,<a href="CB29.html#cb7d">Handle_Panel_Action_TestPortraits</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb7a"></span>CB7A</td>
+<td class="instruction">SET 0,C</td>
+<td class="comment-1" rowspan="1">Set bit 0 to move right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb7c"></span>CB7C</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cb7d"></span>
+<div class="comments">
+<div class="paragraph">
+The player isn't moving, so test if the pointer is on one of the four portraits.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Panel_Action_TestPortraits</td>
+<td class="address-2"><span id="cb7d"></span>CB7D</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CB29.html#cbb7">Handle_Panel_Action_TestHeldArrows</a> if the pointer is below row 04.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb7e"></span>CB7E</td>
+<td class="instruction">CP $05</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb80"></span>CB80</td>
+<td class="instruction">JR NC,<a href="CB29.html#cbb7">Handle_Panel_Action_TestHeldArrows</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb82"></span>CB82</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CB29.html#cbb7">Handle_Panel_Action_TestHeldArrows</a> if the pointer is before column 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb83"></span>CB83</td>
+<td class="instruction">CP $03</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb85"></span>CB85</td>
+<td class="instruction">JR C,<a href="CB29.html#cbb7">Handle_Panel_Action_TestHeldArrows</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb87"></span>CB87</td>
+<td class="instruction">CP $13</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CB29.html#cbb7">Handle_Panel_Action_TestHeldArrows</a> if the pointer is after column 12.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb89"></span>CB89</td>
+<td class="instruction">JR NC,<a href="CB29.html#cbb7">Handle_Panel_Action_TestHeldArrows</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cb8b"></span>
+<div class="comments">
+<div class="paragraph">
+Change to the character that was chosen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb8b"></span>CB8B</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Stash the column on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb8c"></span>CB8C</td>
+<td class="instruction">CALL <a href="DCCD.html">Save_Character</a></td>
+<td class="comment-1" rowspan="1">Call <a href="DCCD.html">Save_Character</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb8f"></span>CB8F</td>
+<td class="instruction">LD A,($E3E6)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="E3E6.html">CurrentCharacter</a> to *<a href="E415.html">PreviousCharacter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb92"></span>CB92</td>
+<td class="instruction">LD ($E415),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb95"></span>CB95</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the column from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb96"></span>CB96</td>
+<td class="instruction">SUB $03</td>
+<td class="comment-1" rowspan="3">Convert the column into a character number, as each portrait is 04 columns wide.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb98"></span>CB98</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb9a"></span>CB9A</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb9c"></span>CB9C</td>
+<td class="instruction">LD ($E3E6),A</td>
+<td class="comment-1" rowspan="1">Write the character number to *<a href="E3E6.html">CurrentCharacter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb9f"></span>CB9F</td>
+<td class="instruction">CALL <a href="DCD4.html">Load_Character</a></td>
+<td class="comment-1" rowspan="1">Call <a href="DCD4.html">Load_Character</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cba2"></span>CBA2</td>
+<td class="instruction">LD A,($E3DA)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CB29.html#cbab">Handle_Panel_Action_RestoreCharacter</a> if the new character is dead.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cba5"></span>CBA5</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cba6"></span>CBA6</td>
+<td class="instruction">JR Z,<a href="CB29.html#cbab">Handle_Panel_Action_RestoreCharacter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cba8"></span>CBA8</td>
+<td class="instruction">LD C,$80</td>
+<td class="comment-1" rowspan="2">Return with 80 in <span class="register">C</span>, to draw the room which the new character is in.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbaa"></span>CBAA</td>
+<td class="instruction">RET</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cbab"></span>
+<div class="comments">
+<div class="paragraph">
+A dead character can't be used, so go back to the last one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Panel_Action_RestoreCharacter</td>
+<td class="address-2"><span id="cbab"></span>CBAB</td>
+<td class="instruction">LD A,($E415)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="E415.html">PreviousCharacter</a> to *<a href="E3E6.html">CurrentCharacter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbae"></span>CBAE</td>
+<td class="instruction">LD ($E3E6),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbb1"></span>CBB1</td>
+<td class="instruction">CALL <a href="DCD4.html">Load_Character</a></td>
+<td class="comment-1" rowspan="1">Call <a href="DCD4.html">Load_Character</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbb4"></span>CBB4</td>
+<td class="instruction">LD C,$81</td>
+<td class="comment-1" rowspan="2">Return with 81 in <span class="register">C</span>, as nothing has changed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbb6"></span>CBB6</td>
+<td class="instruction">RET</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cbb7"></span>
+<div class="comments">
+<div class="paragraph">
+The rest of the control panel only works for a character who is alive.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Panel_Action_TestHeldArrows</td>
+<td class="address-2"><span id="cbb7"></span>CBB7</td>
+<td class="instruction">LD A,($E3DA)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CB29.html#cdaf">Handle_Panel_Action_NoAction</a> if the current character is dead.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbba"></span>CBBA</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbbb"></span>CBBB</td>
+<td class="instruction">JP Z,<a href="CB29.html#cdaf">Handle_Panel_Action_NoAction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cbbe"></span>
+<div class="comments">
+<div class="paragraph">
+Test the two arrows which step through the held objects.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbbe"></span>CBBE</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CB29.html#cbc7">Handle_Panel_Action_TestHeldArrows_Column</a> if the pointer is on row 06.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbbf"></span>CBBF</td>
+<td class="instruction">CP $06</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbc1"></span>CBC1</td>
+<td class="instruction">JR Z,<a href="CB29.html#cbc7">Handle_Panel_Action_TestHeldArrows_Column</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbc3"></span>CBC3</td>
+<td class="instruction">CP $07</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CB29.html#cbf7">Handle_Panel_Action_TestContainerArrows</a> if the pointer isn't on row 07.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbc5"></span>CBC5</td>
+<td class="instruction">JR NZ,<a href="CB29.html#cbf7">Handle_Panel_Action_TestContainerArrows</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cbc7"></span>
+<div class="comments">
+<div class="paragraph">
+The left arrow is on columns 1B and 1C, and the right arrow is after that.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Panel_Action_TestHeldArrows_Column</td>
+<td class="address-2"><span id="cbc7"></span>CBC7</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CB29.html#cbd8">Handle_Panel_Action_NextHeldObject</a> if the pointer is on column 1D or after.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbc8"></span>CBC8</td>
+<td class="instruction">CP $1D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbca"></span>CBCA</td>
+<td class="instruction">JR NC,<a href="CB29.html#cbd8">Handle_Panel_Action_NextHeldObject</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbcc"></span>CBCC</td>
+<td class="instruction">CP $1B</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CB29.html#cbf7">Handle_Panel_Action_TestContainerArrows</a> if the pointer is before column 1B.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbce"></span>CBCE</td>
+<td class="instruction">JR C,<a href="CB29.html#cbf7">Handle_Panel_Action_TestContainerArrows</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbd0"></span>CBD0</td>
+<td class="instruction">CALL <a href="CE96.html">Find_Held_Object_Position</a></td>
+<td class="comment-1" rowspan="1">Call <a href="CE96.html">Find_Held_Object_Position</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbd3"></span>CBD3</td>
+<td class="instruction">CALL <a href="CEDE.html">Find_Previous_Object</a></td>
+<td class="comment-1" rowspan="1">Call <a href="CEDE.html">Find_Previous_Object</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbd6"></span>CBD6</td>
+<td class="instruction">JR <a href="CB29.html#cbde">Handle_Panel_Action_SetHeldObject</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="CB29.html#cbde">Handle_Panel_Action_SetHeldObject</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cbd8"></span>
+<div class="comments">
+<div class="paragraph">
+The right arrow was used.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Panel_Action_NextHeldObject</td>
+<td class="address-2"><span id="cbd8"></span>CBD8</td>
+<td class="instruction">CALL <a href="CE96.html">Find_Held_Object_Position</a></td>
+<td class="comment-1" rowspan="1">Call <a href="CE96.html">Find_Held_Object_Position</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbdb"></span>CBDB</td>
+<td class="instruction">CALL <a href="CEC2.html">Find_Next_Object</a></td>
+<td class="comment-1" rowspan="1">Call <a href="CEC2.html">Find_Next_Object</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cbde"></span>
+<div class="comments">
+<div class="paragraph">
+Store the object that was found.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Panel_Action_SetHeldObject</td>
+<td class="address-2"><span id="cbde"></span>CBDE</td>
+<td class="instruction">LD ($E3D4),HL</td>
+<td class="comment-1" rowspan="1">Write the object pointer to *<a href="E3D4.html">HeldObjectPointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbe1"></span>CBE1</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="2">Write the object number to *<a href="E3D6.html">HeldObject</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbe2"></span>CBE2</td>
+<td class="instruction">LD ($E3D6),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cbe5"></span>
+<div class="comments">
+<div class="paragraph">
+Show the change, without drawing the portrait again.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Panel_Action_UpdateObjects</td>
+<td class="address-2"><span id="cbe5"></span>CBE5</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="E3E5.html">PanelUpdateFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbe7"></span>CBE7</td>
+<td class="instruction">LD ($E3E5),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbea"></span>CBEA</td>
+<td class="instruction">CALL <a href="DCCD.html">Save_Character</a></td>
+<td class="comment-1" rowspan="1">Call <a href="DCCD.html">Save_Character</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbed"></span>CBED</td>
+<td class="instruction">CALL <a href="DCD4.html">Load_Character</a></td>
+<td class="comment-1" rowspan="1">Call <a href="DCD4.html">Load_Character</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbf0"></span>CBF0</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="E3E5.html">PanelUpdateFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbf1"></span>CBF1</td>
+<td class="instruction">LD ($E3E5),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbf4"></span>CBF4</td>
+<td class="instruction">LD C,$81</td>
+<td class="comment-1" rowspan="2">Return with 81 in <span class="register">C</span>, as the room is still the same.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbf6"></span>CBF6</td>
+<td class="instruction">RET</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cbf7"></span>
+<div class="comments">
+<div class="paragraph">
+Test the two arrows which step through the objects in the container.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Panel_Action_TestContainerArrows</td>
+<td class="address-2"><span id="cbf7"></span>CBF7</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CB29.html#cc24">Handle_Panel_Action_TestHeldObject</a> if the pointer is above row 15.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbf8"></span>CBF8</td>
+<td class="instruction">CP $15</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbfa"></span>CBFA</td>
+<td class="instruction">JR C,<a href="CB29.html#cc24">Handle_Panel_Action_TestHeldObject</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbfc"></span>CBFC</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CB29.html#cc15">Handle_Panel_Action_NextContainerObject</a> if the pointer is on column 17.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbfd"></span>CBFD</td>
+<td class="instruction">CP $17</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbff"></span>CBFF</td>
+<td class="instruction">JR Z,<a href="CB29.html#cc15">Handle_Panel_Action_NextContainerObject</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc01"></span>CC01</td>
+<td class="instruction">CP $18</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CB29.html#cc15">Handle_Panel_Action_NextContainerObject</a> if the pointer is on column 18.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc03"></span>CC03</td>
+<td class="instruction">JR Z,<a href="CB29.html#cc15">Handle_Panel_Action_NextContainerObject</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc05"></span>CC05</td>
+<td class="instruction">CP $16</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CB29.html#cc0d">Handle_Panel_Action_PreviousContainerObject</a> if the pointer is on column 16.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc07"></span>CC07</td>
+<td class="instruction">JR Z,<a href="CB29.html#cc0d">Handle_Panel_Action_PreviousContainerObject</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc09"></span>CC09</td>
+<td class="instruction">CP $17</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CB29.html#cc24">Handle_Panel_Action_TestHeldObject</a> for any other column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc0b"></span>CC0B</td>
+<td class="instruction">JR NZ,<a href="CB29.html#cc24">Handle_Panel_Action_TestHeldObject</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cc0d"></span>
+<div class="comments">
+<div class="paragraph">
+The left arrow was used.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Panel_Action_PreviousContainerObject</td>
+<td class="address-2"><span id="cc0d"></span>CC0D</td>
+<td class="instruction">CALL <a href="CEA9.html">Find_Container_Object_Position</a></td>
+<td class="comment-1" rowspan="1">Call <a href="CEA9.html">Find_Container_Object_Position</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc10"></span>CC10</td>
+<td class="instruction">CALL <a href="CEDE.html">Find_Previous_Object</a></td>
+<td class="comment-1" rowspan="1">Call <a href="CEDE.html">Find_Previous_Object</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc13"></span>CC13</td>
+<td class="instruction">JR <a href="CB29.html#cc1b">Handle_Panel_Action_SetContainerObject</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="CB29.html#cc1b">Handle_Panel_Action_SetContainerObject</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cc15"></span>
+<div class="comments">
+<div class="paragraph">
+The right arrow was used.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Panel_Action_NextContainerObject</td>
+<td class="address-2"><span id="cc15"></span>CC15</td>
+<td class="instruction">CALL <a href="CEA9.html">Find_Container_Object_Position</a></td>
+<td class="comment-1" rowspan="1">Call <a href="CEA9.html">Find_Container_Object_Position</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc18"></span>CC18</td>
+<td class="instruction">CALL <a href="CEC2.html">Find_Next_Object</a></td>
+<td class="comment-1" rowspan="1">Call <a href="CEC2.html">Find_Next_Object</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cc1b"></span>
+<div class="comments">
+<div class="paragraph">
+Store the object that was found.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Panel_Action_SetContainerObject</td>
+<td class="address-2"><span id="cc1b"></span>CC1B</td>
+<td class="instruction">LD ($E3DC),HL</td>
+<td class="comment-1" rowspan="1">Write the object pointer to *<a href="E3DC.html">ContainerObjectPointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc1e"></span>CC1E</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="2">Write the object number to *<a href="E3DE.html">ContainerObject</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc1f"></span>CC1F</td>
+<td class="instruction">LD ($E3DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc22"></span>CC22</td>
+<td class="instruction">JR <a href="CB29.html#cbe5">Handle_Panel_Action_UpdateObjects</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="CB29.html#cbe5">Handle_Panel_Action_UpdateObjects</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cc24"></span>
+<div class="comments">
+<div class="paragraph">
+Test if the pointer is on the held object, which is used to put it down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Panel_Action_TestHeldObject</td>
+<td class="address-2"><span id="cc24"></span>CC24</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CB29.html#cc46">Handle_Panel_Action_TestContainerObject</a> if the pointer is above row 02.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc25"></span>CC25</td>
+<td class="instruction">CP $02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc27"></span>CC27</td>
+<td class="instruction">JR C,<a href="CB29.html#cc46">Handle_Panel_Action_TestContainerObject</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc29"></span>CC29</td>
+<td class="instruction">CP $05</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CB29.html#cc46">Handle_Panel_Action_TestContainerObject</a> if the pointer is below row 04.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc2b"></span>CC2B</td>
+<td class="instruction">JR NC,<a href="CB29.html#cc46">Handle_Panel_Action_TestContainerObject</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc2d"></span>CC2D</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CB29.html#cc46">Handle_Panel_Action_TestContainerObject</a> if the pointer is before column 1B.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc2e"></span>CC2E</td>
+<td class="instruction">CP $1B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc30"></span>CC30</td>
+<td class="instruction">JR C,<a href="CB29.html#cc46">Handle_Panel_Action_TestContainerObject</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc32"></span>CC32</td>
+<td class="instruction">LD A,($E3D6)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CB29.html#cc46">Handle_Panel_Action_TestContainerObject</a> if *<a href="E3D6.html">HeldObject</a> shows that nothing is being held.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc35"></span>CC35</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc36"></span>CC36</td>
+<td class="instruction">JR Z,<a href="CB29.html#cc46">Handle_Panel_Action_TestContainerObject</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cc38"></span>
+<div class="comments">
+<div class="paragraph">
+The pointer turns into a hand, and the next press of fire chooses where the object goes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc38"></span>CC38</td>
+<td class="instruction">LD HL,$E024</td>
+<td class="comment-1" rowspan="2">Write <a href="E024.html">Graphics_HandPointer</a> to *<a href="E3DF.html">PointerGraphic</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc3b"></span>CC3B</td>
+<td class="instruction">LD ($E3DF),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc3e"></span>CC3E</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="E3FF.html">PutDownFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc40"></span>CC40</td>
+<td class="instruction">LD ($E3FF),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc43"></span>CC43</td>
+<td class="instruction">LD C,$81</td>
+<td class="comment-1" rowspan="2">Return with 81 in <span class="register">C</span>, as the room is still the same.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc45"></span>CC45</td>
+<td class="instruction">RET</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cc46"></span>
+<div class="comments">
+<div class="paragraph">
+Test if the pointer is on the object which is shown in the container, which is used to take it out.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Panel_Action_TestContainerObject</td>
+<td class="address-2"><span id="cc46"></span>CC46</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CB29.html#cc6e">Handle_Panel_Action_TestButtons</a> if the pointer is before column 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc47"></span>CC47</td>
+<td class="instruction">CP $14</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc49"></span>CC49</td>
+<td class="instruction">JR C,<a href="CB29.html#cc6e">Handle_Panel_Action_TestButtons</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc4b"></span>CC4B</td>
+<td class="instruction">CP $1A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CB29.html#cc6e">Handle_Panel_Action_TestButtons</a> if the pointer is after column 19.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc4d"></span>CC4D</td>
+<td class="instruction">JR NC,<a href="CB29.html#cc6e">Handle_Panel_Action_TestButtons</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc4f"></span>CC4F</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CB29.html#cc6e">Handle_Panel_Action_TestButtons</a> if the pointer is above row 11.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc50"></span>CC50</td>
+<td class="instruction">CP $11</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc52"></span>CC52</td>
+<td class="instruction">JR C,<a href="CB29.html#cc6e">Handle_Panel_Action_TestButtons</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc54"></span>CC54</td>
+<td class="instruction">CP $15</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CB29.html#cc6e">Handle_Panel_Action_TestButtons</a> if the pointer is below row 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc56"></span>CC56</td>
+<td class="instruction">JR NC,<a href="CB29.html#cc6e">Handle_Panel_Action_TestButtons</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc58"></span>CC58</td>
+<td class="instruction">LD A,($E3DE)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CB29.html#cc6e">Handle_Panel_Action_TestButtons</a> if *<a href="E3DE.html">ContainerObject</a> shows that there is nothing in the container.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc5b"></span>CC5B</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc5c"></span>CC5C</td>
+<td class="instruction">JR Z,<a href="CB29.html#cc6e">Handle_Panel_Action_TestButtons</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc5e"></span>CC5E</td>
+<td class="instruction">LD IX,($E3DC)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the object using *<a href="E3DC.html">ContainerObjectPointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc62"></span>CC62</td>
+<td class="instruction">LD A,($E3D8)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CB29.html#cc6e">Handle_Panel_Action_TestButtons</a> if *<a href="E3D8.html">ItemsCarried</a> shows that the character already has 04 items.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc65"></span>CC65</td>
+<td class="instruction">CP $04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc67"></span>CC67</td>
+<td class="instruction">JR Z,<a href="CB29.html#cc6e">Handle_Panel_Action_TestButtons</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc69"></span>CC69</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="2">Stash <span class="register">BC</span> and <span class="register">DE</span> on the stack, as they are removed by the routine at <a href="C7D3.html">Handle_Pointer_Action</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc6a"></span>CC6A</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc6b"></span>CC6B</td>
+<td class="instruction">JP <a href="C7D3.html#cad2">Handle_Pointer_Action_TakeObject</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="C7D3.html#cad2">Handle_Pointer_Action_TakeObject</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cc6e"></span>
+<div class="comments">
+<div class="paragraph">
+The last of the controls are the buttons along the bottom.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Panel_Action_TestButtons</td>
+<td class="address-2"><span id="cc6e"></span>CC6E</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CB29.html#cd92">Handle_Panel_Action_TestPause</a> if the pointer is above row 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc6f"></span>CC6F</td>
+<td class="instruction">CP $14</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc71"></span>CC71</td>
+<td class="instruction">JP C,<a href="CB29.html#cd92">Handle_Panel_Action_TestPause</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc74"></span>CC74</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CB29.html#cdaf">Handle_Panel_Action_NoAction</a> if the pointer is before column 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc75"></span>CC75</td>
+<td class="instruction">CP $03</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc77"></span>CC77</td>
+<td class="instruction">JP C,<a href="CB29.html#cdaf">Handle_Panel_Action_NoAction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc7a"></span>CC7A</td>
+<td class="instruction">CP $07</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CB29.html#cd2a">Handle_Panel_Action_TestSave</a> if the pointer is after column 06.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc7c"></span>CC7C</td>
+<td class="instruction">JP NC,<a href="CB29.html#cd2a">Handle_Panel_Action_TestSave</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cc7f"></span>
+<div class="comments">
+<div class="paragraph">
+The player wants to use the held object. The rope (1E) is for climbing, and only works in three rooms.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc7f"></span>CC7F</td>
+<td class="instruction">LD A,($E3D6)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CB29.html#ccc2">Handle_Panel_Action_TestFuel</a> if *<a href="E3D6.html">HeldObject</a> isn't the rope (1E).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc82"></span>CC82</td>
+<td class="instruction">CP $1E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc84"></span>CC84</td>
+<td class="instruction">JR NZ,<a href="CB29.html#ccc2">Handle_Panel_Action_TestFuel</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc86"></span>CC86</td>
+<td class="instruction">LD DE,$DEEB</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="DE81.html#deeb">Map_MainEntrance</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc89"></span>CC89</td>
+<td class="instruction">LD A,($E3D2)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CB29.html#ccaf">Handle_Panel_Action_LetOthersClimb</a> if the current room in *<a href="E3D2.html">CurrentRoom</a> is the balcony (2E).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc8c"></span>CC8C</td>
+<td class="instruction">CP $2E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc8e"></span>CC8E</td>
+<td class="instruction">JR Z,<a href="CB29.html#ccaf">Handle_Panel_Action_LetOthersClimb</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc90"></span>CC90</td>
+<td class="instruction">CP $23</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CB29.html#cca5">Handle_Panel_Action_ClimbRoom</a> if the current room is the restaurant (23).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc92"></span>CC92</td>
+<td class="instruction">JR Z,<a href="CB29.html#cca5">Handle_Panel_Action_ClimbRoom</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc94"></span>CC94</td>
+<td class="instruction">CP $26</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CB29.html#cdaf">Handle_Panel_Action_NoAction</a> if the current room isn't the hardware shop (26).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc96"></span>CC96</td>
+<td class="instruction">JP NZ,<a href="CB29.html#cdaf">Handle_Panel_Action_NoAction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc99"></span>CC99</td>
+<td class="instruction">LD A,($F442)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CB29.html#cdaf">Handle_Panel_Action_NoAction</a> if the hardware shop window (04) is closed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc9c"></span>CC9C</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc9d"></span>CC9D</td>
+<td class="instruction">JP P,<a href="CB29.html#cdaf">Handle_Panel_Action_NoAction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cca0"></span>CCA0</td>
+<td class="instruction">LD DE,$DECD</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="DE81.html#decd">Map_RightEntrance</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cca3"></span>CCA3</td>
+<td class="instruction">JR <a href="CB29.html#ccaf">Handle_Panel_Action_LetOthersClimb</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="CB29.html#ccaf">Handle_Panel_Action_LetOthersClimb</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cca5"></span>
+<div class="comments">
+<div class="paragraph">
+The restaurant (room 23) has its own way out.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Panel_Action_ClimbRoom</td>
+<td class="address-2"><span id="cca5"></span>CCA5</td>
+<td class="instruction">LD A,($F43B)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CB29.html#cdaf">Handle_Panel_Action_NoAction</a> if the restaurant window (03) is closed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cca8"></span>CCA8</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cca9"></span>CCA9</td>
+<td class="instruction">JP P,<a href="CB29.html#cdaf">Handle_Panel_Action_NoAction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccac"></span>CCAC</td>
+<td class="instruction">LD DE,$DEC1</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="DE81.html#dec1">Map_LeftEntrance</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ccaf"></span>
+<div class="comments">
+<div class="paragraph">
+Any of the other characters who are waiting below will now climb up. This is done by <a href="D3FE.html">Update_Characters</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Panel_Action_LetOthersClimb</td>
+<td class="address-2"><span id="ccaf"></span>CCAF</td>
+<td class="instruction">LD ($E40B),DE</td>
+<td class="comment-1" rowspan="1">Write the place below to *<a href="E40B.html">FollowedFromPointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccb3"></span>CCB3</td>
+<td class="instruction">LD HL,($E3CD)</td>
+<td class="comment-1" rowspan="2">Copy the current place on the map from *<a href="E3CD.html">CurrentMapPointer</a> to *<a href="E40D.html">FollowedToPointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccb6"></span>CCB6</td>
+<td class="instruction">LD ($E40D),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccb9"></span>CCB9</td>
+<td class="instruction">LD HL,($E3D0)</td>
+<td class="comment-1" rowspan="2">Copy the current column and row from *<a href="E3D0.html">CurrentMapColumn</a> to *<a href="E40F.html">FollowedToPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccbc"></span>CCBC</td>
+<td class="instruction">LD ($E40F),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccbf"></span>CCBF</td>
+<td class="instruction">LD C,$00</td>
+<td class="comment-1" rowspan="2">Return with 00 in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccc1"></span>CCC1</td>
+<td class="instruction">RET</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ccc2"></span>
+<div class="comments">
+<div class="paragraph">
+The hose (12) is used to move the fuel, along with the jerry can (14) which holds it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Panel_Action_TestFuel</td>
+<td class="address-2"><span id="ccc2"></span>CCC2</td>
+<td class="instruction">CP $12</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CB29.html#cd13">Handle_Panel_Action_EquipObject</a> if this isn't the hose (12).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccc4"></span>CCC4</td>
+<td class="instruction">JR NZ,<a href="CB29.html#cd13">Handle_Panel_Action_EquipObject</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccc6"></span>CCC6</td>
+<td class="instruction">LD A,($E3E6)</td>
+<td class="comment-1" rowspan="3">Convert *<a href="E3E6.html">CurrentCharacter</a> into the location for objects which the character is holding, and keep it in <span class="register">E</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccc9"></span>CCC9</td>
+<td class="instruction">ADD A,$FC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cccb"></span>CCCB</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cccc"></span>CCCC</td>
+<td class="instruction">LD A,($F4AC)</td>
+<td class="comment-1" rowspan="1">Fetch the location of the jerry can (14).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cccf"></span>CCCF</td>
+<td class="instruction">CP E</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CB29.html#ccda">Handle_Panel_Action_FillContainer</a> if the character is holding it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccd0"></span>CCD0</td>
+<td class="instruction">JR Z,<a href="CB29.html#ccda">Handle_Panel_Action_FillContainer</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccd2"></span>CCD2</td>
+<td class="instruction">CP $3E</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CB29.html#ccda">Handle_Panel_Action_FillContainer</a> if it is on the roof (room 3E).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccd4"></span>CCD4</td>
+<td class="instruction">JR Z,<a href="CB29.html#ccda">Handle_Panel_Action_FillContainer</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccd6"></span>CCD6</td>
+<td class="instruction">CP $4E</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CB29.html#cd13">Handle_Panel_Action_EquipObject</a> if it isn't by the van (room 4E).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccd8"></span>CCD8</td>
+<td class="instruction">JR NZ,<a href="CB29.html#cd13">Handle_Panel_Action_EquipObject</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ccda"></span>
+<div class="comments">
+<div class="paragraph">
+The van (room 4E) is where the fuel comes from.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Panel_Action_FillContainer</td>
+<td class="address-2"><span id="ccda"></span>CCDA</td>
+<td class="instruction">LD A,($E3D2)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CB29.html#ccf6">Handle_Panel_Action_FillTank</a> if the current room in *<a href="E3D2.html">CurrentRoom</a> isn't the van (4E).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccdd"></span>CCDD</td>
+<td class="instruction">CP $4E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccdf"></span>CCDF</td>
+<td class="instruction">JR NZ,<a href="CB29.html#ccf6">Handle_Panel_Action_FillTank</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cce1"></span>CCE1</td>
+<td class="instruction">LD A,($F5A0)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CB29.html#cd13">Handle_Panel_Action_EquipObject</a> if the van fuel cap (36) hasn't been opened.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cce4"></span>CCE4</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cce5"></span>CCE5</td>
+<td class="instruction">JP P,<a href="CB29.html#cd13">Handle_Panel_Action_EquipObject</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cce8"></span>CCE8</td>
+<td class="instruction">LD A,$C1</td>
+<td class="comment-1" rowspan="2">Write C1 to *<a href="F420.html#f4b2">Object_JerryCan_Flags</a>, to show that it is full.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccea"></span>CCEA</td>
+<td class="instruction">LD ($F4B2),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cced"></span>CCED</td>
+<td class="instruction">LD HL,$E1F0</td>
+<td class="comment-1" rowspan="2">Write <a href="E1F0.html">Messaging_ContainerFilled</a> to *<a href="E405.html">MessagePointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccf0"></span>CCF0</td>
+<td class="instruction">LD ($E405),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccf3"></span>CCF3</td>
+<td class="instruction">JP <a href="CB29.html#cdaf">Handle_Panel_Action_NoAction</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="CB29.html#cdaf">Handle_Panel_Action_NoAction</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ccf6"></span>
+<div class="comments">
+<div class="paragraph">
+The roof (room 3E) is where the fuel is needed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Panel_Action_FillTank</td>
+<td class="address-2"><span id="ccf6"></span>CCF6</td>
+<td class="instruction">CP $3E</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CB29.html#cd13">Handle_Panel_Action_EquipObject</a> if the current room isn't the roof (3E).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccf8"></span>CCF8</td>
+<td class="instruction">JR NZ,<a href="CB29.html#cd13">Handle_Panel_Action_EquipObject</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccfa"></span>CCFA</td>
+<td class="instruction">LD A,($F434)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CB29.html#cd13">Handle_Panel_Action_EquipObject</a> if the helicopter fuel cap (02) hasn't been opened.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccfd"></span>CCFD</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccfe"></span>CCFE</td>
+<td class="instruction">JP P,<a href="CB29.html#cd13">Handle_Panel_Action_EquipObject</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd01"></span>CD01</td>
+<td class="instruction">LD A,($F4B2)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="F420.html#f4b2">Object_JerryCan_Flags</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd04"></span>CD04</td>
+<td class="instruction">AND %00000001</td>
+<td class="comment-1" rowspan="1">Keep only bit 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd06"></span>CD06</td>
+<td class="instruction">JR Z,<a href="CB29.html#cd13">Handle_Panel_Action_EquipObject</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="CB29.html#cd13">Handle_Panel_Action_EquipObject</a> if it is empty.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd08"></span>CD08</td>
+<td class="instruction">LD HL,$E201</td>
+<td class="comment-1" rowspan="2">Write <a href="E201.html">Messaging_FuelTankFull</a> to *<a href="E405.html">MessagePointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd0b"></span>CD0B</td>
+<td class="instruction">LD ($E405),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd0e"></span>CD0E</td>
+<td class="instruction">LD A,$80</td>
+<td class="comment-1" rowspan="2">Write 80 to *<a href="F420.html#f599">Object_HelicopterFuelGauge_Flags</a>, to show that there is fuel.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd10"></span>CD10</td>
+<td class="instruction">LD ($F599),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cd13"></span>
+<div class="comments">
+<div class="paragraph">
+The character starts using the object. When this comes from the fuel tests above, <span class="register">A</span> no longer holds the object number and so the wrong value is stored. See <a href="../reference/bugs.html#the_magic_hose">The Magic Hose</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Panel_Action_EquipObject</td>
+<td class="address-2"><span id="cd13"></span>CD13</td>
+<td class="instruction">CP $09</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CB29.html#cd20">Handle_Panel_Action_SetEquippedObject</a> if this isn't the rifle (09).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd15"></span>CD15</td>
+<td class="instruction">JR NZ,<a href="CB29.html#cd20">Handle_Panel_Action_SetEquippedObject</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd17"></span>CD17</td>
+<td class="instruction">LD A,($E3E6)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CB29.html#cd27">Handle_Panel_Action_EquipObject_Return</a> if *<a href="E3E6.html">CurrentCharacter</a> is character 01, as Sylvie can't use this object.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd1a"></span>CD1A</td>
+<td class="instruction">CP $01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd1c"></span>CD1C</td>
+<td class="instruction">JR Z,<a href="CB29.html#cd27">Handle_Panel_Action_EquipObject_Return</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd1e"></span>CD1E</td>
+<td class="instruction">LD A,$09</td>
+<td class="comment-1" rowspan="1">Set the object to the rifle (09) again.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cd20"></span>
+<div class="comments">
+<div class="paragraph">
+Everyone else can use it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Panel_Action_SetEquippedObject</td>
+<td class="address-2"><span id="cd20"></span>CD20</td>
+<td class="instruction">LD ($E3E4),A</td>
+<td class="comment-1" rowspan="1">Write the object number to *<a href="E3E4.html">EquippedObject</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cd23"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../audio/click.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/click.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd23"></span>CD23</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Play the "click" sound (00) using <a href="D60D.html">Play_Sound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd24"></span>CD24</td>
+<td class="instruction">CALL <a href="D60D.html">Play_Sound</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cd27"></span>
+<div class="comments">
+<div class="paragraph">
+The object might be a light, so the room has to be drawn again.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Panel_Action_EquipObject_Return</td>
+<td class="address-2"><span id="cd27"></span>CD27</td>
+<td class="instruction">LD C,$80</td>
+<td class="comment-1" rowspan="2">Return with 80 in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd29"></span>CD29</td>
+<td class="instruction">RET</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cd2a"></span>
+<div class="comments">
+<div class="paragraph">
+The pointer is further along the bottom row, so test for the save button.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Panel_Action_TestSave</td>
+<td class="address-2"><span id="cd2a"></span>CD2A</td>
+<td class="instruction">CP $0B</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CB29.html#cdaf">Handle_Panel_Action_NoAction</a> if the pointer is before column 0B.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd2c"></span>CD2C</td>
+<td class="instruction">JP C,<a href="CB29.html#cdaf">Handle_Panel_Action_NoAction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd2f"></span>CD2F</td>
+<td class="instruction">CP $0F</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CB29.html#cd5b">Handle_Panel_Action_TestLoad</a> if the pointer is after column 0E.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd31"></span>CD31</td>
+<td class="instruction">JR NC,<a href="CB29.html#cd5b">Handle_Panel_Action_TestLoad</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd33"></span>CD33</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="E413.html">PointerEnabledFlag</a> to hide the pointer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd34"></span>CD34</td>
+<td class="instruction">LD ($E413),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd37"></span>CD37</td>
+<td class="instruction">HALT</td>
+<td class="comment-1" rowspan="1">Wait for the next interrupt.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd38"></span>CD38</td>
+<td class="instruction">LD HL,$E225</td>
+<td class="comment-1" rowspan="2">Show "Press RECORD then ENTER" using <a href="D556.html">Display_Message_And_Wait</a>, and wait for ENTER.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd3b"></span>CD3B</td>
+<td class="instruction">CALL <a href="D556.html">Display_Message_And_Wait</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cd3e"></span>
+<div class="comments">
+<div class="paragraph">
+Save all 6F objects.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd3e"></span>CD3E</td>
+<td class="instruction">LD A,$FF</td>
+<td class="comment-1" rowspan="1">Set <span class="register">A</span> to FF for a data block.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd40"></span>CD40</td>
+<td class="instruction">LD DE,$0309</td>
+<td class="comment-1" rowspan="1">Set the length in <span class="register">DE</span> to 0309.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd43"></span>CD43</td>
+<td class="instruction">LD IX,$F420</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="F420.html">Objects</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd47"></span>CD47</td>
+<td class="instruction">CALL $04C6</td>
+<td class="comment-1" rowspan="1">Call <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/04C6.html">SA-BYTES</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd4a"></span>CD4A</td>
+<td class="instruction">JR NC,<a href="CB29.html#cd80">Handle_Panel_Action_FinishTape</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="CB29.html#cd80">Handle_Panel_Action_FinishTape</a> if BREAK was pressed.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cd4c"></span>
+<div class="comments">
+<div class="paragraph">
+Save everything from the map to the end of the character records.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd4c"></span>CD4C</td>
+<td class="instruction">LD A,$FF</td>
+<td class="comment-1" rowspan="1">Set <span class="register">A</span> to FF for a data block.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd4e"></span>CD4E</td>
+<td class="instruction">LD DE,$061F</td>
+<td class="comment-1" rowspan="1">Set the length in <span class="register">DE</span> to 061F.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd51"></span>CD51</td>
+<td class="instruction">LD IX,$DE81</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="DE81.html">BuildingMap</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd55"></span>CD55</td>
+<td class="instruction">CALL $04C6</td>
+<td class="comment-1" rowspan="1">Call <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/04C6.html">SA-BYTES</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd58"></span>CD58</td>
+<td class="instruction">JR <a href="CB29.html#cd80">Handle_Panel_Action_FinishTape</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="CB29.html#cd80">Handle_Panel_Action_FinishTape</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cd5a"></span>
+<div class="comments">
+<div class="paragraph">
+This byte is never reached.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd5a"></span>CD5A</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cd5b"></span>
+<div class="comments">
+<div class="paragraph">
+The load button is next to it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Panel_Action_TestLoad</td>
+<td class="address-2"><span id="cd5b"></span>CD5B</td>
+<td class="instruction">CP $13</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CB29.html#cdaf">Handle_Panel_Action_NoAction</a> if the pointer is after column 12.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd5d"></span>CD5D</td>
+<td class="instruction">JR NC,<a href="CB29.html#cdaf">Handle_Panel_Action_NoAction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd5f"></span>CD5F</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="E413.html">PointerEnabledFlag</a> to hide the pointer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd60"></span>CD60</td>
+<td class="instruction">LD ($E413),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd63"></span>CD63</td>
+<td class="instruction">HALT</td>
+<td class="comment-1" rowspan="1">Wait for the next interrupt.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd64"></span>CD64</td>
+<td class="instruction">LD HL,$E23D</td>
+<td class="comment-1" rowspan="2">Show "Press PLAY then ENTER" using <a href="D556.html">Display_Message_And_Wait</a>, and wait for ENTER.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd67"></span>CD67</td>
+<td class="instruction">CALL <a href="D556.html">Display_Message_And_Wait</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cd6a"></span>
+<div class="comments">
+<div class="paragraph">
+Load the objects.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd6a"></span>CD6A</td>
+<td class="instruction">LD DE,$0309</td>
+<td class="comment-1" rowspan="1">Set the length in <span class="register">DE</span> to 0309.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd6d"></span>CD6D</td>
+<td class="instruction">LD IX,$F420</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="F420.html">Objects</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd71"></span>CD71</td>
+<td class="instruction">CALL <a href="CDB2.html">Load_Tape_Block</a></td>
+<td class="comment-1" rowspan="1">Call <a href="CDB2.html">Load_Tape_Block</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd74"></span>CD74</td>
+<td class="instruction">JR NC,<a href="CB29.html#cd80">Handle_Panel_Action_FinishTape</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="CB29.html#cd80">Handle_Panel_Action_FinishTape</a> if this didn't load.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cd76"></span>
+<div class="comments">
+<div class="paragraph">
+Load everything from the map to the end of the character records.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd76"></span>CD76</td>
+<td class="instruction">LD DE,$061F</td>
+<td class="comment-1" rowspan="1">Set the length in <span class="register">DE</span> to 061F.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd79"></span>CD79</td>
+<td class="instruction">LD IX,$DE81</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="DE81.html">BuildingMap</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd7d"></span>CD7D</td>
+<td class="instruction">CALL <a href="CDB2.html">Load_Tape_Block</a></td>
+<td class="comment-1" rowspan="1">Call <a href="CDB2.html">Load_Tape_Block</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cd80"></span>
+<div class="comments">
+<div class="paragraph">
+Loading and saving both finish here.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Panel_Action_FinishTape</td>
+<td class="address-2"><span id="cd80"></span>CD80</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="E413.html">PointerEnabledFlag</a> to show the pointer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd82"></span>CD82</td>
+<td class="instruction">LD ($E413),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd85"></span>CD85</td>
+<td class="instruction">EI</td>
+<td class="comment-1" rowspan="1">Enable interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd86"></span>CD86</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Set the border to BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd87"></span>CD87</td>
+<td class="instruction">OUT ($FE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd89"></span>CD89</td>
+<td class="instruction">LD HL,$E10B</td>
+<td class="comment-1" rowspan="2">Write <a href="E10B.html">Messaging_Blank</a> to *<a href="E405.html">MessagePointer</a>, to clear the message.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd8c"></span>CD8C</td>
+<td class="instruction">LD ($E405),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd8f"></span>CD8F</td>
+<td class="instruction">LD C,$82</td>
+<td class="comment-1" rowspan="2">Return with 82 in <span class="register">C</span>, to load the character again.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd91"></span>CD91</td>
+<td class="instruction">RET</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cd92"></span>
+<div class="comments">
+<div class="paragraph">
+The pause button is higher up, on the right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Panel_Action_TestPause</td>
+<td class="address-2"><span id="cd92"></span>CD92</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CB29.html#cdaf">Handle_Panel_Action_NoAction</a> if the pointer is above row 0D.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd93"></span>CD93</td>
+<td class="instruction">CP $0D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd95"></span>CD95</td>
+<td class="instruction">JR C,<a href="CB29.html#cdaf">Handle_Panel_Action_NoAction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd97"></span>CD97</td>
+<td class="instruction">CP $13</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CB29.html#cdaf">Handle_Panel_Action_NoAction</a> if the pointer is below row 12.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd99"></span>CD99</td>
+<td class="instruction">JR NC,<a href="CB29.html#cdaf">Handle_Panel_Action_NoAction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd9b"></span>CD9B</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CB29.html#cdaf">Handle_Panel_Action_NoAction</a> if the pointer is before column 1A.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd9c"></span>CD9C</td>
+<td class="instruction">CP $1A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd9e"></span>CD9E</td>
+<td class="instruction">JR C,<a href="CB29.html#cdaf">Handle_Panel_Action_NoAction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cda0"></span>CDA0</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="E414.html">PausedFlag</a> to stop the clock.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cda2"></span>CDA2</td>
+<td class="instruction">LD ($E414),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cda5"></span>CDA5</td>
+<td class="instruction">LD HL,$E210</td>
+<td class="comment-1" rowspan="2">Show "Paused - press Enter" using <a href="D556.html">Display_Message_And_Wait</a>, and wait for ENTER.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cda8"></span>CDA8</td>
+<td class="instruction">CALL <a href="D556.html">Display_Message_And_Wait</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdab"></span>CDAB</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="E414.html">PausedFlag</a> to start the clock again.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdac"></span>CDAC</td>
+<td class="instruction">LD ($E414),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cdaf"></span>
+<div class="comments">
+<div class="paragraph">
+There is nothing to do.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Panel_Action_NoAction</td>
+<td class="address-2"><span id="cdaf"></span>CDAF</td>
+<td class="instruction">LD C,$00</td>
+<td class="comment-1" rowspan="2">Return with 00 in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdb1"></span>CDB1</td>
+<td class="instruction">RET</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C7D3.html">C7D3</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#cb29">Map</a></td>
+<td class="next">
+Next: <a href="CDB2.html">CDB2</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../dec/asm/52009.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

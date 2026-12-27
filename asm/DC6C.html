@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Routine at DC6C</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Routine at DC6C. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Routine at DC6C" />
+<meta property="og:description" content="Zombi: Routine at DC6C. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/DC6C.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/DC6C.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Routine at DC6C",
+"name": "Zombi: Routine at DC6C",
+"description": "Zombi: Routine at DC6C. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/DC6C.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at DC6C"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/DC6C.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="DC4A.html">DC4A</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#dc6c">Map</a></td>
+<td class="next">
+Next: <a href="DC7F.html">DC7F</a>
+</td>
+</tr>
+</table>
+<div class="description">DC6C: Draw Inverted Graphic</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="D3B7.html">Display_Portrait</a> and <a href="DCD4.html">Load_Character</a>.
+</div>
+<div class="paragraph">
+Copies a graphic to the screen with all of its bits flipped.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Pointer to the graphic</td>
+</tr>
+<tr>
+<td class="register">DE</td>
+<td class="register-desc">Screen buffer address</td>
+</tr>
+<tr>
+<td class="register">B</td>
+<td class="register-desc">Height</td>
+</tr>
+<tr>
+<td class="register">C</td>
+<td class="register-desc">Width in bytes</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Inverted_Graphic</td>
+<td class="address-2"><span id="dc6c"></span>DC6C</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="2">Stash the size and the screen position on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dc6d"></span>DC6D</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Inverted_Graphic_Byte_Loop</td>
+<td class="address-2"><span id="dc6e"></span>DC6E</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Fetch a byte of the graphic.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dc6f"></span>DC6F</td>
+<td class="instruction">XOR %11111111</td>
+<td class="comment-1" rowspan="1">Flip all of the bits.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dc71"></span>DC71</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="1">Write it to the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dc72"></span>DC72</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Move on to the next byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dc73"></span>DC73</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dc74"></span>DC74</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="1">Decrease the byte counter by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dc75"></span>DC75</td>
+<td class="instruction">JR NZ,<a href="DC6C.html#dc6e">Draw_Inverted_Graphic_Byte_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="DC6C.html#dc6e">Draw_Inverted_Graphic_Byte_Loop</a> until the row is drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dc77"></span>DC77</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="2">Restore the screen position and the size from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dc78"></span>DC78</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dc79"></span>DC79</td>
+<td class="instruction">CALL <a href="D847.html">Step_ScreenRowDown_Destination</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D847.html">Step_ScreenRowDown_Destination</a> to move down one row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dc7c"></span>DC7C</td>
+<td class="instruction">DJNZ <a href="DC6C.html#dc6c">Draw_Inverted_Graphic</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one and loop back to <a href="DC6C.html">Draw_Inverted_Graphic</a> until every row is drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dc7e"></span>DC7E</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="DC4A.html">DC4A</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#dc6c">Map</a></td>
+<td class="next">
+Next: <a href="DC7F.html">DC7F</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../dec/asm/56428.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

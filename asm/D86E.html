@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Data at D86E</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Data at D86E. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Data at D86E" />
+<meta property="og:description" content="Zombi: Data at D86E. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/D86E.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/D86E.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Data at D86E",
+"name": "Zombi: Data at D86E",
+"description": "Zombi: Data at D86E. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/D86E.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at D86E"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/D86E.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D84D.html">D84D</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d86e">Map</a></td>
+<td class="next">
+Next: <a href="D8AE.html">D8AE</a>
+</td>
+</tr>
+</table>
+<div class="description">D86E: Control Methods</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The ports to read for each control method, as used by <a href="D8B8.html">Read_Controls</a>. The first byte is used to flip the bits. After that there are three bytes each for up, down, left, right and fire: the low byte of the port, the high byte and the bit to test.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d86e"></span>
+<div class="comments">
+<div class="paragraph">
+Keys.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_ControlMethods</td>
+<td class="address-1"><span id="d86e"></span>D86E</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Flips the bits.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d86f"></span>D86F</td>
+<td class="instruction">DEFB $FE,$DF,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d872"></span>D872</td>
+<td class="instruction">DEFB $FE,$BF,$02</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d875"></span>D875</td>
+<td class="instruction">DEFB $FE,$FE,$02</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d878"></span>D878</td>
+<td class="instruction">DEFB $FE,$FE,$04</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d87b"></span>D87B</td>
+<td class="instruction">DEFB $FE,$7F,$04</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d87e"></span>
+<div class="comments">
+<div class="paragraph">
+Kempston joystick.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d87e"></span>D87E</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Flips the bits.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d87f"></span>D87F</td>
+<td class="instruction">DEFB $1F,$00,$08</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d882"></span>D882</td>
+<td class="instruction">DEFB $1F,$00,$04</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d885"></span>D885</td>
+<td class="instruction">DEFB $1F,$00,$02</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d888"></span>D888</td>
+<td class="instruction">DEFB $1F,$00,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d88b"></span>D88B</td>
+<td class="instruction">DEFB $1F,$00,$10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d88e"></span>
+<div class="comments">
+<div class="paragraph">
+Sinclair joystick.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d88e"></span>D88E</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Flips the bits.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d88f"></span>D88F</td>
+<td class="instruction">DEFB $FE,$F7,$08</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d892"></span>D892</td>
+<td class="instruction">DEFB $FE,$F7,$04</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d895"></span>D895</td>
+<td class="instruction">DEFB $FE,$F7,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d898"></span>D898</td>
+<td class="instruction">DEFB $FE,$F7,$02</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d89b"></span>D89B</td>
+<td class="instruction">DEFB $FE,$F7,$10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d89e"></span>
+<div class="comments">
+<div class="paragraph">
+Cursor joystick.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d89e"></span>D89E</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Flips the bits.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d89f"></span>D89F</td>
+<td class="instruction">DEFB $FE,$EF,$08</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8a2"></span>D8A2</td>
+<td class="instruction">DEFB $FE,$EF,$10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8a5"></span>D8A5</td>
+<td class="instruction">DEFB $FE,$F7,$10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8a8"></span>D8A8</td>
+<td class="instruction">DEFB $FE,$EF,$04</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8ab"></span>D8AB</td>
+<td class="instruction">DEFB $FE,$EF,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D84D.html">D84D</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d86e">Map</a></td>
+<td class="next">
+Next: <a href="D8AE.html">D8AE</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../dec/asm/55406.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

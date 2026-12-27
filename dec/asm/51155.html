@@ -1,0 +1,3004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Routine at 51155</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Routine at 51155. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Routine at 51155" />
+<meta property="og:description" content="Zombi: Routine at 51155. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/51155.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/51155.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Routine at 51155",
+"name": "Zombi: Routine at 51155",
+"description": "Zombi: Routine at 51155. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/51155.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 51155"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/51155.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="51144.html">51144</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#51155">Map</a></td>
+<td class="next">
+Next: <a href="52009.html">52009</a>
+</td>
+</tr>
+</table>
+<div class="description">51155: Handle Pointer Action</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="50822.html">Run_Game</a>.
+</div>
+<div class="paragraph">
+Works out what the player has pressed fire on. This is either a zombie, an object in the room or part of the control panel.
+</div>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">C</td>
+<td class="register-desc">128 to redraw the room, 129 for no change, 130 if a game was loaded or saved, or else the direction to move in</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Pointer_Action</td>
+<td class="address-2"><span id="51155"></span>51155</td>
+<td class="instruction">LD A,(58330)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="52009.html">Handle_Panel_Action</a> if the current character is dead, as they can only use the control panel.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51158"></span>51158</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51159"></span>51159</td>
+<td class="instruction">JP Z,<a href="52009.html">Handle_Panel_Action</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51162"></span>51162</td>
+<td class="instruction">LD DE,(58347)</td>
+<td class="comment-1" rowspan="1">Fetch the position of the pointer from *<a href="58347.html">PointerHorizontalPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51166"></span>51166</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="6">Make the position relative to the top left of the play area, which is 8 pixels across and 40 pixels down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51167"></span>51167</td>
+<td class="instruction">SUB 8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51169"></span>51169</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51170"></span>51170</td>
+<td class="instruction">LD A,D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51171"></span>51171</td>
+<td class="instruction">SUB 40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51173"></span>51173</td>
+<td class="instruction">LD D,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51174"></span>51174</td>
+<td class="instruction">LD HL,58337</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at *<a href="58337.html">ZombieStrength</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51177"></span>51177</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51155.html#51275">Handle_Pointer_Action_TestObjects</a> if there is no zombie.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51178"></span>51178</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51179"></span>51179</td>
+<td class="instruction">JR Z,<a href="51155.html#51275">Handle_Pointer_Action_TestObjects</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51181"></span>
+<div class="comments">
+<div class="paragraph">
+There is a zombie, so test if the pointer is on its head.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51181"></span>51181</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51155.html#51275">Handle_Pointer_Action_TestObjects</a> if the pointer is too far to the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51182"></span>51182</td>
+<td class="instruction">CP 65</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51184"></span>51184</td>
+<td class="instruction">JR C,<a href="51155.html#51275">Handle_Pointer_Action_TestObjects</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51186"></span>51186</td>
+<td class="instruction">CP 98</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51155.html#51275">Handle_Pointer_Action_TestObjects</a> if the pointer is too far to the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51188"></span>51188</td>
+<td class="instruction">JR NC,<a href="51155.html#51275">Handle_Pointer_Action_TestObjects</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51190"></span>51190</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51155.html#51275">Handle_Pointer_Action_TestObjects</a> if the pointer is too high.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51191"></span>51191</td>
+<td class="instruction">CP 26</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51193"></span>51193</td>
+<td class="instruction">JR C,<a href="51155.html#51275">Handle_Pointer_Action_TestObjects</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51195"></span>51195</td>
+<td class="instruction">CP 48</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51155.html#51275">Handle_Pointer_Action_TestObjects</a> if the pointer is too low.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51197"></span>51197</td>
+<td class="instruction">JR NC,<a href="51155.html#51275">Handle_Pointer_Action_TestObjects</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51199"></span>
+<div class="comments">
+<div class="paragraph">
+The rifle (9), the pistol (10) and the revolver (11) need just one shot.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51199"></span>51199</td>
+<td class="instruction">LD A,(58340)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51155.html#51261">Handle_Pointer_Action_HitZombie</a> if *<a href="58340.html">EquippedObject</a> is less than 9.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51202"></span>51202</td>
+<td class="instruction">CP 9</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51204"></span>51204</td>
+<td class="instruction">JR C,<a href="51155.html#51261">Handle_Pointer_Action_HitZombie</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51206"></span>51206</td>
+<td class="instruction">CP 12</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51155.html#51261">Handle_Pointer_Action_HitZombie</a> if *<a href="58340.html">EquippedObject</a> isn't one of the guns.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51208"></span>51208</td>
+<td class="instruction">JR NC,<a href="51155.html#51261">Handle_Pointer_Action_HitZombie</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51210"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../../audio/gunshot.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/gunshot.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51210"></span>51210</td>
+<td class="instruction">LD A,7</td>
+<td class="comment-1" rowspan="2">Play the "gunshot" sound (7) using <a href="54797.html">Play_Sound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51212"></span>51212</td>
+<td class="instruction">CALL <a href="54797.html">Play_Sound</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51215"></span>
+<div class="comments">
+<div class="paragraph">
+The zombie is dead. Its body becomes an object which can be moved, so look for one which isn't being used yet.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Pointer_Action_KillZombie</td>
+<td class="address-2"><span id="51215"></span>51215</td>
+<td class="instruction">LD (HL),0</td>
+<td class="comment-1" rowspan="1">Write 0 to *<a href="58337.html">ZombieStrength</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51217"></span>51217</td>
+<td class="instruction">LD HL,62727</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="62496.html#62727">Object_FirstZombieBody</a> (33).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51220"></span>51220</td>
+<td class="instruction">LD C,2</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">C</span> for the 2 groups of bodies.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51222"></span>51222</td>
+<td class="instruction">LD B,10</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the 10 bodies in the first group.</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Pointer_Action_FindBody_Loop</td>
+<td class="address-2"><span id="51224"></span>51224</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51155.html#51243">Handle_Pointer_Action_NextBody</a> if this body is already being used.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51225"></span>51225</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51226"></span>51226</td>
+<td class="instruction">JR NZ,<a href="51155.html#51243">Handle_Pointer_Action_NextBody</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51228"></span>51228</td>
+<td class="instruction">LD A,(58322)</td>
+<td class="comment-1" rowspan="2">Write the current room from *<a href="58322.html">CurrentRoom</a> as the location of the body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51231"></span>51231</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51232"></span>51232</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="4">Skip the size and the graphic.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51233"></span>51233</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51234"></span>51234</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51235"></span>51235</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51236"></span>51236</td>
+<td class="instruction">LD (HL),8</td>
+<td class="comment-1" rowspan="1">Set the horizontal position to 8.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51238"></span>51238</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Set the vertical position to 64.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51239"></span>51239</td>
+<td class="instruction">LD (HL),64</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51241"></span>51241</td>
+<td class="instruction">JR <a href="51155.html#51258">Handle_Pointer_Action_BodyPlaced</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51155.html#51258">Handle_Pointer_Action_BodyPlaced</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51243"></span>
+<div class="comments">
+<div class="paragraph">
+This body is being used, so try the next one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Pointer_Action_NextBody</td>
+<td class="address-2"><span id="51243"></span>51243</td>
+<td class="instruction">LD A,7</td>
+<td class="comment-1" rowspan="2">Move on to the next object using <a href="55641.html">Add_Offset</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51245"></span>51245</td>
+<td class="instruction">CALL <a href="55641.html">Add_Offset</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51248"></span>51248</td>
+<td class="instruction">DJNZ <a href="51155.html#51224">Handle_Pointer_Action_FindBody_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the bodies counter by one and loop back to <a href="51155.html#51224">Handle_Pointer_Action_FindBody_Loop</a> until the group is finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51250"></span>51250</td>
+<td class="instruction">LD HL,63021</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="62496.html#63021">Object_EleventhZombieBody</a> (75).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51253"></span>51253</td>
+<td class="instruction">LD B,36</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the 36 bodies in the second group.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51255"></span>51255</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="1">Decrease the groups counter by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51256"></span>51256</td>
+<td class="instruction">JR NZ,<a href="51155.html#51224">Handle_Pointer_Action_FindBody_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="51155.html#51224">Handle_Pointer_Action_FindBody_Loop</a> if there is another group to search.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51258"></span>
+<div class="comments">
+<div class="paragraph">
+The zombie has to be removed from the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Pointer_Action_BodyPlaced</td>
+<td class="address-2"><span id="51258"></span>51258</td>
+<td class="instruction">LD C,128</td>
+<td class="comment-1" rowspan="2">Return with 128 in <span class="register">C</span>, to draw the room again.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51260"></span>51260</td>
+<td class="instruction">RET</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51261"></span>
+<div class="comments">
+<div class="paragraph">
+Without a gun, it takes a few hits to kill the zombie.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/hit-zombie.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/hit-zombie.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Pointer_Action_HitZombie</td>
+<td class="address-2"><span id="51261"></span>51261</td>
+<td class="instruction">LD A,6</td>
+<td class="comment-1" rowspan="2">Play the "hit zombie" sound (6) using <a href="54797.html">Play_Sound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51263"></span>51263</td>
+<td class="instruction">CALL <a href="54797.html">Play_Sound</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51266"></span>51266</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Subtract 50 from *<a href="58337.html">ZombieStrength</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51267"></span>51267</td>
+<td class="instruction">SUB 50</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51269"></span>51269</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51270"></span>51270</td>
+<td class="instruction">JR C,<a href="51155.html#51215">Handle_Pointer_Action_KillZombie</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="51155.html#51215">Handle_Pointer_Action_KillZombie</a> if that was the last of its strength.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51272"></span>51272</td>
+<td class="instruction">LD C,129</td>
+<td class="comment-1" rowspan="2">Return with 129 in <span class="register">C</span>, as nothing on the screen has changed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51274"></span>51274</td>
+<td class="instruction">RET</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51275"></span>
+<div class="comments">
+<div class="paragraph">
+The pointer isn't on a zombie, so see if it's on one of the objects in the room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Pointer_Action_TestObjects</td>
+<td class="address-2"><span id="51275"></span>51275</td>
+<td class="instruction">LD HL,(58317)</td>
+<td class="comment-1" rowspan="2">Fetch the current room from the map using *<a href="58317.html">CurrentMapPointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51278"></span>51278</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51279"></span>51279</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="1">Set the object number in <span class="register">B</span> to 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51281"></span>51281</td>
+<td class="instruction">LD IX,62496</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="62496.html">Objects</a>.</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Pointer_Action_TestObject</td>
+<td class="address-2"><span id="51285"></span>51285</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="2">Stash the object number, the room and the pointer position on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51286"></span>51286</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51287"></span>51287</td>
+<td class="instruction">LD A,(IX+0)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51155.html#51975">Handle_Pointer_Action_NextObject</a> if this object is somewhere else.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51290"></span>51290</td>
+<td class="instruction">CP C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51291"></span>51291</td>
+<td class="instruction">JP NZ,<a href="51155.html#51975">Handle_Pointer_Action_NextObject</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51294"></span>51294</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51155.html#51975">Handle_Pointer_Action_NextObject</a> if the pointer is to the left of the object.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51295"></span>51295</td>
+<td class="instruction">CP (IX+4)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51298"></span>51298</td>
+<td class="instruction">JP C,<a href="51155.html#51975">Handle_Pointer_Action_NextObject</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51301"></span>51301</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51155.html#51975">Handle_Pointer_Action_NextObject</a> if the pointer is above the object.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51302"></span>51302</td>
+<td class="instruction">CP (IX+5)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51305"></span>51305</td>
+<td class="instruction">JP C,<a href="51155.html#51975">Handle_Pointer_Action_NextObject</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51308"></span>51308</td>
+<td class="instruction">LD A,(IX+1)</td>
+<td class="comment-1" rowspan="2">Fetch the size of the object, and keep a copy in <span class="register">L</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51311"></span>51311</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51312"></span>51312</td>
+<td class="instruction">RRCA</td>
+<td class="comment-1" rowspan="1">Move the width into bits 3-6, which is the same as multiplying it by 8.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51313"></span>51313</td>
+<td class="instruction">AND %11111000</td>
+<td class="comment-1" rowspan="1">Keep only bits 3-7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51315"></span>51315</td>
+<td class="instruction">ADD A,(IX+4)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51155.html#51975">Handle_Pointer_Action_NextObject</a> if the pointer is to the right of the object.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51318"></span>51318</td>
+<td class="instruction">CP E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51319"></span>51319</td>
+<td class="instruction">JP C,<a href="51155.html#51975">Handle_Pointer_Action_NextObject</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51322"></span>51322</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="4">Multiply the height by 8.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51323"></span>51323</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51324"></span>51324</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51325"></span>51325</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51326"></span>51326</td>
+<td class="instruction">AND %00111000</td>
+<td class="comment-1" rowspan="1">Keep only bits 3-5.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51328"></span>51328</td>
+<td class="instruction">ADD A,(IX+5)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51155.html#51975">Handle_Pointer_Action_NextObject</a> if the pointer is below the object.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51331"></span>51331</td>
+<td class="instruction">CP D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51332"></span>51332</td>
+<td class="instruction">JP C,<a href="51155.html#51975">Handle_Pointer_Action_NextObject</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51335"></span>
+<div class="comments">
+<div class="paragraph">
+The pointer is on this object.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51335"></span>51335</td>
+<td class="instruction">LD C,(IX+6)</td>
+<td class="comment-1" rowspan="1">Fetch the flags of the object.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51338"></span>51338</td>
+<td class="instruction">LD A,(58367)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51155.html#51464">Handle_Pointer_Action_TestLocks</a> if *<a href="58367.html">PutDownFlag</a> shows that the player isn't putting something down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51341"></span>51341</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51342"></span>51342</td>
+<td class="instruction">JP Z,<a href="51155.html#51464">Handle_Pointer_Action_TestLocks</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51345"></span>
+<div class="comments">
+<div class="paragraph">
+The player is putting down the held object, which might be into a container.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51345"></span>51345</td>
+<td class="instruction">LD HL,56897</td>
+<td class="comment-1" rowspan="2">Write <a href="56897.html">Graphics_ArrowPointer</a> to *<a href="58335.html">PointerGraphic</a>, to change the pointer back to an arrow.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51348"></span>51348</td>
+<td class="instruction">LD (58335),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51351"></span>51351</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="58367.html">PutDownFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51352"></span>51352</td>
+<td class="instruction">LD (58367),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51355"></span>
+<div class="comments">
+<div class="paragraph">
+The video recorder (48) can only have the video cassette (17) put into it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51355"></span>51355</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51155.html#51368">Handle_Pointer_Action_TestContainer</a> if this isn't the video recorder (48).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51356"></span>51356</td>
+<td class="instruction">CP 48</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51358"></span>51358</td>
+<td class="instruction">JR NZ,<a href="51155.html#51368">Handle_Pointer_Action_TestContainer</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51360"></span>51360</td>
+<td class="instruction">LD A,(58326)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51155.html#51975">Handle_Pointer_Action_NextObject</a> if the held object in *<a href="58326.html">HeldObject</a> isn't the video cassette (17).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51363"></span>51363</td>
+<td class="instruction">CP 17</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51365"></span>51365</td>
+<td class="instruction">JP NZ,<a href="51155.html#51975">Handle_Pointer_Action_NextObject</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51368"></span>
+<div class="comments">
+<div class="paragraph">
+Only an open container can have something put into it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Pointer_Action_TestContainer</td>
+<td class="address-2"><span id="51368"></span>51368</td>
+<td class="instruction">BIT 7,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51155.html#51975">Handle_Pointer_Action_NextObject</a> if the object is closed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51370"></span>51370</td>
+<td class="instruction">JP Z,<a href="51155.html#51975">Handle_Pointer_Action_NextObject</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51373"></span>51373</td>
+<td class="instruction">BIT 4,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51155.html#51975">Handle_Pointer_Action_NextObject</a> if the object isn't a container.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51375"></span>51375</td>
+<td class="instruction">JP Z,<a href="51155.html#51975">Handle_Pointer_Action_NextObject</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51378"></span>
+<div class="comments">
+<div class="paragraph">
+The fuse box (5) gives an electric shock, unless the fuse (23) is being put into it while using the gloves (19).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51378"></span>51378</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51155.html#51427">Handle_Pointer_Action_FillContainer</a> if this isn't the fuse box (5).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51379"></span>51379</td>
+<td class="instruction">CP 5</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51381"></span>51381</td>
+<td class="instruction">JR NZ,<a href="51155.html#51427">Handle_Pointer_Action_FillContainer</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51383"></span>51383</td>
+<td class="instruction">LD A,(58326)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51155.html#51399">Handle_Pointer_Action_ElectricShock</a> if the held object in *<a href="58326.html">HeldObject</a> isn't the fuse (23).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51386"></span>51386</td>
+<td class="instruction">CP 23</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51388"></span>51388</td>
+<td class="instruction">JP NZ,<a href="51155.html#51399">Handle_Pointer_Action_ElectricShock</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51391"></span>51391</td>
+<td class="instruction">LD A,(58340)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51155.html#51427">Handle_Pointer_Action_FillContainer</a> if *<a href="58340.html">EquippedObject</a> is the gloves (19).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51394"></span>51394</td>
+<td class="instruction">CP 19</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51396"></span>51396</td>
+<td class="instruction">JP Z,<a href="51155.html#51427">Handle_Pointer_Action_FillContainer</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51399"></span>
+<div class="comments">
+<div class="paragraph">
+Flash the border, and take 6 from the health level.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Pointer_Action_ElectricShock</td>
+<td class="address-2"><span id="51399"></span>51399</td>
+<td class="instruction">HALT</td>
+<td class="comment-1" rowspan="1">Wait for the next interrupt.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51400"></span>51400</td>
+<td class="instruction">LD A,7</td>
+<td class="comment-1" rowspan="2">Set the border to WHITE.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51402"></span>51402</td>
+<td class="instruction">OUT (254),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51404"></span>51404</td>
+<td class="instruction">HALT</td>
+<td class="comment-1" rowspan="2">Wait for two more interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51405"></span>51405</td>
+<td class="instruction">HALT</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51406"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../../audio/electric-shock.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/electric-shock.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51406"></span>51406</td>
+<td class="instruction">LD A,5</td>
+<td class="comment-1" rowspan="2">Play the "electric shock" sound (5) using <a href="54797.html">Play_Sound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51408"></span>51408</td>
+<td class="instruction">CALL <a href="54797.html">Play_Sound</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51411"></span>51411</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Set the border to BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51412"></span>51412</td>
+<td class="instruction">OUT (254),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51414"></span>51414</td>
+<td class="instruction">LD DE,58330</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at *<a href="58330.html">HealthLevel</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51417"></span>51417</td>
+<td class="instruction">LD B,6</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> of 6.</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Pointer_Action_ElectricShock_Loop</td>
+<td class="address-2"><span id="51419"></span>51419</td>
+<td class="instruction">CALL <a href="55884.html">Decrease_Status_Level</a></td>
+<td class="comment-1" rowspan="1">Call <a href="55884.html">Decrease_Status_Level</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51422"></span>51422</td>
+<td class="instruction">DJNZ <a href="51155.html#51419">Handle_Pointer_Action_ElectricShock_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="51155.html#51419">Handle_Pointer_Action_ElectricShock_Loop</a> until it reaches zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51424"></span>51424</td>
+<td class="instruction">JP <a href="51155.html#51975">Handle_Pointer_Action_NextObject</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51155.html#51975">Handle_Pointer_Action_NextObject</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51427"></span>
+<div class="comments">
+<div class="paragraph">
+Nothing is stopping it, so the held object goes into the container.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Pointer_Action_FillContainer</td>
+<td class="address-2"><span id="51427"></span>51427</td>
+<td class="instruction">CALL <a href="52840.html">Decrease_Item_Count</a></td>
+<td class="comment-1" rowspan="1">Call <a href="52840.html">Decrease_Item_Count</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51430"></span>51430</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">Fetch the number of the container.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51431"></span>51431</td>
+<td class="instruction">OR %10000000</td>
+<td class="comment-1" rowspan="1">Set bit 7, which marks the location as being inside an object.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51433"></span>51433</td>
+<td class="instruction">LD HL,(58324)</td>
+<td class="comment-1" rowspan="2">Write this to the location of the held object using *<a href="58324.html">HeldObjectPointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51436"></span>51436</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51437"></span>51437</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Fetch the size of the held object into <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51438"></span>51438</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51439"></span>51439</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="3">Move on to the horizontal position of the held object.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51440"></span>51440</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51441"></span>51441</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51442"></span>
+<div class="comments">
+<div class="paragraph">
+Work out where to draw it on the control panel, as larger objects start further to the left and higher up.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51442"></span>51442</td>
+<td class="instruction">LD A,168</td>
+<td class="comment-1" rowspan="1">Set the horizontal position to 168.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51444"></span>51444</td>
+<td class="instruction">BIT 6,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51155.html#51450">Handle_Pointer_Action_SetContainerColumn</a> if the held object is less than 4 bytes wide.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51446"></span>51446</td>
+<td class="instruction">JR Z,<a href="51155.html#51450">Handle_Pointer_Action_SetContainerColumn</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51448"></span>51448</td>
+<td class="instruction">LD A,160</td>
+<td class="comment-1" rowspan="1">Set the horizontal position to 160 instead.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51450"></span>
+<div class="comments">
+<div class="paragraph">
+Store the horizontal position, then do the same for the vertical one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Pointer_Action_SetContainerColumn</td>
+<td class="address-2"><span id="51450"></span>51450</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Write the horizontal position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51451"></span>51451</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the vertical position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51452"></span>51452</td>
+<td class="instruction">LD A,104</td>
+<td class="comment-1" rowspan="1">Set the vertical position to 104.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51454"></span>51454</td>
+<td class="instruction">BIT 2,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51155.html#51460">Handle_Pointer_Action_SetContainerRow</a> if the held object is less than 4 characters high.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51456"></span>51456</td>
+<td class="instruction">JR Z,<a href="51155.html#51460">Handle_Pointer_Action_SetContainerRow</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51458"></span>51458</td>
+<td class="instruction">LD A,96</td>
+<td class="comment-1" rowspan="1">Set the vertical position to 96 instead.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51460"></span>
+<div class="comments">
+<div class="paragraph">
+Finish off by storing the vertical position.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Pointer_Action_SetContainerRow</td>
+<td class="address-2"><span id="51460"></span>51460</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Write the vertical position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51461"></span>51461</td>
+<td class="instruction">JP <a href="51155.html#51951">Handle_Pointer_Action_UpdateCharacter</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51155.html#51951">Handle_Pointer_Action_UpdateCharacter</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51464"></span>
+<div class="comments">
+<div class="paragraph">
+The player isn't putting anything down, so they want to use this object. The ignitions (50-52) are locked, and each has its own key.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Pointer_Action_TestLocks</td>
+<td class="address-2"><span id="51464"></span>51464</td>
+<td class="instruction">LD HL,62797</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="62496.html#62797">Object_FirstTruckKey</a> (43).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51467"></span>51467</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51155.html#51486">Handle_Pointer_Action_UseKey</a> if this is the first truck ignition (50).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51468"></span>51468</td>
+<td class="instruction">CP 50</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51470"></span>51470</td>
+<td class="instruction">JR Z,<a href="51155.html#51486">Handle_Pointer_Action_UseKey</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51472"></span>51472</td>
+<td class="instruction">LD HL,62804</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="62496.html#62804">Object_SecondTruckKey</a> (44).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51475"></span>51475</td>
+<td class="instruction">CP 51</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51155.html#51486">Handle_Pointer_Action_UseKey</a> if this is the second truck ignition (51).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51477"></span>51477</td>
+<td class="instruction">JR Z,<a href="51155.html#51486">Handle_Pointer_Action_UseKey</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51479"></span>51479</td>
+<td class="instruction">LD HL,62811</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="62496.html#62811">Object_ThirdTruckKey</a> (45).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51482"></span>51482</td>
+<td class="instruction">CP 52</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51155.html#51514">Handle_Pointer_Action_TestFuseHint</a> if this isn't the third truck ignition (52).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51484"></span>51484</td>
+<td class="instruction">JR NZ,<a href="51155.html#51514">Handle_Pointer_Action_TestFuseHint</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51486"></span>
+<div class="comments">
+<div class="paragraph">
+Test if the current character has the key.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Pointer_Action_UseKey</td>
+<td class="address-2"><span id="51486"></span>51486</td>
+<td class="instruction">LD A,(58342)</td>
+<td class="comment-1" rowspan="2">Convert *<a href="58342.html">CurrentCharacter</a> into the location for objects which the character is holding.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51489"></span>51489</td>
+<td class="instruction">ADD A,252</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51491"></span>51491</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51155.html#52004">Handle_Pointer_Action_NoChange</a> if the key is somewhere else.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51492"></span>51492</td>
+<td class="instruction">JP NZ,<a href="51155.html#52004">Handle_Pointer_Action_NoChange</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51495"></span>51495</td>
+<td class="instruction">LD A,(IX+6)</td>
+<td class="comment-1" rowspan="1">Fetch the flags of the object.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51498"></span>51498</td>
+<td class="instruction">XOR %10000001</td>
+<td class="comment-1" rowspan="1">Flip bits 0 and 7 to lock or unlock it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51500"></span>51500</td>
+<td class="instruction">LD (IX+6),A</td>
+<td class="comment-1" rowspan="1">Write the flags back to the object.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51503"></span>51503</td>
+<td class="instruction">JP Z,<a href="51155.html#52004">Handle_Pointer_Action_NoChange</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51155.html#52004">Handle_Pointer_Action_NoChange</a> if there are no flags left.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51506"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../../audio/turn-key.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/turn-key.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51506"></span>51506</td>
+<td class="instruction">LD A,2</td>
+<td class="comment-1" rowspan="2">Play the "turn key" sound (2) using <a href="54797.html">Play_Sound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51508"></span>51508</td>
+<td class="instruction">CALL <a href="54797.html">Play_Sound</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51511"></span>51511</td>
+<td class="instruction">JP <a href="51155.html#51999">Handle_Pointer_Action_Redraw</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51155.html#51999">Handle_Pointer_Action_Redraw</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51514"></span>
+<div class="comments">
+<div class="paragraph">
+The computer (62) is only here to give the player a clue.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Pointer_Action_TestFuseHint</td>
+<td class="address-2"><span id="51514"></span>51514</td>
+<td class="instruction">CP 62</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51155.html#51527">Handle_Pointer_Action_TestEscape</a> if this isn't the computer (62).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51516"></span>51516</td>
+<td class="instruction">JR NZ,<a href="51155.html#51527">Handle_Pointer_Action_TestEscape</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51518"></span>51518</td>
+<td class="instruction">LD HL,58104</td>
+<td class="comment-1" rowspan="2">Write <a href="58104.html">Messaging_ReplaceFuse</a> to *<a href="58373.html">MessagePointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51521"></span>51521</td>
+<td class="instruction">LD (58373),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51524"></span>51524</td>
+<td class="instruction">JP <a href="51155.html#52004">Handle_Pointer_Action_NoChange</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51155.html#52004">Handle_Pointer_Action_NoChange</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51527"></span>
+<div class="comments">
+<div class="paragraph">
+The helicopter control stick (47) is the way out. The player needs the key and some fuel, and all of the punks have to be cleared.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Pointer_Action_TestEscape</td>
+<td class="address-2"><span id="51527"></span>51527</td>
+<td class="instruction">CP 47</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51155.html#51590">Handle_Pointer_Action_TestTrucks</a> if this isn't the helicopter control stick (47).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51529"></span>51529</td>
+<td class="instruction">JR NZ,<a href="51155.html#51590">Handle_Pointer_Action_TestTrucks</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51531"></span>51531</td>
+<td class="instruction">LD A,(58342)</td>
+<td class="comment-1" rowspan="3">Convert *<a href="58342.html">CurrentCharacter</a> into the location for objects which the character is holding, and keep it in <span class="register">E</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51534"></span>51534</td>
+<td class="instruction">ADD A,252</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51536"></span>51536</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51537"></span>51537</td>
+<td class="instruction">LD HL,57757</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="57757.html">Messaging_YouNeedTheKey</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51540"></span>51540</td>
+<td class="instruction">LD A,(62965)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51155.html#51584">Handle_Pointer_Action_ShowEscapeMessage</a> if the helicopter key (67) isn't being held by the current character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51543"></span>51543</td>
+<td class="instruction">CP E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51544"></span>51544</td>
+<td class="instruction">JR NZ,<a href="51155.html#51584">Handle_Pointer_Action_ShowEscapeMessage</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51546"></span>51546</td>
+<td class="instruction">LD HL,57774</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="57774.html">Messaging_OutOfFuel</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51549"></span>51549</td>
+<td class="instruction">LD A,(62873)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51155.html#51584">Handle_Pointer_Action_ShowEscapeMessage</a> if bit 7 of *<a href="62496.html#62873">Object_HelicopterFuelGauge_Flags</a> isn't set, as there is no fuel.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51552"></span>51552</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51553"></span>51553</td>
+<td class="instruction">JP P,<a href="51155.html#51584">Handle_Pointer_Action_ShowEscapeMessage</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51556"></span>51556</td>
+<td class="instruction">LD HL,57786</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="57786.html">Messaging_DisposeOfPunks</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51559"></span>51559</td>
+<td class="instruction">LD DE,58376</td>
+<td class="comment-1" rowspan="4">Jump to <a href="51155.html#51584">Handle_Pointer_Action_ShowEscapeMessage</a> if *<a href="58376.html">GameStage</a> is not 2, as there are still some punks left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51562"></span>51562</td>
+<td class="instruction">LD A,(DE)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51563"></span>51563</td>
+<td class="instruction">CP 2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51565"></span>51565</td>
+<td class="instruction">JR NZ,<a href="51155.html#51584">Handle_Pointer_Action_ShowEscapeMessage</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51567"></span>
+<div class="comments">
+<div class="paragraph">
+The player has done it!
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51567"></span>51567</td>
+<td class="instruction">LD A,79</td>
+<td class="comment-1" rowspan="2">Write 79 to *<a href="58322.html">CurrentRoom</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51569"></span>51569</td>
+<td class="instruction">LD (58322),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51572"></span>51572</td>
+<td class="instruction">LD HL,57496</td>
+<td class="comment-1" rowspan="2">Write <a href="57496.html">DeadRoom</a> to *<a href="58317.html">CurrentMapPointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51575"></span>51575</td>
+<td class="instruction">LD (58317),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51578"></span>51578</td>
+<td class="instruction">LD A,3</td>
+<td class="comment-1" rowspan="2">Write 3 to *<a href="58376.html">GameStage</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51580"></span>51580</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51581"></span>51581</td>
+<td class="instruction">LD HL,57743</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="57743.html">Messaging_YouHaveWon</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51584"></span>
+<div class="comments">
+<div class="paragraph">
+Show whichever message was chosen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Pointer_Action_ShowEscapeMessage</td>
+<td class="address-2"><span id="51584"></span>51584</td>
+<td class="instruction">LD (58373),HL</td>
+<td class="comment-1" rowspan="1">Write the message pointer to *<a href="58373.html">MessagePointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51587"></span>51587</td>
+<td class="instruction">JP <a href="51155.html#51999">Handle_Pointer_Action_Redraw</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51155.html#51999">Handle_Pointer_Action_Redraw</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51590"></span>
+<div class="comments">
+<div class="paragraph">
+The pedals (70-72) move the trucks, which are used to block the doors. Each can only be used once, and only after it has been unlocked.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Pointer_Action_TestTrucks</td>
+<td class="address-2"><span id="51590"></span>51590</td>
+<td class="instruction">LD HL,58378</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at *<a href="58378.html">BlockedDoors</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51593"></span>51593</td>
+<td class="instruction">CP 70</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51155.html#51644">Handle_Pointer_Action_FirstTruck</a> if this is the first truck pedal (70).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51595"></span>51595</td>
+<td class="instruction">JR Z,<a href="51155.html#51644">Handle_Pointer_Action_FirstTruck</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51597"></span>51597</td>
+<td class="instruction">CP 71</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51155.html#51680">Handle_Pointer_Action_SecondTruck</a> if this is the second truck pedal (71).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51599"></span>51599</td>
+<td class="instruction">JR Z,<a href="51155.html#51680">Handle_Pointer_Action_SecondTruck</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51601"></span>51601</td>
+<td class="instruction">CP 72</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51155.html#51646">Handle_Pointer_Action_FirstTruck_Test</a> if this isn't the third truck pedal (72).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51603"></span>51603</td>
+<td class="instruction">JR NZ,<a href="51155.html#51646">Handle_Pointer_Action_FirstTruck_Test</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51605"></span>51605</td>
+<td class="instruction">BIT 2,(HL)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51155.html#51646">Handle_Pointer_Action_FirstTruck_Test</a> if this door is already blocked.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51607"></span>51607</td>
+<td class="instruction">JR NZ,<a href="51155.html#51646">Handle_Pointer_Action_FirstTruck_Test</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51609"></span>51609</td>
+<td class="instruction">LD A,(62866)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="62496.html#62866">Object_ThirdTruckIgnition_Flags</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51612"></span>51612</td>
+<td class="instruction">AND %00000001</td>
+<td class="comment-1" rowspan="1">Keep only bit 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51614"></span>51614</td>
+<td class="instruction">JR Z,<a href="51155.html#51646">Handle_Pointer_Action_FirstTruck_Test</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51155.html#51646">Handle_Pointer_Action_FirstTruck_Test</a> if it is still locked.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51616"></span>
+<div class="comments">
+<div class="paragraph">
+Move the truck and the character down by one row on the map, and change the rooms and the exits to match.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51616"></span>51616</td>
+<td class="instruction">LD HL,58321</td>
+<td class="comment-1" rowspan="2">Increase *<a href="58321.html">CurrentMapRow</a> by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51619"></span>51619</td>
+<td class="instruction">INC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51620"></span>51620</td>
+<td class="instruction">LD A,71</td>
+<td class="comment-1" rowspan="2">Write 71 to *<a href="56961.html#57017">Map_ThirdTruck</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51622"></span>51622</td>
+<td class="instruction">LD (57017),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51625"></span>51625</td>
+<td class="instruction">LD A,83</td>
+<td class="comment-1" rowspan="2">Write 83 to *<a href="56961.html#57025">Map_LeftEntrance</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51627"></span>51627</td>
+<td class="instruction">LD (57025),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51630"></span>51630</td>
+<td class="instruction">LD A,47</td>
+<td class="comment-1" rowspan="2">Write 47 to *<a href="57297.html#57328">RoomFlags_LeftEntranceCorridor</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51632"></span>51632</td>
+<td class="instruction">LD (57328),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51635"></span>51635</td>
+<td class="instruction">LD E,4</td>
+<td class="comment-1" rowspan="1">Set the bit for this door in <span class="register">E</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51637"></span>51637</td>
+<td class="instruction">LD A,8</td>
+<td class="comment-1" rowspan="1">Set the distance to move on the map in <span class="register">A</span>, which is 8 for one row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51639"></span>51639</td>
+<td class="instruction">LD HL,57484</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="57444.html#57484">RoomLink_ThirdTruck</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51642"></span>51642</td>
+<td class="instruction">JR <a href="51155.html#51719">Handle_Pointer_Action_BlockDoor</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51155.html#51719">Handle_Pointer_Action_BlockDoor</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51644"></span>
+<div class="comments">
+<div class="paragraph">
+The first truck pedal (70) was used.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Pointer_Action_FirstTruck</td>
+<td class="address-2"><span id="51644"></span>51644</td>
+<td class="instruction">BIT 1,(HL)</td>
+<td class="comment-1" rowspan="1">Test if this door is already blocked.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51646"></span>
+<div class="comments">
+<div class="paragraph">
+All of the other objects come here too, with the zero flag reset so that they go on to the next test. A locked third truck gets here with it set, so this moves the first truck instead. See <a href="../reference/bugs.html#the_wrong_truck">The Wrong Truck</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Pointer_Action_FirstTruck_Test</td>
+<td class="address-2"><span id="51646"></span>51646</td>
+<td class="instruction">JR NZ,<a href="51155.html#51744">Handle_Pointer_Action_TestPower</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51155.html#51744">Handle_Pointer_Action_TestPower</a> if this isn't a truck which can be moved.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51648"></span>51648</td>
+<td class="instruction">LD A,(62852)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="62496.html#62852">Object_FirstTruckIgnition_Flags</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51651"></span>51651</td>
+<td class="instruction">AND %00000001</td>
+<td class="comment-1" rowspan="1">Keep only bit 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51653"></span>51653</td>
+<td class="instruction">JR Z,<a href="51155.html#51744">Handle_Pointer_Action_TestPower</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51155.html#51744">Handle_Pointer_Action_TestPower</a> if it is still locked.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51655"></span>
+<div class="comments">
+<div class="paragraph">
+Move the truck and the character to the right by one column on the map.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51655"></span>51655</td>
+<td class="instruction">LD HL,58320</td>
+<td class="comment-1" rowspan="2">Increase *<a href="58320.html">CurrentMapColumn</a> by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51658"></span>51658</td>
+<td class="instruction">INC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51659"></span>51659</td>
+<td class="instruction">LD DE,19785</td>
+<td class="comment-1" rowspan="2">Write 73 and 77 to *<a href="56961.html#57066">Map_FirstTruck</a> and *<a href="56961.html#57067">Map_MainEntrance</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51662"></span>51662</td>
+<td class="instruction">LD (57066),DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51666"></span>51666</td>
+<td class="instruction">LD A,51</td>
+<td class="comment-1" rowspan="2">Write 51 to *<a href="57297.html#57315">RoomFlags_MainEntranceCorridor</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51668"></span>51668</td>
+<td class="instruction">LD (57315),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51671"></span>51671</td>
+<td class="instruction">LD E,2</td>
+<td class="comment-1" rowspan="1">Set the bit for this door in <span class="register">E</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51673"></span>51673</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">Set the distance to move on the map in <span class="register">A</span>, which is 1 for one column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51675"></span>51675</td>
+<td class="instruction">LD HL,57472</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="57444.html#57472">RoomLink_FirstTruck</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51678"></span>51678</td>
+<td class="instruction">JR <a href="51155.html#51719">Handle_Pointer_Action_BlockDoor</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51155.html#51719">Handle_Pointer_Action_BlockDoor</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51680"></span>
+<div class="comments">
+<div class="paragraph">
+The second truck pedal (71) was used.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Pointer_Action_SecondTruck</td>
+<td class="address-2"><span id="51680"></span>51680</td>
+<td class="instruction">BIT 0,(HL)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51155.html#51744">Handle_Pointer_Action_TestPower</a> if this door is already blocked.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51682"></span>51682</td>
+<td class="instruction">JR NZ,<a href="51155.html#51744">Handle_Pointer_Action_TestPower</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51684"></span>51684</td>
+<td class="instruction">LD A,(62859)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="62496.html#62859">Object_SecondTruckIgnition_Flags</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51687"></span>51687</td>
+<td class="instruction">AND %00000001</td>
+<td class="comment-1" rowspan="1">Keep only bit 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51689"></span>51689</td>
+<td class="instruction">JR Z,<a href="51155.html#51744">Handle_Pointer_Action_TestPower</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51155.html#51744">Handle_Pointer_Action_TestPower</a> if it is still locked.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51691"></span>
+<div class="comments">
+<div class="paragraph">
+Move the truck and the character to the left by one column on the map.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51691"></span>51691</td>
+<td class="instruction">LD HL,58320</td>
+<td class="comment-1" rowspan="2">Decrease *<a href="58320.html">CurrentMapColumn</a> by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51694"></span>51694</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51695"></span>51695</td>
+<td class="instruction">LD DE,18258</td>
+<td class="comment-1" rowspan="2">Write 82 and 71 to *<a href="56961.html#57037">Map_RightEntrance</a> and *<a href="56961.html#57038">Map_SecondTruck</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51698"></span>51698</td>
+<td class="instruction">LD (57037),DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51702"></span>51702</td>
+<td class="instruction">LD A,27</td>
+<td class="comment-1" rowspan="2">Write 27 to *<a href="57297.html#57327">RoomFlags_RightEntranceCorridor</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51704"></span>51704</td>
+<td class="instruction">LD (57327),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51707"></span>51707</td>
+<td class="instruction">LD A,47</td>
+<td class="comment-1" rowspan="2">Write 47 to *<a href="57297.html#57378">RoomFlags_SecondTruck</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51709"></span>51709</td>
+<td class="instruction">LD (57378),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51712"></span>51712</td>
+<td class="instruction">LD E,1</td>
+<td class="comment-1" rowspan="1">Set the bit for this door in <span class="register">E</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51714"></span>51714</td>
+<td class="instruction">LD A,255</td>
+<td class="comment-1" rowspan="1">Set the distance to move on the map in <span class="register">A</span>, which is 255 to go back by one column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51716"></span>51716</td>
+<td class="instruction">LD HL,57478</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="57444.html#57478">RoomLink_SecondTruck</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51719"></span>
+<div class="comments">
+<div class="paragraph">
+All of the trucks finish off here.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Pointer_Action_BlockDoor</td>
+<td class="address-2"><span id="51719"></span>51719</td>
+<td class="instruction">ADD A,(HL)</td>
+<td class="comment-1" rowspan="2">Move the link for the truck to its new place on the map.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51720"></span>51720</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51721"></span>51721</td>
+<td class="instruction">LD A,(58378)</td>
+<td class="comment-1" rowspan="3">Set the bit for this door in *<a href="58378.html">BlockedDoors</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51724"></span>51724</td>
+<td class="instruction">OR E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51725"></span>51725</td>
+<td class="instruction">LD (58378),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51728"></span>51728</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the pointer to the link on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51729"></span>51729</td>
+<td class="instruction">LD HL,58187</td>
+<td class="comment-1" rowspan="2">Write <a href="58187.html">Messaging_DoorNowBlocked</a> to *<a href="58373.html">MessagePointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51732"></span>51732</td>
+<td class="instruction">LD (58373),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51735"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../../audio/move-truck.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/move-truck.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51735"></span>51735</td>
+<td class="instruction">LD A,3</td>
+<td class="comment-1" rowspan="2">Play the "move truck" sound (3) using <a href="54797.html">Play_Sound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51737"></span>51737</td>
+<td class="instruction">CALL <a href="54797.html">Play_Sound</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51740"></span>51740</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the pointer to the link from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51741"></span>51741</td>
+<td class="instruction">JP <a href="51155.html#52004">Handle_Pointer_Action_NoChange</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51155.html#52004">Handle_Pointer_Action_NoChange</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51744"></span>
+<div class="comments">
+<div class="paragraph">
+The power switch (55) turns on the power, once the fuse (23) has been put into the fuse box (5).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Pointer_Action_TestPower</td>
+<td class="address-2"><span id="51744"></span>51744</td>
+<td class="instruction">CP 55</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51155.html#51774">Handle_Pointer_Action_TestDrinks</a> if this isn't the power switch (55).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51746"></span>51746</td>
+<td class="instruction">JR NZ,<a href="51155.html#51774">Handle_Pointer_Action_TestDrinks</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51748"></span>51748</td>
+<td class="instruction">LD A,(62657)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51155.html#51999">Handle_Pointer_Action_Redraw</a> if the fuse (23) isn't inside the fuse box (5).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51751"></span>51751</td>
+<td class="instruction">CP 133</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51753"></span>51753</td>
+<td class="instruction">JP NZ,<a href="51155.html#51999">Handle_Pointer_Action_Redraw</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51756"></span>51756</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="2">Write 1 to *<a href="58370.html">PowerFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51758"></span>51758</td>
+<td class="instruction">LD (58370),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51761"></span>51761</td>
+<td class="instruction">LD A,128</td>
+<td class="comment-1" rowspan="2">Write 128 to *<a href="62496.html#62887">Object_PowerSwitch_Flags</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51763"></span>51763</td>
+<td class="instruction">LD (62887),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51766"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../../audio/press-button.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/press-button.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51766"></span>51766</td>
+<td class="instruction">LD A,9</td>
+<td class="comment-1" rowspan="2">Play the "press button" sound (9) using <a href="54797.html">Play_Sound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51768"></span>51768</td>
+<td class="instruction">CALL <a href="54797.html">Play_Sound</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51771"></span>51771</td>
+<td class="instruction">JP <a href="51155.html#51999">Handle_Pointer_Action_Redraw</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51155.html#51999">Handle_Pointer_Action_Redraw</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51774"></span>
+<div class="comments">
+<div class="paragraph">
+The bottles (64) and the drink on the restaurant table (65) raise the stamina level.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Pointer_Action_TestDrinks</td>
+<td class="address-2"><span id="51774"></span>51774</td>
+<td class="instruction">CP 64</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51155.html#51782">Handle_Pointer_Action_RaiseStamina</a> if the bottles (64) were used.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51776"></span>51776</td>
+<td class="instruction">JR Z,<a href="51155.html#51782">Handle_Pointer_Action_RaiseStamina</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51778"></span>51778</td>
+<td class="instruction">CP 65</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51155.html#51799">Handle_Pointer_Action_TestFood</a> if this isn't the drink on the restaurant table (65).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51780"></span>51780</td>
+<td class="instruction">JR NZ,<a href="51155.html#51799">Handle_Pointer_Action_TestFood</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51782"></span>
+<div class="comments">
+<div class="paragraph">
+Choose the status level to raise.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Pointer_Action_RaiseStamina</td>
+<td class="address-2"><span id="51782"></span>51782</td>
+<td class="instruction">LD DE,58331</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at *<a href="58331.html">StaminaLevel</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51785"></span>
+<div class="comments">
+<div class="paragraph">
+Raise the chosen status level by 2.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/eat-or-drink.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/eat-or-drink.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Pointer_Action_RaiseStatus</td>
+<td class="address-2"><span id="51785"></span>51785</td>
+<td class="instruction">LD A,4</td>
+<td class="comment-1" rowspan="2">Play the "eat or drink" sound (4) using <a href="54797.html">Play_Sound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51787"></span>51787</td>
+<td class="instruction">CALL <a href="54797.html">Play_Sound</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51790"></span>51790</td>
+<td class="instruction">CALL <a href="55890.html">Increase_Status_Level</a></td>
+<td class="comment-1" rowspan="2">Call <a href="55890.html">Increase_Status_Level</a> twice.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51793"></span>51793</td>
+<td class="instruction">CALL <a href="55890.html">Increase_Status_Level</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51796"></span>51796</td>
+<td class="instruction">JP <a href="51155.html#52004">Handle_Pointer_Action_NoChange</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51155.html#52004">Handle_Pointer_Action_NoChange</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51799"></span>
+<div class="comments">
+<div class="paragraph">
+The hanging meat (63) and the food on the restaurant table (66) raise the food level.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Pointer_Action_TestFood</td>
+<td class="address-2"><span id="51799"></span>51799</td>
+<td class="instruction">CP 63</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51155.html#51807">Handle_Pointer_Action_RaiseFood</a> if this is the hanging meat (63).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51801"></span>51801</td>
+<td class="instruction">JR Z,<a href="51155.html#51807">Handle_Pointer_Action_RaiseFood</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51803"></span>51803</td>
+<td class="instruction">CP 66</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51155.html#51812">Handle_Pointer_Action_TestLift</a> if this isn't the food on the restaurant table (66).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51805"></span>51805</td>
+<td class="instruction">JR NZ,<a href="51155.html#51812">Handle_Pointer_Action_TestLift</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51807"></span>
+<div class="comments">
+<div class="paragraph">
+Choose the status level to raise.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Pointer_Action_RaiseFood</td>
+<td class="address-2"><span id="51807"></span>51807</td>
+<td class="instruction">LD DE,58329</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at *<a href="58329.html">FoodLevel</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51810"></span>51810</td>
+<td class="instruction">JR <a href="51155.html#51785">Handle_Pointer_Action_RaiseStatus</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="51155.html#51785">Handle_Pointer_Action_RaiseStatus</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51812"></span>
+<div class="comments">
+<div class="paragraph">
+The next two objects (73 and 74) are the up and down buttons inside the lift.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Pointer_Action_TestLift</td>
+<td class="address-2"><span id="51812"></span>51812</td>
+<td class="instruction">CP 73</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51155.html#51829">Handle_Pointer_Action_LiftUp</a> if this is the lift up button (73).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51814"></span>51814</td>
+<td class="instruction">JR Z,<a href="51155.html#51829">Handle_Pointer_Action_LiftUp</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51816"></span>51816</td>
+<td class="instruction">CP 74</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51155.html#51879">Handle_Pointer_Action_TestCallLift</a> if this isn't the lift down button (74).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51818"></span>51818</td>
+<td class="instruction">JR NZ,<a href="51155.html#51879">Handle_Pointer_Action_TestCallLift</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51820"></span>
+<div class="comments">
+<div class="paragraph">
+The lift is going down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51820"></span>51820</td>
+<td class="instruction">LD DE,65480</td>
+<td class="comment-1" rowspan="1">Set the distance to move on the map in <span class="register">DE</span>, which goes back by 56 for one level.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51823"></span>51823</td>
+<td class="instruction">LD B,255</td>
+<td class="comment-1" rowspan="1">Set the change of level in <span class="register">B</span> to 255 (-1).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51825"></span>51825</td>
+<td class="instruction">LD C,0</td>
+<td class="comment-1" rowspan="1">Set the last level the lift can reach in <span class="register">C</span> to 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51827"></span>51827</td>
+<td class="instruction">JR <a href="51155.html#51836">Handle_Pointer_Action_MoveLift</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51155.html#51836">Handle_Pointer_Action_MoveLift</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51829"></span>
+<div class="comments">
+<div class="paragraph">
+The lift is going up.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Pointer_Action_LiftUp</td>
+<td class="address-2"><span id="51829"></span>51829</td>
+<td class="instruction">LD C,4</td>
+<td class="comment-1" rowspan="1">Set the last level the lift can reach in <span class="register">C</span> to 4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51831"></span>51831</td>
+<td class="instruction">LD DE,56</td>
+<td class="comment-1" rowspan="1">Set the distance to move on the map in <span class="register">DE</span>, which is 0056 for one level.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51834"></span>51834</td>
+<td class="instruction">LD B,1</td>
+<td class="comment-1" rowspan="1">Set the change of level in <span class="register">B</span> to 1.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51836"></span>
+<div class="comments">
+<div class="paragraph">
+Move the lift, unless it's already as far as it can go.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Pointer_Action_MoveLift</td>
+<td class="address-2"><span id="51836"></span>51836</td>
+<td class="instruction">LD A,(58301)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51155.html#52004">Handle_Pointer_Action_NoChange</a> if *<a href="58301.html">LiftLevel</a> is the last level.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51839"></span>51839</td>
+<td class="instruction">CP C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51840"></span>51840</td>
+<td class="instruction">JP Z,<a href="51155.html#52004">Handle_Pointer_Action_NoChange</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51843"></span>51843</td>
+<td class="instruction">ADD A,B</td>
+<td class="comment-1" rowspan="2">Update *<a href="58301.html">LiftLevel</a> with the new level.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51844"></span>51844</td>
+<td class="instruction">LD (58301),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51847"></span>51847</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="3">Create an offset from the level (two bytes for each) in <span class="register">HL</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51848"></span>51848</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51850"></span>51850</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51851"></span>51851</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="1">Stash the distance to move on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51852"></span>51852</td>
+<td class="instruction">LD DE,57684</td>
+<td class="comment-1" rowspan="2">Add the offset to <a href="57684.html">Table_LiftLevelMessages</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51855"></span>51855</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51856"></span>51856</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Restore the distance to move from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51857"></span>51857</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="4">Fetch the address of the name of the level.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51858"></span>51858</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51859"></span>51859</td>
+<td class="instruction">LD H,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51860"></span>51860</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51861"></span>51861</td>
+<td class="instruction">LD (58373),HL</td>
+<td class="comment-1" rowspan="1">Write it to *<a href="58373.html">MessagePointer</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51864"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../../audio/press-button.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/press-button.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51864"></span>51864</td>
+<td class="instruction">LD A,9</td>
+<td class="comment-1" rowspan="2">Play the "press button" sound (9) using <a href="54797.html">Play_Sound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51866"></span>51866</td>
+<td class="instruction">CALL <a href="54797.html">Play_Sound</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51869"></span>51869</td>
+<td class="instruction">LD HL,(58368)</td>
+<td class="comment-1" rowspan="3">Move *<a href="58368.html">LiftMapPointer</a> to the new level.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51872"></span>51872</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51873"></span>51873</td>
+<td class="instruction">LD (58368),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51876"></span>51876</td>
+<td class="instruction">JP <a href="51155.html#52004">Handle_Pointer_Action_NoChange</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51155.html#52004">Handle_Pointer_Action_NoChange</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51879"></span>
+<div class="comments">
+<div class="paragraph">
+The next objects (56-60) are the buttons which call the lift from each level.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Pointer_Action_TestCallLift</td>
+<td class="address-2"><span id="51879"></span>51879</td>
+<td class="instruction">CP 56</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51155.html#51910">Handle_Pointer_Action_TestPickUp</a> if this is before the basement lift button (56).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51881"></span>51881</td>
+<td class="instruction">JR C,<a href="51155.html#51910">Handle_Pointer_Action_TestPickUp</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51883"></span>51883</td>
+<td class="instruction">CP 61</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51155.html#51910">Handle_Pointer_Action_TestPickUp</a> if this is after the fourth level lift button (60).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51885"></span>51885</td>
+<td class="instruction">JR NC,<a href="51155.html#51910">Handle_Pointer_Action_TestPickUp</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51887"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../../audio/press-button.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/press-button.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51887"></span>51887</td>
+<td class="instruction">LD A,9</td>
+<td class="comment-1" rowspan="2">Play the "press button" sound (9) using <a href="54797.html">Play_Sound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51889"></span>51889</td>
+<td class="instruction">CALL <a href="54797.html">Play_Sound</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51892"></span>51892</td>
+<td class="instruction">LD A,(58319)</td>
+<td class="comment-1" rowspan="2">Copy the level of the character from *<a href="58319.html">CurrentMapLevel</a> to *<a href="58301.html">LiftLevel</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51895"></span>51895</td>
+<td class="instruction">LD (58301),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51898"></span>51898</td>
+<td class="instruction">LD HL,(58317)</td>
+<td class="comment-1" rowspan="4">Write the place on the map which is one row behind the character to *<a href="58368.html">LiftMapPointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51901"></span>51901</td>
+<td class="instruction">LD DE,65528</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51904"></span>51904</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51905"></span>51905</td>
+<td class="instruction">LD (58368),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51908"></span>51908</td>
+<td class="instruction">JR <a href="51155.html#52004">Handle_Pointer_Action_NoChange</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51155.html#52004">Handle_Pointer_Action_NoChange</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51910"></span>
+<div class="comments">
+<div class="paragraph">
+The object doesn't do anything special, so try to pick it up.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Pointer_Action_TestPickUp</td>
+<td class="address-2"><span id="51910"></span>51910</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51155.html#51959">Handle_Pointer_Action_TestOpen</a> if this object can't be picked up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51911"></span>51911</td>
+<td class="instruction">BIT 6,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51913"></span>51913</td>
+<td class="instruction">JR Z,<a href="51155.html#51959">Handle_Pointer_Action_TestOpen</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51915"></span>51915</td>
+<td class="instruction">LD A,(58328)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51155.html#51975">Handle_Pointer_Action_NextObject</a> if *<a href="58328.html">ItemsCarried</a> shows that the character already has 4 items.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51918"></span>51918</td>
+<td class="instruction">CP 4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51920"></span>51920</td>
+<td class="instruction">JR Z,<a href="51155.html#51975">Handle_Pointer_Action_NextObject</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51922"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="52009.html">Handle_Panel_Action</a>.
+</div>
+<div class="paragraph">
+Taking an object out of a container also uses this.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Pointer_Action_TakeObject</td>
+<td class="address-2"><span id="51922"></span>51922</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="2">Write the new number of items to *<a href="58328.html">ItemsCarried</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51923"></span>51923</td>
+<td class="instruction">LD (58328),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51926"></span>51926</td>
+<td class="instruction">LD A,216</td>
+<td class="comment-1" rowspan="1">Set the horizontal position to 216.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51928"></span>51928</td>
+<td class="instruction">LD (IX+5),240</td>
+<td class="comment-1" rowspan="1">Set the vertical position of the object to 240.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51932"></span>51932</td>
+<td class="instruction">BIT 6,(IX+1)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51155.html#51940">Handle_Pointer_Action_SetHeldColumn</a> if the object is 4 bytes wide.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51936"></span>51936</td>
+<td class="instruction">JR NZ,<a href="51155.html#51940">Handle_Pointer_Action_SetHeldColumn</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51938"></span>51938</td>
+<td class="instruction">LD A,224</td>
+<td class="comment-1" rowspan="1">Set the horizontal position to 224 instead, as the object is narrower.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51940"></span>
+<div class="comments">
+<div class="paragraph">
+Give the object to the character.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Pointer_Action_SetHeldColumn</td>
+<td class="address-2"><span id="51940"></span>51940</td>
+<td class="instruction">LD (IX+4),A</td>
+<td class="comment-1" rowspan="1">Write the horizontal position of the object.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51943"></span>51943</td>
+<td class="instruction">LD A,(58342)</td>
+<td class="comment-1" rowspan="3">Convert *<a href="58342.html">CurrentCharacter</a> into a location, and write it to the object.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51946"></span>51946</td>
+<td class="instruction">ADD A,252</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51948"></span>51948</td>
+<td class="instruction">LD (IX+0),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51951"></span>
+<div class="comments">
+<div class="paragraph">
+Show the changes on the control panel.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Pointer_Action_UpdateCharacter</td>
+<td class="address-2"><span id="51951"></span>51951</td>
+<td class="instruction">CALL <a href="56525.html">Save_Character</a></td>
+<td class="comment-1" rowspan="1">Call <a href="56525.html">Save_Character</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51954"></span>51954</td>
+<td class="instruction">CALL <a href="56532.html">Load_Character</a></td>
+<td class="comment-1" rowspan="1">Call <a href="56532.html">Load_Character</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51957"></span>51957</td>
+<td class="instruction">JR <a href="51155.html#51999">Handle_Pointer_Action_Redraw</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51155.html#51999">Handle_Pointer_Action_Redraw</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51959"></span>
+<div class="comments">
+<div class="paragraph">
+The last thing to test is if the object can be opened and closed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Pointer_Action_TestOpen</td>
+<td class="address-2"><span id="51959"></span>51959</td>
+<td class="instruction">BIT 5,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51155.html#51975">Handle_Pointer_Action_NextObject</a> if this object can't be opened.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51961"></span>51961</td>
+<td class="instruction">JR Z,<a href="51155.html#51975">Handle_Pointer_Action_NextObject</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51963"></span>51963</td>
+<td class="instruction">XOR %10000000</td>
+<td class="comment-1" rowspan="1">Flip bit 7 to open or close it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51965"></span>51965</td>
+<td class="instruction">LD (IX+6),A</td>
+<td class="comment-1" rowspan="1">Write the flags back to the object.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51968"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../../audio/open-or-close.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/open-or-close.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51968"></span>51968</td>
+<td class="instruction">LD A,10</td>
+<td class="comment-1" rowspan="2">Play the "open or close" sound (10) using <a href="54797.html">Play_Sound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51970"></span>51970</td>
+<td class="instruction">CALL <a href="54797.html">Play_Sound</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51973"></span>51973</td>
+<td class="instruction">JR <a href="51155.html#51999">Handle_Pointer_Action_Redraw</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51155.html#51999">Handle_Pointer_Action_Redraw</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51975"></span>
+<div class="comments">
+<div class="paragraph">
+Move on to the next object.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Pointer_Action_NextObject</td>
+<td class="address-2"><span id="51975"></span>51975</td>
+<td class="instruction">LD DE,7</td>
+<td class="comment-1" rowspan="2">Add 0007 to <span class="register">IX</span> to point at the next object.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51978"></span>51978</td>
+<td class="instruction">ADD IX,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51980"></span>51980</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="2">Restore the pointer position, the object number and the room from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51981"></span>51981</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51982"></span>51982</td>
+<td class="instruction">INC B</td>
+<td class="comment-1" rowspan="1">Increase the object number by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51983"></span>51983</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="3">Jump back to <a href="51155.html#51285">Handle_Pointer_Action_TestObject</a> until all 111 objects have been tested.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51984"></span>51984</td>
+<td class="instruction">CP 111</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51986"></span>51986</td>
+<td class="instruction">JP NZ,<a href="51155.html#51285">Handle_Pointer_Action_TestObject</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51989"></span>
+<div class="comments">
+<div class="paragraph">
+The pointer isn't on anything in the room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51989"></span>51989</td>
+<td class="instruction">LD A,(58367)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="52672.html">Put_Down_Object</a> if *<a href="58367.html">PutDownFlag</a> shows that the player is putting something down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51992"></span>51992</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51993"></span>51993</td>
+<td class="instruction">JP NZ,<a href="52672.html">Put_Down_Object</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51996"></span>51996</td>
+<td class="instruction">JR <a href="52009.html">Handle_Panel_Action</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="52009.html">Handle_Panel_Action</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51998"></span>
+<div class="comments">
+<div class="paragraph">
+This byte is never reached.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51998"></span>51998</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51999"></span>
+<div class="comments">
+<div class="paragraph">
+The room needs to be drawn again.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Pointer_Action_Redraw</td>
+<td class="address-2"><span id="51999"></span>51999</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="2">Restore the pointer position, the object number and the room from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52000"></span>52000</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52001"></span>52001</td>
+<td class="instruction">LD C,128</td>
+<td class="comment-1" rowspan="2">Return with 128 in <span class="register">C</span>, to draw the room again.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52003"></span>52003</td>
+<td class="instruction">RET</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52004"></span>
+<div class="comments">
+<div class="paragraph">
+The room looks the same as it did before.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Pointer_Action_NoChange</td>
+<td class="address-2"><span id="52004"></span>52004</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="2">Restore the pointer position, the object number and the room from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52005"></span>52005</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52006"></span>52006</td>
+<td class="instruction">LD C,129</td>
+<td class="comment-1" rowspan="2">Return with 129 in <span class="register">C</span>, as nothing on the screen has changed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52008"></span>52008</td>
+<td class="instruction">RET</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="51144.html">51144</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#51155">Map</a></td>
+<td class="next">
+Next: <a href="52009.html">52009</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../../asm/C7D3.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

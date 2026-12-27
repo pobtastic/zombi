@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Data at E4A0</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Data at E4A0. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Data at E4A0" />
+<meta property="og:description" content="Zombi: Data at E4A0. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/E4A0.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/E4A0.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Data at E4A0",
+"name": "Zombi: Data at E4A0",
+"description": "Zombi: Data at E4A0. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/E4A0.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at E4A0"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/E4A0.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E418.html">E418</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#e4a0">Map</a></td>
+<td class="next">
+Next: <a href="E520.html">E520</a>
+</td>
+</tr>
+</table>
+<div class="description">E4A0: Graphics: Cross</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Shown instead of the portrait of a character who has died. All of the bits are flipped when this is drawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Cross</td>
+<td class="address-1"><span id="e4a0"></span>E4A0</td>
+<td class="instruction">DEFB $FF,$FF,$FF,$FF</td>
+<td class="comment-1" rowspan="32"><img alt="cross" src="../images/udgs/cross.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4a4"></span>E4A4</td>
+<td class="instruction">DEFB $80,$00,$00,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4a8"></span>E4A8</td>
+<td class="instruction">DEFB $80,$00,$00,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4ac"></span>E4AC</td>
+<td class="instruction">DEFB $80,$03,$F0,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4b0"></span>E4B0</td>
+<td class="instruction">DEFB $80,$03,$F0,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4b4"></span>E4B4</td>
+<td class="instruction">DEFB $80,$03,$30,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4b8"></span>E4B8</td>
+<td class="instruction">DEFB $80,$03,$30,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4bc"></span>E4BC</td>
+<td class="instruction">DEFB $80,$03,$30,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4c0"></span>E4C0</td>
+<td class="instruction">DEFB $80,$03,$30,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4c4"></span>E4C4</td>
+<td class="instruction">DEFB $80,$03,$30,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4c8"></span>E4C8</td>
+<td class="instruction">DEFB $81,$FF,$3F,$E1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4cc"></span>E4CC</td>
+<td class="instruction">DEFB $81,$FF,$3F,$E1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4d0"></span>E4D0</td>
+<td class="instruction">DEFB $81,$80,$00,$61</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4d4"></span>E4D4</td>
+<td class="instruction">DEFB $81,$80,$00,$61</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4d8"></span>E4D8</td>
+<td class="instruction">DEFB $81,$FF,$3F,$E1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4dc"></span>E4DC</td>
+<td class="instruction">DEFB $81,$FF,$3F,$E1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4e0"></span>E4E0</td>
+<td class="instruction">DEFB $80,$03,$30,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4e4"></span>E4E4</td>
+<td class="instruction">DEFB $80,$03,$30,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4e8"></span>E4E8</td>
+<td class="instruction">DEFB $80,$03,$30,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4ec"></span>E4EC</td>
+<td class="instruction">DEFB $80,$03,$30,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4f0"></span>E4F0</td>
+<td class="instruction">DEFB $80,$03,$30,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4f4"></span>E4F4</td>
+<td class="instruction">DEFB $80,$03,$30,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4f8"></span>E4F8</td>
+<td class="instruction">DEFB $80,$03,$30,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4fc"></span>E4FC</td>
+<td class="instruction">DEFB $80,$03,$30,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e500"></span>E500</td>
+<td class="instruction">DEFB $80,$03,$30,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e504"></span>E504</td>
+<td class="instruction">DEFB $80,$03,$30,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e508"></span>E508</td>
+<td class="instruction">DEFB $80,$03,$30,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e50c"></span>E50C</td>
+<td class="instruction">DEFB $80,$03,$30,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e510"></span>E510</td>
+<td class="instruction">DEFB $80,$03,$F0,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e514"></span>E514</td>
+<td class="instruction">DEFB $80,$03,$F0,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e518"></span>E518</td>
+<td class="instruction">DEFB $80,$03,$F0,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e51c"></span>E51C</td>
+<td class="instruction">DEFB $FF,$FF,$FF,$FF</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E418.html">E418</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#e4a0">Map</a></td>
+<td class="next">
+Next: <a href="E520.html">E520</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../dec/asm/58528.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

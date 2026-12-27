@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Routine at 55794</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Routine at 55794. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Routine at 55794" />
+<meta property="og:description" content="Zombi: Routine at 55794. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/55794.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/55794.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Routine at 55794",
+"name": "Zombi: Routine at 55794",
+"description": "Zombi: Routine at 55794. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/55794.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 55794"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/55794.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55788.html">55788</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55794">Map</a></td>
+<td class="next">
+Next: <a href="55884.html">55884</a>
+</td>
+</tr>
+</table>
+<div class="description">55794: Display Status Bars</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="50822.html">Run_Game</a>.
+</div>
+<div class="paragraph">
+Draws each of the three status bars, but only if its value has changed since the last time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Display_Status_Bars</td>
+<td class="address-2"><span id="55794"></span>55794</td>
+<td class="instruction">LD DE,58329</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at *<a href="58329.html">FoodLevel</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55797"></span>55797</td>
+<td class="instruction">LD HL,57493</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at *<a href="57493.html">DisplayedStatusLevels</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55800"></span>55800</td>
+<td class="instruction">LD IX,55788</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="55788.html">Table_StatusBarAddresses</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55804"></span>55804</td>
+<td class="instruction">LD B,3</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the 3 status bars.</td>
+</tr>
+<tr>
+<td class="asm-label">Display_Status_Bars_Loop</td>
+<td class="address-2"><span id="55806"></span>55806</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="55794.html#55875">Display_Status_Bars_Next</a> if the status level hasn't changed since it was last drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55807"></span>55807</td>
+<td class="instruction">CP (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55808"></span>55808</td>
+<td class="instruction">JR Z,<a href="55794.html#55875">Display_Status_Bars_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55810"></span>55810</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="3">Stash the counter and both pointers on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55811"></span>55811</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55812"></span>55812</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55813"></span>55813</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store the new status level, so that it isn't drawn again next time.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55814"></span>
+<div class="comments">
+<div class="paragraph">
+Remove the pointer first, in case it is over the status bar.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55814"></span>55814</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Stash the status level on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55815"></span>55815</td>
+<td class="instruction">DI</td>
+<td class="comment-1" rowspan="1">Disable interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55816"></span>55816</td>
+<td class="instruction">CALL <a href="56394.html">Restore_Pointer_Background</a></td>
+<td class="comment-1" rowspan="1">Call <a href="56394.html">Restore_Pointer_Background</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55819"></span>55819</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the status level from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55820"></span>55820</td>
+<td class="instruction">LD L,(IX+0)</td>
+<td class="comment-1" rowspan="2">Fetch the screen position of the status bar.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55823"></span>55823</td>
+<td class="instruction">LD H,(IX+1)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55826"></span>55826</td>
+<td class="instruction">LD C,4</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">C</span> for the 4 rows of the status bar.</td>
+</tr>
+<tr>
+<td class="asm-label">Display_Status_Bars_Row</td>
+<td class="address-2"><span id="55828"></span>55828</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Stash the status level on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55829"></span>55829</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="2">Stash the screen position on the stack twice.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55830"></span>55830</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55831"></span>55831</td>
+<td class="instruction">LD B,7</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the 7 bytes in each row.</td>
+</tr>
+<tr>
+<td class="asm-label">Display_Status_Bars_ClearByte_Loop</td>
+<td class="address-2"><span id="55833"></span>55833</td>
+<td class="instruction">LD (HL),0</td>
+<td class="comment-1" rowspan="1">Clear one byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55835"></span>55835</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move right by one byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55836"></span>55836</td>
+<td class="instruction">DJNZ <a href="55794.html#55833">Display_Status_Bars_ClearByte_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the byte counter by one and loop back to <a href="55794.html#55833">Display_Status_Bars_ClearByte_Loop</a> until the row is clear.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55838"></span>55838</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the screen position from the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55839"></span>
+<div class="comments">
+<div class="paragraph">
+Draw as many whole bytes as possible.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Display_Status_Bars_WholeByte_Loop</td>
+<td class="address-2"><span id="55839"></span>55839</td>
+<td class="instruction">CP 8</td>
+<td class="comment-1" rowspan="2">Jump to <a href="55794.html#55850">Display_Status_Bars_TestPart</a> if there are less than 8 pixels left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55841"></span>55841</td>
+<td class="instruction">JR C,<a href="55794.html#55850">Display_Status_Bars_TestPart</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55843"></span>55843</td>
+<td class="instruction">SUB 8</td>
+<td class="comment-1" rowspan="1">Subtract 8 from the pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55845"></span>55845</td>
+<td class="instruction">LD (HL),255</td>
+<td class="comment-1" rowspan="1">Fill the whole byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55847"></span>55847</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move right by one byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55848"></span>55848</td>
+<td class="instruction">JR <a href="55794.html#55839">Display_Status_Bars_WholeByte_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="55794.html#55839">Display_Status_Bars_WholeByte_Loop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55850"></span>
+<div class="comments">
+<div class="paragraph">
+Draw whatever is left over.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Display_Status_Bars_TestPart</td>
+<td class="address-2"><span id="55850"></span>55850</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="55794.html#55860">Display_Status_Bars_NextRow</a> if there is nothing left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55851"></span>55851</td>
+<td class="instruction">JR Z,<a href="55794.html#55860">Display_Status_Bars_NextRow</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55853"></span>55853</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the pixels which are left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55854"></span>55854</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">Start with an empty byte.</td>
+</tr>
+<tr>
+<td class="asm-label">Display_Status_Bars_Pixel_Loop</td>
+<td class="address-2"><span id="55855"></span>55855</td>
+<td class="instruction">SCF</td>
+<td class="comment-1" rowspan="2">Add one more pixel from the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55856"></span>55856</td>
+<td class="instruction">RRA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55857"></span>55857</td>
+<td class="instruction">DJNZ <a href="55794.html#55855">Display_Status_Bars_Pixel_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the pixel counter by one and loop back to <a href="55794.html#55855">Display_Status_Bars_Pixel_Loop</a> until they have all been added.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55859"></span>55859</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Write the byte to the screen.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55860"></span>
+<div class="comments">
+<div class="paragraph">
+Carry on with the next row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Display_Status_Bars_NextRow</td>
+<td class="address-2"><span id="55860"></span>55860</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the screen position from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55861"></span>55861</td>
+<td class="instruction">CALL <a href="55334.html">Step_Screen_Row_Down</a></td>
+<td class="comment-1" rowspan="1">Call <a href="55334.html">Step_Screen_Row_Down</a> to move down one row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55864"></span>55864</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the status level from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55865"></span>55865</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55866"></span>55866</td>
+<td class="instruction">JR NZ,<a href="55794.html#55828">Display_Status_Bars_Row</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="55794.html#55828">Display_Status_Bars_Row</a> until the status bar is drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55868"></span>55868</td>
+<td class="instruction">CALL <a href="55662.html">Draw_Pointer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="55662.html">Draw_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55871"></span>55871</td>
+<td class="instruction">EI</td>
+<td class="comment-1" rowspan="1">Enable interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55872"></span>55872</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="3">Restore both pointers and the counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55873"></span>55873</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55874"></span>55874</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55875"></span>
+<div class="comments">
+<div class="paragraph">
+Move on to the next status bar.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Display_Status_Bars_Next</td>
+<td class="address-2"><span id="55875"></span>55875</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Move both pointers on to the next status level.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55876"></span>55876</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55877"></span>55877</td>
+<td class="instruction">INC IX</td>
+<td class="comment-1" rowspan="2">Move on to the next screen position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55879"></span>55879</td>
+<td class="instruction">INC IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55881"></span>55881</td>
+<td class="instruction">DJNZ <a href="55794.html#55806">Display_Status_Bars_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="55794.html#55806">Display_Status_Bars_Loop</a> until all three have been tested.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55883"></span>55883</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55788.html">55788</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55794">Map</a></td>
+<td class="next">
+Next: <a href="55884.html">55884</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../../asm/D9F2.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

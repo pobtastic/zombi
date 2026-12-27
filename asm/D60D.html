@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Routine at D60D</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Routine at D60D. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Routine at D60D" />
+<meta property="og:description" content="Zombi: Routine at D60D. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/D60D.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/D60D.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Routine at D60D",
+"name": "Zombi: Routine at D60D",
+"description": "Zombi: Routine at D60D. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/D60D.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at D60D"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/D60D.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D5E1.html">D5E1</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d60d">Map</a></td>
+<td class="next">
+Next: <a href="D639.html">D639</a>
+</td>
+</tr>
+</table>
+<div class="description">D60D: Play Sound</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="C686.html">Run_Game</a>, <a href="C7D3.html">Handle_Pointer_Action</a>, <a href="CB29.html">Handle_Panel_Action</a>, <a href="CDC0.html">Put_Down_Object</a>, <a href="CE96.html">Find_Held_Object_Position</a>, <a href="CEA9.html">Find_Container_Object_Position</a> and <a href="DBE6.html">Update_Zombie_Attack</a>.
+</div>
+<div class="paragraph">
+Plays one of the sounds from <a href="D5E1.html">Table_SoundEffects</a>.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Sound number</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Sound</td>
+<td class="address-2"><span id="d60d"></span>D60D</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="3">Stash <span class="register">BC</span>, <span class="register">DE</span> and <span class="register">HL</span> on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d60e"></span>D60E</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d60f"></span>D60F</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d610"></span>D610</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="2">Create an offset from the sound number (four bytes for each).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d611"></span>D611</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d612"></span>D612</td>
+<td class="instruction">LD HL,$D5E1</td>
+<td class="comment-1" rowspan="2">Add it to <a href="D5E1.html">Table_SoundEffects</a> using <a href="D959.html">Add_Offset</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d615"></span>D615</td>
+<td class="instruction">CALL <a href="D959.html">Add_Offset</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d618"></span>D618</td>
+<td class="instruction">LD D,(HL)</td>
+<td class="comment-1" rowspan="2">Fetch the number of steps into <span class="register">D</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d619"></span>D619</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d61a"></span>D61A</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="2">Fetch the change in pitch into <span class="register">E</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d61b"></span>D61B</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d61c"></span>D61C</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="2">Fetch the length of each step into <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d61d"></span>D61D</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d61e"></span>D61E</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="1">Fetch the starting pitch into <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d61f"></span>D61F</td>
+<td class="instruction">LD L,B</td>
+<td class="comment-1" rowspan="2">Copy the pitch into <span class="register">L</span> and the length into <span class="register">H</span>, so that they can be reused for each step.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d620"></span>D620</td>
+<td class="instruction">LD H,C</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Sound_Step</td>
+<td class="address-2"><span id="d621"></span>D621</td>
+<td class="instruction">LD C,H</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">C</span> for the length of the step.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d622"></span>D622</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">Start with the border as BLACK and the speaker off.</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Sound_Pulse</td>
+<td class="address-2"><span id="d623"></span>D623</td>
+<td class="instruction">XOR %00010000</td>
+<td class="comment-1" rowspan="1">Flip the speaker bit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d625"></span>D625</td>
+<td class="instruction">OUT ($FE),A</td>
+<td class="comment-1" rowspan="1">Send this to the speaker.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d627"></span>D627</td>
+<td class="instruction">LD B,L</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> from the pitch.</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Sound_Delay_Loop</td>
+<td class="address-2"><span id="d628"></span>D628</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="2">Waste some time.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d629"></span>D629</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d62a"></span>D62A</td>
+<td class="instruction">DJNZ <a href="D60D.html#d628">Play_Sound_Delay_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the pitch counter by one and loop back to <a href="D60D.html#d628">Play_Sound_Delay_Loop</a> until it reaches zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d62c"></span>D62C</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="1">Decrease the length counter by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d62d"></span>D62D</td>
+<td class="instruction">JR NZ,<a href="D60D.html#d623">Play_Sound_Pulse</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="D60D.html#d623">Play_Sound_Pulse</a> until the step is finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d62f"></span>D62F</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="3">Add the change in pitch, ready for the next step.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d630"></span>D630</td>
+<td class="instruction">ADD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d631"></span>D631</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d632"></span>D632</td>
+<td class="instruction">DEC D</td>
+<td class="comment-1" rowspan="1">Decrease the steps counter by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d633"></span>D633</td>
+<td class="instruction">JR NZ,<a href="D60D.html#d621">Play_Sound_Step</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="D60D.html#d621">Play_Sound_Step</a> until the sound is finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d635"></span>D635</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="3">Restore <span class="register">HL</span>, <span class="register">DE</span> and <span class="register">BC</span> from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d636"></span>D636</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d637"></span>D637</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d638"></span>D638</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D5E1.html">D5E1</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d60d">Map</a></td>
+<td class="next">
+Next: <a href="D639.html">D639</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../dec/asm/54797.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

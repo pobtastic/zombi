@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Data at E064</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Data at E064. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Data at E064" />
+<meta property="og:description" content="Zombi: Data at E064. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/E064.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/E064.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Data at E064",
+"name": "Zombi: Data at E064",
+"description": "Zombi: Data at E064. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/E064.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at E064"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/E064.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E024.html">E024</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#e064">Map</a></td>
+<td class="next">
+Next: <a href="E095.html">E095</a>
+</td>
+</tr>
+</table>
+<div class="description">E064: Room Links</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Links between rooms which are not next to each other on the map. Each entry is the direction, the room number, a pointer to the flags of the object which has to be open, and a pointer to the new room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e064"></span>
+<div class="comments">
+<div class="paragraph">
+From the first truck (room 4D) to the first truck cab (room 4B), using the first truck door (00).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_RoomLinks</td>
+<td class="address-1"><span id="e064"></span>E064</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1">Direction: up or forwards.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e065"></span>E065</td>
+<td class="instruction">DEFB $4D</td>
+<td class="comment-1" rowspan="1">Room 4D.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e066"></span>E066</td>
+<td class="instruction">DEFW <a href="F420.html#f426">Object_FirstTruckDoor_Flags</a></td>
+<td class="comment-1" rowspan="1">Flags: <a href="F420.html#f426">Object_FirstTruckDoor_Flags</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e068"></span>E068</td>
+<td class="instruction">DEFW <a href="D501.html">Table_LinkedRooms</a></td>
+<td class="comment-1" rowspan="1">New room: <a href="D501.html">Table_LinkedRooms</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e06a"></span>
+<div class="comments">
+<div class="paragraph">
+From the second truck (room 52) to the second truck cab (room 50), using the second truck door (44).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e06a"></span>E06A</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1">Direction: up or forwards.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e06b"></span>E06B</td>
+<td class="instruction">DEFB $52</td>
+<td class="comment-1" rowspan="1">Room 52.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e06c"></span>E06C</td>
+<td class="instruction">DEFW <a href="F420.html#f602">Object_SecondTruckDoor_Flags</a></td>
+<td class="comment-1" rowspan="1">Flags: <a href="F420.html#f602">Object_SecondTruckDoor_Flags</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e06e"></span>E06E</td>
+<td class="instruction">DEFW <a href="D501.html#d502">LinkedRoom_SecondTruckCab</a></td>
+<td class="comment-1" rowspan="1">New room: <a href="D501.html#d502">LinkedRoom_SecondTruckCab</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e070"></span>
+<div class="comments">
+<div class="paragraph">
+From the third truck (room 53) to the third truck cab (room 51), using the third truck door (45).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e070"></span>E070</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1">Direction: up or forwards.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e071"></span>E071</td>
+<td class="instruction">DEFB $53</td>
+<td class="comment-1" rowspan="1">Room 53.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e072"></span>E072</td>
+<td class="instruction">DEFW <a href="F420.html#f609">Object_ThirdTruckDoor_Flags</a></td>
+<td class="comment-1" rowspan="1">Flags: <a href="F420.html#f609">Object_ThirdTruckDoor_Flags</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e074"></span>E074</td>
+<td class="instruction">DEFW <a href="D501.html#d503">LinkedRoom_ThirdTruckCab</a></td>
+<td class="comment-1" rowspan="1">New room: <a href="D501.html#d503">LinkedRoom_ThirdTruckCab</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e076"></span>
+<div class="comments">
+<div class="paragraph">
+From the roof (room 3E) to the helicopter cockpit (room 4C), using the helicopter door (01).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e076"></span>E076</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1">Direction: up or forwards.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e077"></span>E077</td>
+<td class="instruction">DEFB $3E</td>
+<td class="comment-1" rowspan="1">Room 3E.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e078"></span>E078</td>
+<td class="instruction">DEFW <a href="F420.html#f42d">Object_HelicopterDoor_Flags</a></td>
+<td class="comment-1" rowspan="1">Flags: <a href="F420.html#f42d">Object_HelicopterDoor_Flags</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e07a"></span>E07A</td>
+<td class="instruction">DEFW <a href="D501.html#d504">LinkedRoom_HelicopterCockpit</a></td>
+<td class="comment-1" rowspan="1">New room: <a href="D501.html#d504">LinkedRoom_HelicopterCockpit</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e07c"></span>
+<div class="comments">
+<div class="paragraph">
+From the first truck cab (room 4B) to the first truck (room 4D), using the first truck door (00).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e07c"></span>E07C</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">Direction: right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e07d"></span>E07D</td>
+<td class="instruction">DEFB $4B</td>
+<td class="comment-1" rowspan="1">Room 4B.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e07e"></span>E07E</td>
+<td class="instruction">DEFW <a href="F420.html#f426">Object_FirstTruckDoor_Flags</a></td>
+<td class="comment-1" rowspan="1">Flags: <a href="F420.html#f426">Object_FirstTruckDoor_Flags</a>.</td>
+</tr>
+<tr>
+<td class="asm-label">RoomLink_FirstTruck</td>
+<td class="address-1"><span id="e080"></span>E080</td>
+<td class="instruction">DEFW <a href="DE81.html#deea">Map_FirstTruck</a></td>
+<td class="comment-1" rowspan="1">New room: <a href="DE81.html#deea">Map_FirstTruck</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e082"></span>
+<div class="comments">
+<div class="paragraph">
+From the second truck cab (room 50) to the second truck (room 52), using the second truck door (44).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e082"></span>E082</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">Direction: right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e083"></span>E083</td>
+<td class="instruction">DEFB $50</td>
+<td class="comment-1" rowspan="1">Room 50.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e084"></span>E084</td>
+<td class="instruction">DEFW <a href="F420.html#f602">Object_SecondTruckDoor_Flags</a></td>
+<td class="comment-1" rowspan="1">Flags: <a href="F420.html#f602">Object_SecondTruckDoor_Flags</a>.</td>
+</tr>
+<tr>
+<td class="asm-label">RoomLink_SecondTruck</td>
+<td class="address-1"><span id="e086"></span>E086</td>
+<td class="instruction">DEFW <a href="DE81.html#dece">Map_SecondTruck</a></td>
+<td class="comment-1" rowspan="1">New room: <a href="DE81.html#dece">Map_SecondTruck</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e088"></span>
+<div class="comments">
+<div class="paragraph">
+From the third truck cab (room 51) to the third truck (room 53), using the third truck door (45).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e088"></span>E088</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">Direction: right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e089"></span>E089</td>
+<td class="instruction">DEFB $51</td>
+<td class="comment-1" rowspan="1">Room 51.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e08a"></span>E08A</td>
+<td class="instruction">DEFW <a href="F420.html#f609">Object_ThirdTruckDoor_Flags</a></td>
+<td class="comment-1" rowspan="1">Flags: <a href="F420.html#f609">Object_ThirdTruckDoor_Flags</a>.</td>
+</tr>
+<tr>
+<td class="asm-label">RoomLink_ThirdTruck</td>
+<td class="address-1"><span id="e08c"></span>E08C</td>
+<td class="instruction">DEFW <a href="DE81.html#deb9">Map_ThirdTruck</a></td>
+<td class="comment-1" rowspan="1">New room: <a href="DE81.html#deb9">Map_ThirdTruck</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e08e"></span>
+<div class="comments">
+<div class="paragraph">
+From the helicopter cockpit (room 4C) to the roof (room 3E), using the helicopter door (01).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e08e"></span>E08E</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">Direction: right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e08f"></span>E08F</td>
+<td class="instruction">DEFB $4C</td>
+<td class="comment-1" rowspan="1">Room 4C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e090"></span>E090</td>
+<td class="instruction">DEFW <a href="F420.html#f42d">Object_HelicopterDoor_Flags</a></td>
+<td class="comment-1" rowspan="1">Flags: <a href="F420.html#f42d">Object_HelicopterDoor_Flags</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e092"></span>E092</td>
+<td class="instruction">DEFW <a href="DE81.html#dfbd">Map_Roof</a></td>
+<td class="comment-1" rowspan="1">New room: <a href="DE81.html#dfbd">Map_Roof</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e094"></span>E094</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E024.html">E024</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#e064">Map</a></td>
+<td class="next">
+Next: <a href="E095.html">E095</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../dec/asm/57444.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Routine at 56794</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Routine at 56794. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Routine at 56794" />
+<meta property="og:description" content="Zombi: Routine at 56794. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/56794.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/56794.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Routine at 56794",
+"name": "Zombi: Routine at 56794",
+"description": "Zombi: Routine at 56794. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/56794.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 56794"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/56794.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56783.html">56783</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56794">Map</a></td>
+<td class="next">
+Next: <a href="56818.html">56818</a>
+</td>
+</tr>
+</table>
+<div class="description">56794: Clear Held Object</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="56532.html">Load_Character</a>.
+</div>
+<div class="paragraph">
+Clears the part of the control panel where the held object is shown.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Clear_Held_Object</td>
+<td class="address-2"><span id="56794"></span>56794</td>
+<td class="instruction">LD HL,16988</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at 16988 (screen buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56797"></span>56797</td>
+<td class="instruction">LD B,29</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the 29 rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56799"></span>56799</td>
+<td class="instruction">LD E,0</td>
+<td class="comment-1" rowspan="1">Set <span class="register">E</span> to 0 for the middle of each row.</td>
+</tr>
+<tr>
+<td class="asm-label">Clear_Held_Object_Loop</td>
+<td class="address-2"><span id="56801"></span>56801</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the screen position on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56802"></span>56802</td>
+<td class="instruction">LD (HL),64</td>
+<td class="comment-1" rowspan="1">Draw the left edge of the box.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56804"></span>56804</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="4">Clear the two bytes in the middle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56805"></span>56805</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56806"></span>56806</td>
+<td class="instruction">INC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56807"></span>56807</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56808"></span>56808</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="2">Draw the right edge of the box.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56809"></span>56809</td>
+<td class="instruction">LD (HL),2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56811"></span>56811</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the screen position from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56812"></span>56812</td>
+<td class="instruction">CALL <a href="55334.html">Step_Screen_Row_Down</a></td>
+<td class="comment-1" rowspan="1">Call <a href="55334.html">Step_Screen_Row_Down</a> to move down one row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56815"></span>56815</td>
+<td class="instruction">DJNZ <a href="56794.html#56801">Clear_Held_Object_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one and loop back to <a href="56794.html#56801">Clear_Held_Object_Loop</a> until the box is clear.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56817"></span>56817</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56783.html">56783</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56794">Map</a></td>
+<td class="next">
+Next: <a href="56818.html">56818</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../../asm/DDDA.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Game Status Buffer</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Game Status Buffer. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Game Status Buffer" />
+<meta property="og:description" content="Zombi: Game Status Buffer. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/buffers/gbuffer.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/buffers/gbuffer.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Game Status Buffer",
+"name": "Zombi: Game Status Buffer",
+"description": "Zombi: Game Status Buffer. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/buffers/gbuffer.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Game Status Buffer"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/buffers/gbuffer.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="GameStatusBuffer">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Game Status Buffer</td>
+</tr>
+</table>
+<div class="map-intro"></div>
+<table class="map">
+<tr>
+<th>Address</th>
+<th class="map-length">Length</th>
+<th>Description</th>
+</tr>
+<tr>
+<td class="map-g"><span id="5b00"></span><a href="../asm/5B00.html">5B00</a></td>
+<td class="map-length">512</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/5B00.html">Portraits Buffer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The portraits of the four characters, copied (and inverted) from the screen by <a href="../asm/C649.html">Initialise_Game</a>. Each one is 04 bytes wide and 20 rows high.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="5d00"></span><a href="../asm/5D00.html">5D00</a></td>
+<td class="map-length">444</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/5D00.html">Objects Backup</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+A copy of the location, co-ordinates and flags of every object in <a href="../asm/F420.html">Objects</a>, made by <a href="../asm/C649.html">Initialise_Game</a>. <a href="../asm/D110.html">Reset_Game</a> puts them back for each new game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e095"></span><a href="../asm/E095.html">E095</a></td>
+<td class="map-length">3</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E095.html">Displayed Status Levels</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The three status levels as they were last drawn by <a href="../asm/D9F2.html">Display_Status_Bars</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e098"></span><a href="../asm/E098.html">E098</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E098.html">Dead Room</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The room which characters are sent to when they step out of the building. It is also used when the game is won.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e384"></span><a href="../asm/E384.html">E384</a></td>
+<td class="map-length">48</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E384.html">Pointer Background</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+What is underneath the pointer, saved by <a href="../asm/D940.html">Save_Pointer_Background</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3bc"></span><a href="../asm/E3BC.html">E3BC</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3BC.html">Line Pattern</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Which pixels of a line are drawn. It is rotated for each pixel.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3bd"></span><a href="../asm/E3BD.html">E3BD</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3BD.html">Lift Level</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The level which the lift is on.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3be"></span><a href="../asm/E3BE.html">E3BE</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3BE.html">Fourth Level Access</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set to 04 once a character has left the lift while holding the lift keys (1D). Until then, nobody can leave the lift on the fourth level.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3bf"></span><a href="../asm/E3BF.html">E3BF</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3BF.html">Clock Interrupts</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Counts the interrupts in part of a second.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3c0"></span><a href="../asm/E3C0.html">E3C0</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3C0.html">Clock Ticks</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Counts down to the next minute.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3c1"></span><a href="../asm/E3C1.html">E3C1</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3C1.html">Clock Minutes</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The minutes, in Binary Coded Decimal (BCD).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3c2"></span><a href="../asm/E3C2.html">E3C2</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3C2.html">Clock Hours</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The hours, in Binary Coded Decimal (BCD). The game is lost at 10.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3c3"></span><a href="../asm/E3C3.html">E3C3</a></td>
+<td class="map-length">10</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3C3.html">Current Character Name</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The start of the current character data, which is copied from <a href="../asm/E418.html">CharacterRecords</a> by <a href="../asm/DCD4.html">Load_Character</a>. All of the variables up to <a href="../asm/E3E4.html">EquippedObject</a> are part of it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3cd"></span><a href="../asm/E3CD.html">E3CD</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3CD.html">Current Map Pointer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Points to the room in <a href="../asm/DE81.html">BuildingMap</a> which the character is in.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3cf"></span><a href="../asm/E3CF.html">E3CF</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3CF.html">Current Map Level</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The level which the character is on.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3d0"></span><a href="../asm/E3D0.html">E3D0</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3D0.html">Current Map Column</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The column on the map which the character is in.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3d1"></span><a href="../asm/E3D1.html">E3D1</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3D1.html">Current Map Row</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The row on the map which the character is in.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3d2"></span><a href="../asm/E3D2.html">E3D2</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3D2.html">Current Room</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The number of the room which the character is in.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3d3"></span><a href="../asm/E3D3.html">E3D3</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3D3.html">Current Room Attribute</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The colours for the room. This is 00 if the room is dark.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3d4"></span><a href="../asm/E3D4.html">E3D4</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3D4.html">Held Object Pointer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Points to the object in <a href="../asm/F420.html">Objects</a> which is shown as being held.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3d6"></span><a href="../asm/E3D6.html">E3D6</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3D6.html">Held Object</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The number of the object which is shown as being held.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3d8"></span><a href="../asm/E3D8.html">E3D8</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3D8.html">Items Carried</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How many items the character is carrying. The most is 04.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3d9"></span><a href="../asm/E3D9.html">E3D9</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3D9.html">Food Level</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The first status bar, which is marked "F". Zombie attacks lower this, and eating raises it. The character dies when it reaches 00.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3da"></span><a href="../asm/E3DA.html">E3DA</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3DA.html">Health Level</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The second status bar, which is marked "H". Zombie attacks and electric shocks lower this, and the first aid kit raises it. The character is dead when it reaches 00.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3db"></span><a href="../asm/E3DB.html">E3DB</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3DB.html">Stamina Level</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The third status bar, which is marked "S". This only goes down over time while *<a href="../asm/E3DA.html">HealthLevel</a> is less than 1E, and drinking raises it. The character dies when it reaches 00.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3dc"></span><a href="../asm/E3DC.html">E3DC</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3DC.html">Container Object Pointer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Points to the object in <a href="../asm/F420.html">Objects</a> which is shown in the container.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3de"></span><a href="../asm/E3DE.html">E3DE</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3DE.html">Container Object</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The number of the object which is shown in the container.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3df"></span><a href="../asm/E3DF.html">E3DF</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3DF.html">Pointer Graphic</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Points to the graphic for the pointer.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3e1"></span><a href="../asm/E3E1.html">E3E1</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3E1.html">Zombie Strength</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The strength which the zombie has left, or 00 if there isn't one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3e2"></span><a href="../asm/E3E2.html">E3E2</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3E2.html">Zombie Attack Timer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Counts down to the next attack.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3e3"></span><a href="../asm/E3E3.html">E3E3</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3E3.html">Encounter Delay</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Counts down to when a zombie can next appear.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3e4"></span><a href="../asm/E3E4.html">E3E4</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3E4.html">Equipped Object</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The number of the object which the character is using.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3e5"></span><a href="../asm/E3E5.html">E3E5</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3E5.html">Panel Update Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set when only the held objects need to be drawn by <a href="../asm/DCD4.html">Load_Character</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3e6"></span><a href="../asm/E3E6.html">E3E6</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3E6.html">Current Character</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The number of the current character (00-03).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3e7"></span><a href="../asm/E3E7.html">E3E7</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3E7.html">Fire Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set when fire is pressed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3e8"></span><a href="../asm/E3E8.html">E3E8</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3E8.html">Control Method</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The number of the current control method (00-03).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3eb"></span><a href="../asm/E3EB.html">E3EB</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3EB.html">Pointer Horizontal Position</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Where the pointer is across the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3ec"></span><a href="../asm/E3EC.html">E3EC</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3EC.html">Pointer Vertical Position</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Where the pointer is down the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3ed"></span><a href="../asm/E3ED.html">E3ED</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3ED.html">Pointer Screen Address</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Where the pointer is drawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3ef"></span><a href="../asm/E3EF.html">E3EF</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3EF.html">Previous Pointer Screen Address</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Where the pointer was last drawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3f1"></span><a href="../asm/E3F1.html">E3F1</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3F1.html">Line Horizontal Direction</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set when the line is being drawn to the left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3f2"></span><a href="../asm/E3F2.html">E3F2</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3F2.html">Line Vertical Direction</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set when the line is being drawn upwards.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3f3"></span><a href="../asm/E3F3.html">E3F3</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3F3.html">Line Pixel Mask</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The bit for the current pixel of the line.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3f4"></span><a href="../asm/E3F4.html">E3F4</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3F4.html">Line Width</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How far the line goes across.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3f5"></span><a href="../asm/E3F5.html">E3F5</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3F5.html">Line Height</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How far the line goes up or down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3f6"></span><a href="../asm/E3F6.html">E3F6</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3F6.html">Line Random Seed</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Used by <a href="../asm/D749.html">Draw_Line_Pixel</a> to choose which pixels to add.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3f8"></span><a href="../asm/E3F8.html">E3F8</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3F8.html">Line Texture Level</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How likely it is for extra pixels to be drawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3f9"></span><a href="../asm/E3F9.html">E3F9</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3F9.html">Line Length</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The width and the height of the line added together.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3fa"></span><a href="../asm/E3FA.html">E3FA</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3FA.html">Line Pattern Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set when the line has its own pattern, which stops the extra pixels.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3fb"></span><a href="../asm/E3FB.html">E3FB</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3FB.html">Fire Held Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set while fire is held down, so that it only counts once.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3fc"></span><a href="../asm/E3FC.html">E3FC</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3FC.html">Room Container</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The number of the open container in the room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3fd"></span><a href="../asm/E3FD.html">E3FD</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3FD.html">Held Container</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The number of the open container which is being held.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3fe"></span><a href="../asm/E3FE.html">E3FE</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3FE.html">Displayed Clock Ticks</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The value of <a href="../asm/E3C0.html">ClockTicks</a> when the clock was last printed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e3ff"></span><a href="../asm/E3FF.html">E3FF</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E3FF.html">Put Down Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set when the next press of fire puts down the held object.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e400"></span><a href="../asm/E400.html">E400</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E400.html">Lift Map Pointer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Points to the room in <a href="../asm/DE81.html">BuildingMap</a> which the lift is at.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e402"></span><a href="../asm/E402.html">E402</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E402.html">Power Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set when the power switch (37) is used while the fuse (17) is inside the fuse box (05).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e403"></span><a href="../asm/E403.html">E403</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E403.html">Encounter Countdown</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How many more encounters there are before the game checks if all of the zombies are cleared.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e404"></span><a href="../asm/E404.html">E404</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E404.html">Draw To Buffer Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set when drawing to <a href="../asm/EA20.html">RoomBuffer</a> instead of the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e405"></span><a href="../asm/E405.html">E405</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E405.html">Message Pointer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Points to the next character of the message.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e407"></span><a href="../asm/E407.html">E407</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E407.html">Message Scroll Counter</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How many pixels are left to scroll before the next character.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e408"></span><a href="../asm/E408.html">E408</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E408.html">Game Stage</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+This is 00 for clearing the zombies, 01 for the punks, 02 for the escape and 03 when the game is won.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e409"></span><a href="../asm/E409.html">E409</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E409.html">Character Update Timer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Counts down to when <a href="../asm/D3FE.html">Update_Characters</a> next changes the status levels.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e40a"></span><a href="../asm/E40A.html">E40A</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E40A.html">Blocked Doors</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+One bit for each of the three doors which have been blocked.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e40b"></span><a href="../asm/E40B.html">E40B</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E40B.html">Followed From Pointer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The room which characters are followed from.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e40d"></span><a href="../asm/E40D.html">E40D</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E40D.html">Followed To Pointer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The room which the characters are moved to.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e40f"></span><a href="../asm/E40F.html">E40F</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E40F.html">Followed To Position</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The column and row of the room which the characters are moved to.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e411"></span><a href="../asm/E411.html">E411</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E411.html">Dead Characters</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How many characters have died. The game is lost at 04.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e412"></span><a href="../asm/E412.html">E412</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E412.html">Pointer Drawn Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set while the pointer is on the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e413"></span><a href="../asm/E413.html">E413</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E413.html">Pointer Enabled Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set when the pointer should be drawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e414"></span><a href="../asm/E414.html">E414</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E414.html">Paused Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set while the game is paused, which stops the clock.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e415"></span><a href="../asm/E415.html">E415</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E415.html">Previous Character</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The last character, in case the new one is dead.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e416"></span><a href="../asm/E416.html">E416</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E416.html">Redraw Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set when the room needs to be drawn again.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e418"></span><a href="../asm/E418.html">E418</a></td>
+<td class="map-length">136</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E418.html">Character Records</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The data for each of the four characters, in the same order as <a href="../asm/E3C3.html">CurrentCharacterName</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="ea20"></span><a href="../asm/EA20.html">EA20</a></td>
+<td class="map-length">1600</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/EA20.html">Room Buffer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The play area is built here by <a href="../asm/DAC4.html">Draw_Room</a>, and copied to the screen by <a href="../asm/D0C7.html">Display_Room</a>. There are 50 rows of 14 bytes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="f420"></span><a href="../asm/F420.html">F420</a></td>
+<td class="map-length">777</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/F420.html">Objects</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+There are 6F objects, with seven bytes for each one: the location, the size (the width in bytes is in the high nibble and the height in characters is in the low nibble), the offset of the graphic from <a href="../asm/F730.html">Graphics_Objects</a> (two bytes), the horizontal and vertical position, and the flags. The location is a room number, or FC-FF for each character, or an object number with bit 7 set for inside a container. It is 00 for the bodies, as they aren't anywhere yet.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="fdfd"></span><a href="../asm/FDFD.html">FDFD</a></td>
+<td class="map-length">3</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/FDFD.html">Interrupt Jump</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Holds a jump to <a href="../asm/DBA6.html">Handle_Interrupt</a>, written here by <a href="../asm/D110.html">Reset_Game</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="fe00"></span><a href="../asm/FE00.html">FE00</a></td>
+<td class="map-length">256</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/FE00.html">Interrupt Vector Table</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Filled with FD by <a href="../asm/D110.html">Reset_Game</a>, so that every interrupt goes to <a href="../asm/FDFD.html">InterruptJump</a>. This also overwrites the first byte of <a href="../asm/FF00.html">Load_Game</a>, which is not needed again.
+</div>
+</div>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../dec/buffers/gbuffer.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

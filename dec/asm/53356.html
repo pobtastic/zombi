@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Routine at 53356</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Routine at 53356. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Routine at 53356" />
+<meta property="og:description" content="Zombi: Routine at 53356. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/53356.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/53356.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Routine at 53356",
+"name": "Zombi: Routine at 53356",
+"description": "Zombi: Routine at 53356. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/53356.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 53356"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/53356.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="52987.html">52987</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#53356">Map</a></td>
+<td class="next">
+Next: <a href="53447.html">53447</a>
+</td>
+</tr>
+</table>
+<div class="description">53356: Prepare Room</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="50822.html">Run_Game</a>.
+</div>
+<div class="paragraph">
+Sets the colours of the play area and clears <a href="59936.html">RoomBuffer</a>, ready for the next room to be drawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Prepare_Room</td>
+<td class="address-2"><span id="53356"></span>53356</td>
+<td class="instruction">CALL <a href="53475.html">Colour_Play_Area</a></td>
+<td class="comment-1" rowspan="1">Call <a href="53475.html">Colour_Play_Area</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53359"></span>53359</td>
+<td class="instruction">LD A,(58323)</td>
+<td class="comment-1" rowspan="1">Fetch the room colours from *<a href="58323.html">CurrentRoomAttribute</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53362"></span>53362</td>
+<td class="instruction">CP 63</td>
+<td class="comment-1" rowspan="2">Jump to <a href="53356.html#53400">Prepare_Room_ClearBuffer</a> if the room is fully lit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53364"></span>53364</td>
+<td class="instruction">JR Z,<a href="53356.html#53400">Prepare_Room_ClearBuffer</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53366"></span>
+<div class="comments">
+<div class="paragraph">
+The room is dark, or only lit by something which a character is holding. The INK and PAPER are the same in these colours, so using them around the edges hides everything but the middle.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53366"></span>53366</td>
+<td class="instruction">LD B,2</td>
+<td class="comment-1" rowspan="2">Set a width of 2 and a height of 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53368"></span>53368</td>
+<td class="instruction">LD C,10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53370"></span>53370</td>
+<td class="instruction">CALL <a href="53501.html">Fill_Play_Area_Attributes</a></td>
+<td class="comment-1" rowspan="1">Call <a href="53501.html">Fill_Play_Area_Attributes</a> for the left edge.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53373"></span>53373</td>
+<td class="instruction">LD B,20</td>
+<td class="comment-1" rowspan="2">Set a width of 20 and a height of 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53375"></span>53375</td>
+<td class="instruction">LD C,2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53377"></span>53377</td>
+<td class="instruction">CALL <a href="53501.html">Fill_Play_Area_Attributes</a></td>
+<td class="comment-1" rowspan="1">Call <a href="53501.html">Fill_Play_Area_Attributes</a> for the top edge.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53380"></span>53380</td>
+<td class="instruction">LD HL,22707</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at 22707 (attribute buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53383"></span>53383</td>
+<td class="instruction">LD B,2</td>
+<td class="comment-1" rowspan="2">Set a width of 2 and a height of 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53385"></span>53385</td>
+<td class="instruction">LD C,10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53387"></span>53387</td>
+<td class="instruction">CALL <a href="53504.html">Fill_Attributes</a></td>
+<td class="comment-1" rowspan="1">Call <a href="53504.html">Fill_Attributes</a> for the right edge.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53390"></span>53390</td>
+<td class="instruction">LD HL,22945</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at 22945 (attribute buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53393"></span>53393</td>
+<td class="instruction">LD B,20</td>
+<td class="comment-1" rowspan="2">Set a width of 20 and a height of 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53395"></span>53395</td>
+<td class="instruction">LD C,2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53397"></span>53397</td>
+<td class="instruction">CALL <a href="53504.html">Fill_Attributes</a></td>
+<td class="comment-1" rowspan="1">Call <a href="53504.html">Fill_Attributes</a> for the bottom edge.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53400"></span>
+<div class="comments">
+<div class="paragraph">
+Clear the buffer, ready for the room to be drawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Prepare_Room_ClearBuffer</td>
+<td class="address-2"><span id="53400"></span>53400</td>
+<td class="instruction">LD HL,59936</td>
+<td class="comment-1" rowspan="5">Clear all 1600 bytes of <a href="59936.html">RoomBuffer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53403"></span>53403</td>
+<td class="instruction">LD DE,59937</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53406"></span>53406</td>
+<td class="instruction">LD BC,1599</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53409"></span>53409</td>
+<td class="instruction">LD (HL),0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53411"></span>53411</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53413"></span>53413</td>
+<td class="instruction">LD A,(58323)</td>
+<td class="comment-1" rowspan="3">Return if there is some light in the room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53416"></span>53416</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53417"></span>53417</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53418"></span>
+<div class="comments">
+<div class="paragraph">
+The buffer isn't copied to the screen for a dark room, so clear the play area here instead.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53418"></span>53418</td>
+<td class="instruction">CALL <a href="56394.html">Restore_Pointer_Background</a></td>
+<td class="comment-1" rowspan="1">Call <a href="56394.html">Restore_Pointer_Background</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53421"></span>53421</td>
+<td class="instruction">LD HL,16545</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at 16545 (screen buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53424"></span>53424</td>
+<td class="instruction">LD C,80</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">C</span> for the 80 rows of the play area.</td>
+</tr>
+<tr>
+<td class="asm-label">Prepare_Room_ClearRow</td>
+<td class="address-2"><span id="53426"></span>53426</td>
+<td class="instruction">LD B,20</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the 20 bytes in each row.</td>
+</tr>
+<tr>
+<td class="asm-label">Prepare_Room_ClearByte_Loop</td>
+<td class="address-2"><span id="53428"></span>53428</td>
+<td class="instruction">LD (HL),0</td>
+<td class="comment-1" rowspan="1">Clear one byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53430"></span>53430</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="1">Move right by one byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53431"></span>53431</td>
+<td class="instruction">DJNZ <a href="53356.html#53428">Prepare_Room_ClearByte_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the byte counter by one and loop back to <a href="53356.html#53428">Prepare_Room_ClearByte_Loop</a> until the row is clear.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53433"></span>53433</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="3">Move back to the start of the row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53434"></span>53434</td>
+<td class="instruction">SUB 20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53436"></span>53436</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53437"></span>53437</td>
+<td class="instruction">CALL <a href="55334.html">Step_Screen_Row_Down</a></td>
+<td class="comment-1" rowspan="1">Call <a href="55334.html">Step_Screen_Row_Down</a> to move down one row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53440"></span>53440</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53441"></span>53441</td>
+<td class="instruction">JR NZ,<a href="53356.html#53426">Prepare_Room_ClearRow</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="53356.html#53426">Prepare_Room_ClearRow</a> until the play area is clear.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53443"></span>53443</td>
+<td class="instruction">CALL <a href="55662.html">Draw_Pointer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="55662.html">Draw_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53446"></span>53446</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="52987.html">52987</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#53356">Map</a></td>
+<td class="next">
+Next: <a href="53447.html">53447</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../../asm/D06C.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

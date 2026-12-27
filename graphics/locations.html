@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Locations</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Locations. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Locations" />
+<meta property="og:description" content="Zombi: Locations. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/graphics/locations.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/graphics/locations.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Locations",
+"name": "Zombi: Locations",
+"description": "Zombi: Locations. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/graphics/locations.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Locations"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/graphics/locations.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Locations">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Locations</td>
+</tr>
+</table>
+<ul class="contents">
+<li><a href="#room-01">Room 01: Basement Stairs</a></li>
+<li><a href="#room-02">Room 02: Basement Corridor</a></li>
+<li><a href="#room-03">Room 03: Basement Corridor</a></li>
+<li><a href="#room-04">Room 04: Basement Corridor</a></li>
+<li><a href="#room-05">Room 05: Basement Corridor</a></li>
+<li><a href="#room-06">Room 06: Basement Corridor</a></li>
+<li><a href="#room-07">Room 07: Basement Corridor</a></li>
+<li><a href="#room-08">Room 08: Basement Lift</a></li>
+<li><a href="#room-09">Room 09: Basement Corridor</a></li>
+<li><a href="#room-10">Room 0A: Basement Corridor</a></li>
+<li><a href="#room-11">Room 0B: Cold Store</a></li>
+<li><a href="#room-12">Room 0C: Basement Corridor</a></li>
+<li><a href="#room-13">Room 0D: Basement Corridor</a></li>
+<li><a href="#room-14">Room 0E: Basement Corridor</a></li>
+<li><a href="#room-15">Room 0F: Basement Corridor</a></li>
+<li><a href="#room-16">Room 10: Basement Corridor</a></li>
+<li><a href="#room-17">Room 11: Fuse Box</a></li>
+<li><a href="#room-18">Room 12: Stairs To The Basement</a></li>
+<li><a href="#room-19">Room 13: First Level Corridor</a></li>
+<li><a href="#room-20">Room 14: Food Shop</a></li>
+<li><a href="#room-21">Room 15: Bookshop</a></li>
+<li><a href="#room-22">Room 16: First Level Corridor</a></li>
+<li><a href="#room-23">Room 17: First Level Corridor</a></li>
+<li><a href="#room-24">Room 18: First Level Corridor</a></li>
+<li><a href="#room-25">Room 19: First Level Escalator</a></li>
+<li><a href="#room-26">Room 1A: Plant Shop</a></li>
+<li><a href="#room-27">Room 1B: First Level Corridor</a></li>
+<li><a href="#room-28">Room 1C: Optician</a></li>
+<li><a href="#room-29">Room 1D: Hi-Fi Shop</a></li>
+<li><a href="#room-30">Room 1E: First Level Corridor</a></li>
+<li><a href="#room-31">Room 1F: First Level Corridor</a></li>
+<li><a href="#room-32">Room 20: First Level Corridor</a></li>
+<li><a href="#room-33">Room 21: First Level Lift</a></li>
+<li><a href="#room-34">Room 22: Furniture Shop</a></li>
+<li><a href="#room-35">Room 23: Restaurant</a></li>
+<li><a href="#room-36">Room 24: Second Level Lift</a></li>
+<li><a href="#room-37">Room 25: Second Level Corridor</a></li>
+<li><a href="#room-38">Room 26: Hardware Shop</a></li>
+<li><a href="#room-39">Room 27: Computer Shop</a></li>
+<li><a href="#room-40">Room 28: Second Level Corridor</a></li>
+<li><a href="#room-41">Room 29: Gun Shop</a></li>
+<li><a href="#room-42">Room 2A: Second Level Corridor</a></li>
+<li><a href="#room-43">Room 2B: Second Level Corridor</a></li>
+<li><a href="#room-44">Room 2C: Second Level Corridor</a></li>
+<li><a href="#room-45">Room 2D: Second Level Escalator</a></li>
+<li><a href="#room-46">Room 2E: Balcony</a></li>
+<li><a href="#room-47">Room 2F: Office</a></li>
+<li><a href="#room-48">Room 30: Video Shop</a></li>
+<li><a href="#room-49">Room 31: Third Level Lift</a></li>
+<li><a href="#room-50">Room 32: Third Level Corridor</a></li>
+<li><a href="#room-51">Room 33: Pharmacy</a></li>
+<li><a href="#room-52">Room 34: Third Level Corridor</a></li>
+<li><a href="#room-53">Room 35: Sports Shop</a></li>
+<li><a href="#room-54">Room 36: Third Level Corridor</a></li>
+<li><a href="#room-55">Room 37: Third Level Corridor</a></li>
+<li><a href="#room-56">Room 38: Third Level Corridor</a></li>
+<li><a href="#room-57">Room 39: Third Level Escalator</a></li>
+<li><a href="#room-58">Room 3A: Electronics Shop</a></li>
+<li><a href="#room-59">Room 3B: Control Room</a></li>
+<li><a href="#room-60">Room 3C: Fourth Level Escalator</a></li>
+<li><a href="#room-61">Room 3D: Way To The Roof</a></li>
+<li><a href="#room-62">Room 3E: Roof</a></li>
+<li><a href="#room-63">Room 3F: Lift</a></li>
+<li><a href="#room-64">Room 40: Left Entrance</a></li>
+<li><a href="#room-65">Room 41: Main Entrance</a></li>
+<li><a href="#room-66">Room 42: Right Entrance</a></li>
+<li><a href="#room-67">Room 43: Outside</a></li>
+<li><a href="#room-68">Room 44: Outside</a></li>
+<li><a href="#room-69">Room 45: Outside</a></li>
+<li><a href="#room-70">Room 46: Outside</a></li>
+<li><a href="#room-71">Room 47: Outside</a></li>
+<li><a href="#room-72">Room 48: Outside</a></li>
+<li><a href="#room-73">Room 49: Outside</a></li>
+<li><a href="#room-74">Room 4A: Outside</a></li>
+<li><a href="#room-75">Room 4B: First Truck Cab</a></li>
+<li><a href="#room-76">Room 4C: Helicopter Cockpit</a></li>
+<li><a href="#room-77">Room 4D: First Truck</a></li>
+<li><a href="#room-78">Room 4E: Van</a></li>
+<li><a href="#room-79">Room 4F: Crowd Of Zombies</a></li>
+<li><a href="#room-80">Room 50: Second Truck Cab</a></li>
+<li><a href="#room-81">Room 51: Third Truck Cab</a></li>
+<li><a href="#room-82">Room 52: Second Truck</a></li>
+<li><a href="#room-83">Room 53: Third Truck</a></li>
+</ul>
+<div><span id="room-01"></span></div>
+<div class="box box-1">
+<div class="box-title">Room 01: Basement Stairs</div>
+<div class="paragraph">
+In the basement. Lit by the power.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html">RoomOutlines</a> and the tiles are at <a href="../asm/C274.html">RoomLayouts</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-01" src="../images/udgs/room-01.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-02"></span></div>
+<div class="box box-2">
+<div class="box-title">Room 02: Basement Corridor</div>
+<div class="paragraph">
+In the basement. Lit by the power.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#60f8">60F8</a> and the tiles are at <a href="../asm/C274.html#c278">C278</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-02" src="../images/udgs/room-02.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-03"></span></div>
+<div class="box box-1">
+<div class="box-title">Room 03: Basement Corridor</div>
+<div class="paragraph">
+In the basement. Lit by the power.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#616a">616A</a>, and there are no tiles.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-03" src="../images/udgs/room-03.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-04"></span></div>
+<div class="box box-2">
+<div class="box-title">Room 04: Basement Corridor</div>
+<div class="paragraph">
+In the basement. Lit by the power.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#61ca">61CA</a> and the tiles are at <a href="../asm/C274.html#c27d">C27D</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-04" src="../images/udgs/room-04.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-05"></span></div>
+<div class="box box-1">
+<div class="box-title">Room 05: Basement Corridor</div>
+<div class="paragraph">
+In the basement. Lit by the power.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#6208">6208</a> and the tiles are at <a href="../asm/C274.html#c281">C281</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-05" src="../images/udgs/room-05.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-06"></span></div>
+<div class="box box-2">
+<div class="box-title">Room 06: Basement Corridor</div>
+<div class="paragraph">
+In the basement. Lit by the power.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#6240">6240</a> and the tiles are at <a href="../asm/C274.html#c285">C285</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-06" src="../images/udgs/room-06.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-07"></span></div>
+<div class="box box-1">
+<div class="box-title">Room 07: Basement Corridor</div>
+<div class="paragraph">
+In the basement. Lit by the power.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#626c">626C</a> and the tiles are at <a href="../asm/C274.html#c289">C289</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-07" src="../images/udgs/room-07.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-08"></span></div>
+<div class="box box-2">
+<div class="box-title">Room 08: Basement Lift</div>
+<div class="paragraph">
+In the basement. Lit by the power.
+</div>
+<div class="paragraph">
+Contains the basement lift button. The outline is at <a href="../asm/60A6.html#62be">62BE</a> and the tiles are
+at <a href="../asm/C274.html#c28d">C28D</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-08" src="../images/udgs/room-08.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-09"></span></div>
+<div class="box box-1">
+<div class="box-title">Room 09: Basement Corridor</div>
+<div class="paragraph">
+In the basement. Lit by the power.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#6310">6310</a>, and there are no tiles.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-09" src="../images/udgs/room-09.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-10"></span></div>
+<div class="box box-2">
+<div class="box-title">Room 0A: Basement Corridor</div>
+<div class="paragraph">
+In the basement. Lit by the power.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#6360">6360</a> and the tiles are at <a href="../asm/C274.html#c298">C298</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-10" src="../images/udgs/room-10.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-11"></span></div>
+<div class="box box-1">
+<div class="box-title">Room 0B: Cold Store</div>
+<div class="paragraph">
+In the basement. Always lit. Bodies which are put down here are gone for good.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#63a4">63A4</a> and the tiles are at <a href="../asm/C274.html#c29c">C29C</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-11" src="../images/udgs/room-11.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-12"></span></div>
+<div class="box box-2">
+<div class="box-title">Room 0C: Basement Corridor</div>
+<div class="paragraph">
+In the basement. Lit by the power.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#6428">6428</a> and the tiles are at <a href="../asm/C274.html#c2b2">C2B2</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-12" src="../images/udgs/room-12.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-13"></span></div>
+<div class="box box-1">
+<div class="box-title">Room 0D: Basement Corridor</div>
+<div class="paragraph">
+In the basement. Lit by the power.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#6490">6490</a> and the tiles are at <a href="../asm/C274.html#c2b6">C2B6</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-13" src="../images/udgs/room-13.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-14"></span></div>
+<div class="box box-2">
+<div class="box-title">Room 0E: Basement Corridor</div>
+<div class="paragraph">
+In the basement. Lit by the power.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#64ea">64EA</a> and the tiles are at <a href="../asm/C274.html#c2ba">C2BA</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-14" src="../images/udgs/room-14.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-15"></span></div>
+<div class="box box-1">
+<div class="box-title">Room 0F: Basement Corridor</div>
+<div class="paragraph">
+In the basement. Lit by the power.
+</div>
+<div class="paragraph">
+Contains the cage trolley. The outline is at <a href="../asm/60A6.html#654a">654A</a>, and there are no tiles.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-15" src="../images/udgs/room-15.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-16"></span></div>
+<div class="box box-2">
+<div class="box-title">Room 10: Basement Corridor</div>
+<div class="paragraph">
+In the basement. Lit by the power.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#65ba">65BA</a>, and there are no tiles.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-16" src="../images/udgs/room-16.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-17"></span></div>
+<div class="box box-1">
+<div class="box-title">Room 11: Fuse Box</div>
+<div class="paragraph">
+In the basement. Lit by the power. The fuse has to be put into the fuse box to
+turn on the power.
+</div>
+<div class="paragraph">
+Contains the fuse box. The outline is at <a href="../asm/60A6.html#665c">665C</a> and the tiles are at <a href="../asm/C274.html#c2c0">C2C0</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-17" src="../images/udgs/room-17.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-18"></span></div>
+<div class="box box-2">
+<div class="box-title">Room 12: Stairs To The Basement</div>
+<div class="paragraph">
+On the first level. Lit during the day, or by the power.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#66d8">66D8</a> and the tiles are at <a href="../asm/C274.html#c2c4">C2C4</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-18" src="../images/udgs/room-18.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-19"></span></div>
+<div class="box box-1">
+<div class="box-title">Room 13: First Level Corridor</div>
+<div class="paragraph">
+On the first level. Lit during the day, or by the power.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#671a">671A</a> and the tiles are at <a href="../asm/C274.html#c2cb">C2CB</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-19" src="../images/udgs/room-19.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-20"></span></div>
+<div class="box box-2">
+<div class="box-title">Room 14: Food Shop</div>
+<div class="paragraph">
+On the first level. Lit during the day, or by the power. The hanging meat raises
+the food level, and the bottles raise the stamina level.
+</div>
+<div class="paragraph">
+Contains the hanging meat and the bottles. The outline is at <a href="../asm/60A6.html#6898">6898</a> and the
+tiles are at <a href="../asm/C274.html#c2cf">C2CF</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-20" src="../images/udgs/room-20.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-21"></span></div>
+<div class="box box-1">
+<div class="box-title">Room 15: Bookshop</div>
+<div class="paragraph">
+On the first level. Lit during the day, or by the power.
+</div>
+<div class="paragraph">
+Contains the book. The outline is at <a href="../asm/60A6.html#69a4">69A4</a> and the tiles are at <a href="../asm/C274.html#c2d6">C2D6</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-21" src="../images/udgs/room-21.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-22"></span></div>
+<div class="box box-2">
+<div class="box-title">Room 16: First Level Corridor</div>
+<div class="paragraph">
+On the first level. Lit during the day, or by the power.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#6ae2">6AE2</a> and the tiles are at <a href="../asm/C274.html#c2e6">C2E6</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-22" src="../images/udgs/room-22.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-23"></span></div>
+<div class="box box-1">
+<div class="box-title">Room 17: First Level Corridor</div>
+<div class="paragraph">
+On the first level. Lit during the day, or by the power.
+</div>
+<div class="paragraph">
+Contains the shopping trolley. The outline is at <a href="../asm/60A6.html#6c90">6C90</a> and the tiles are at
+<a href="../asm/C274.html#c2ea">C2EA</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-23" src="../images/udgs/room-23.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-24"></span></div>
+<div class="box box-2">
+<div class="box-title">Room 18: First Level Corridor</div>
+<div class="paragraph">
+On the first level. Lit during the day, or by the power.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#6cbe">6CBE</a> and the tiles are at <a href="../asm/C274.html#c2fa">C2FA</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-24" src="../images/udgs/room-24.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-25"></span></div>
+<div class="box box-1">
+<div class="box-title">Room 19: First Level Escalator</div>
+<div class="paragraph">
+On the first level. Lit during the day, or by the power.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#6d26">6D26</a> and the tiles are at <a href="../asm/C274.html#c304">C304</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-25" src="../images/udgs/room-25.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-26"></span></div>
+<div class="box box-2">
+<div class="box-title">Room 1A: Plant Shop</div>
+<div class="paragraph">
+On the first level. Lit during the day, or by the power.
+</div>
+<div class="paragraph">
+Contains the hose. The outline is at <a href="../asm/60A6.html#6dc2">6DC2</a> and the tiles are at <a href="../asm/C274.html#c308">C308</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-26" src="../images/udgs/room-26.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-27"></span></div>
+<div class="box box-1">
+<div class="box-title">Room 1B: First Level Corridor</div>
+<div class="paragraph">
+On the first level. Lit during the day, or by the power.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#6f00">6F00</a> and the tiles are at <a href="../asm/C274.html#c31b">C31B</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-27" src="../images/udgs/room-27.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-28"></span></div>
+<div class="box box-2">
+<div class="box-title">Room 1C: Optician</div>
+<div class="paragraph">
+On the first level. Lit during the day, or by the power.
+</div>
+<div class="paragraph">
+Contains the binoculars. The outline is at <a href="../asm/60A6.html#702c">702C</a> and the tiles are at <a href="../asm/C274.html#c328">C328</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-28" src="../images/udgs/room-28.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-29"></span></div>
+<div class="box box-1">
+<div class="box-title">Room 1D: Hi-Fi Shop</div>
+<div class="paragraph">
+On the first level. Lit during the day, or by the power. Playing the video
+cassette here gives the player a hint.
+</div>
+<div class="paragraph">
+Contains the video recorder and the television screen. The outline is at <a href="../asm/60A6.html#710a">710A</a>
+and the tiles are at <a href="../asm/C274.html#c341">C341</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-29" src="../images/udgs/room-29.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-30"></span></div>
+<div class="box box-2">
+<div class="box-title">Room 1E: First Level Corridor</div>
+<div class="paragraph">
+On the first level. Lit during the day, or by the power.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#721c">721C</a> and the tiles are at <a href="../asm/C274.html#c363">C363</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-30" src="../images/udgs/room-30.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-31"></span></div>
+<div class="box box-1">
+<div class="box-title">Room 1F: First Level Corridor</div>
+<div class="paragraph">
+On the first level. Lit during the day, or by the power.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#736a">736A</a> and the tiles are at <a href="../asm/C274.html#c379">C379</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-31" src="../images/udgs/room-31.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-32"></span></div>
+<div class="box box-2">
+<div class="box-title">Room 20: First Level Corridor</div>
+<div class="paragraph">
+On the first level. Lit during the day, or by the power.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#741e">741E</a> and the tiles are at <a href="../asm/C274.html#c380">C380</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-32" src="../images/udgs/room-32.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-33"></span></div>
+<div class="box box-1">
+<div class="box-title">Room 21: First Level Lift</div>
+<div class="paragraph">
+On the first level. Lit during the day, or by the power.
+</div>
+<div class="paragraph">
+Contains the first level lift button. The outline is at <a href="../asm/60A6.html#74dc">74DC</a> and the tiles
+are at <a href="../asm/C274.html#c38d">C38D</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-33" src="../images/udgs/room-33.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-34"></span></div>
+<div class="box box-2">
+<div class="box-title">Room 22: Furniture Shop</div>
+<div class="paragraph">
+On the first level. Lit during the day, or by the power.
+</div>
+<div class="paragraph">
+Contains the bed. The outline is at <a href="../asm/60A6.html#75e6">75E6</a> and the tiles are at <a href="../asm/C274.html#c3a3">C3A3</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-34" src="../images/udgs/room-34.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-35"></span></div>
+<div class="box box-1">
+<div class="box-title">Room 23: Restaurant</div>
+<div class="paragraph">
+On the second level. Lit during the day, or by the power. The window is a way
+out for a character with the rope. The food raises the food level, and the drink
+raises the stamina level.
+</div>
+<div class="paragraph">
+Contains the restaurant window, the drink on the table and the food on the
+table. The outline is at <a href="../asm/60A6.html#76e2">76E2</a> and the tiles are at <a href="../asm/C274.html#c3b0">C3B0</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-35" src="../images/udgs/room-35.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-36"></span></div>
+<div class="box box-2">
+<div class="box-title">Room 24: Second Level Lift</div>
+<div class="paragraph">
+On the second level. Lit during the day, or by the power.
+</div>
+<div class="paragraph">
+Contains the second level lift button. The outline is at <a href="../asm/60A6.html#783e">783E</a> and the tiles
+are at <a href="../asm/C274.html#c3d2">C3D2</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-36" src="../images/udgs/room-36.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-37"></span></div>
+<div class="box box-1">
+<div class="box-title">Room 25: Second Level Corridor</div>
+<div class="paragraph">
+On the second level. Lit during the day, or by the power.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#78fa">78FA</a> and the tiles are at <a href="../asm/C274.html#c3e8">C3E8</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-37" src="../images/udgs/room-37.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-38"></span></div>
+<div class="box box-2">
+<div class="box-title">Room 26: Hardware Shop</div>
+<div class="paragraph">
+On the second level. Lit during the day, or by the power. The window is a way
+out for a character with the rope.
+</div>
+<div class="paragraph">
+Contains the hardware shop window and the tool drawer (with the torch, the
+hammer, the sledgehammer and the screwdriver inside). The outline is at <a href="../asm/60A6.html#7a32">7A32</a>
+and the tiles are at <a href="../asm/C274.html#c3fe">C3FE</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-38" src="../images/udgs/room-38.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-39"></span></div>
+<div class="box box-1">
+<div class="box-title">Room 27: Computer Shop</div>
+<div class="paragraph">
+On the second level. Lit during the day, or by the power. The computer gives the
+player a hint.
+</div>
+<div class="paragraph">
+Contains the computer. The outline is at <a href="../asm/60A6.html#7bd6">7BD6</a> and the tiles are at <a href="../asm/C274.html#c41a">C41A</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-39" src="../images/udgs/room-39.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-40"></span></div>
+<div class="box box-2">
+<div class="box-title">Room 28: Second Level Corridor</div>
+<div class="paragraph">
+On the second level. Lit during the day, or by the power.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#7d2c">7D2C</a> and the tiles are at <a href="../asm/C274.html#c433">C433</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-40" src="../images/udgs/room-40.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-41"></span></div>
+<div class="box box-1">
+<div class="box-title">Room 29: Gun Shop</div>
+<div class="paragraph">
+On the second level. Lit during the day, or by the power.
+</div>
+<div class="paragraph">
+Contains the rifle, the pistol and the revolver. The outline is at <a href="../asm/60A6.html#7eae">7EAE</a> and
+the tiles are at <a href="../asm/C274.html#c449">C449</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-41" src="../images/udgs/room-41.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-42"></span></div>
+<div class="box box-2">
+<div class="box-title">Room 2A: Second Level Corridor</div>
+<div class="paragraph">
+On the second level. Lit during the day, or by the power.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#7fb8">7FB8</a> and the tiles are at <a href="../asm/C274.html#c450">C450</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-42" src="../images/udgs/room-42.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-43"></span></div>
+<div class="box box-1">
+<div class="box-title">Room 2B: Second Level Corridor</div>
+<div class="paragraph">
+On the second level. Lit during the day, or by the power.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#814a">814A</a> and the tiles are at <a href="../asm/C274.html#c466">C466</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-43" src="../images/udgs/room-43.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-44"></span></div>
+<div class="box box-2">
+<div class="box-title">Room 2C: Second Level Corridor</div>
+<div class="paragraph">
+On the second level. Lit during the day, or by the power.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#818c">818C</a> and the tiles are at <a href="../asm/C274.html#c470">C470</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-44" src="../images/udgs/room-44.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-45"></span></div>
+<div class="box box-1">
+<div class="box-title">Room 2D: Second Level Escalator</div>
+<div class="paragraph">
+On the second level. Lit during the day, or by the power.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#81e0">81E0</a> and the tiles are at <a href="../asm/C274.html#c47d">C47D</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-45" src="../images/udgs/room-45.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-46"></span></div>
+<div class="box box-2">
+<div class="box-title">Room 2E: Balcony</div>
+<div class="paragraph">
+On the second level. Lit during the day. A character with the rope can climb
+down from here.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#829a">829A</a>, and there are no tiles.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-46" src="../images/udgs/room-46.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-47"></span></div>
+<div class="box box-1">
+<div class="box-title">Room 2F: Office</div>
+<div class="paragraph">
+On the second level. Lit during the day, or by the power.
+</div>
+<div class="paragraph">
+Contains the walkie-talkie and the lift keys. The outline is at <a href="../asm/60A6.html#83fa">83FA</a> and the
+tiles are at <a href="../asm/C274.html#c482">C482</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-47" src="../images/udgs/room-47.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-48"></span></div>
+<div class="box box-2">
+<div class="box-title">Room 30: Video Shop</div>
+<div class="paragraph">
+On the third level. Lit during the day, or by the power.
+</div>
+<div class="paragraph">
+Contains the video cassette. The outline is at <a href="../asm/60A6.html#84bc">84BC</a> and the tiles are at
+<a href="../asm/C274.html#c492">C492</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-48" src="../images/udgs/room-48.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-49"></span></div>
+<div class="box box-1">
+<div class="box-title">Room 31: Third Level Lift</div>
+<div class="paragraph">
+On the third level. Lit during the day, or by the power.
+</div>
+<div class="paragraph">
+Contains the third level lift button. The outline is at <a href="../asm/60A6.html#8576">8576</a> and the tiles
+are at <a href="../asm/C274.html#c4ae">C4AE</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-49" src="../images/udgs/room-49.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-50"></span></div>
+<div class="box box-2">
+<div class="box-title">Room 32: Third Level Corridor</div>
+<div class="paragraph">
+On the third level. Lit during the day, or by the power.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#8650">8650</a> and the tiles are at <a href="../asm/C274.html#c4bb">C4BB</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-50" src="../images/udgs/room-50.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-51"></span></div>
+<div class="box box-1">
+<div class="box-title">Room 33: Pharmacy</div>
+<div class="paragraph">
+On the third level. Lit during the day, or by the power.
+</div>
+<div class="paragraph">
+Contains the medicine cabinet (with the first aid kit inside). The outline is at
+<a href="../asm/60A6.html#8806">8806</a> and the tiles are at <a href="../asm/C274.html#c4c5">C4C5</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-51" src="../images/udgs/room-51.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-52"></span></div>
+<div class="box box-2">
+<div class="box-title">Room 34: Third Level Corridor</div>
+<div class="paragraph">
+On the third level. Lit during the day, or by the power.
+</div>
+<div class="paragraph">
+Contains the cupboard (with the gloves and the jerry can inside). The outline is
+at <a href="../asm/60A6.html#88b4">88B4</a> and the tiles are at <a href="../asm/C274.html#c4ea">C4EA</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-52" src="../images/udgs/room-52.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-53"></span></div>
+<div class="box box-1">
+<div class="box-title">Room 35: Sports Shop</div>
+<div class="paragraph">
+On the third level. Lit during the day, or by the power.
+</div>
+<div class="paragraph">
+Contains the rope. The outline is at <a href="../asm/60A6.html#8a52">8A52</a> and the tiles are at <a href="../asm/C274.html#c4f7">C4F7</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-53" src="../images/udgs/room-53.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-54"></span></div>
+<div class="box box-2">
+<div class="box-title">Room 36: Third Level Corridor</div>
+<div class="paragraph">
+On the third level. Lit during the day, or by the power.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#8b94">8B94</a> and the tiles are at <a href="../asm/C274.html#c50d">C50D</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-54" src="../images/udgs/room-54.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-55"></span></div>
+<div class="box box-1">
+<div class="box-title">Room 37: Third Level Corridor</div>
+<div class="paragraph">
+On the third level. Lit during the day, or by the power.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#8d52">8D52</a> and the tiles are at <a href="../asm/C274.html#c51d">C51D</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-55" src="../images/udgs/room-55.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-56"></span></div>
+<div class="box box-2">
+<div class="box-title">Room 38: Third Level Corridor</div>
+<div class="paragraph">
+On the third level. Lit during the day, or by the power.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#8d96">8D96</a> and the tiles are at <a href="../asm/C274.html#c524">C524</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-56" src="../images/udgs/room-56.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-57"></span></div>
+<div class="box box-1">
+<div class="box-title">Room 39: Third Level Escalator</div>
+<div class="paragraph">
+On the third level. Lit during the day, or by the power.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#81e0">81E0</a> and the tiles are at <a href="../asm/C274.html#c52b">C52B</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-57" src="../images/udgs/room-57.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-58"></span></div>
+<div class="box box-2">
+<div class="box-title">Room 3A: Electronics Shop</div>
+<div class="paragraph">
+On the third level. Lit during the day, or by the power.
+</div>
+<div class="paragraph">
+Contains the fuse. The outline is at <a href="../asm/60A6.html#8dfa">8DFA</a> and the tiles are at <a href="../asm/C274.html#c52f">C52F</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-58" src="../images/udgs/room-58.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-59"></span></div>
+<div class="box box-1">
+<div class="box-title">Room 3B: Control Room</div>
+<div class="paragraph">
+On the fourth level. Always lit. The power is turned on from here.
+</div>
+<div class="paragraph">
+Contains the first truck key, the second truck key, the third truck key, the
+power switch and the fourth level lift button. The outline is at <a href="../asm/60A6.html#8f74">8F74</a> and the
+tiles are at <a href="../asm/C274.html#c53c">C53C</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-59" src="../images/udgs/room-59.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-60"></span></div>
+<div class="box box-2">
+<div class="box-title">Room 3C: Fourth Level Escalator</div>
+<div class="paragraph">
+On the fourth level. Lit during the day, or by the power.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#81e0">81E0</a>, and there are no tiles.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-60" src="../images/udgs/room-60.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-61"></span></div>
+<div class="box box-1">
+<div class="box-title">Room 3D: Way To The Roof</div>
+<div class="paragraph">
+On the top level. Lit during the day, or by the power.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#907c">907C</a> and the tiles are at <a href="../asm/C274.html#c54d">C54D</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-61" src="../images/udgs/room-61.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-62"></span></div>
+<div class="box box-2">
+<div class="box-title">Room 3E: Roof</div>
+<div class="paragraph">
+On the top level. Lit during the day. This is where the helicopter is. While the
+character is using the binoculars, room 4E is shown instead.
+</div>
+<div class="paragraph">
+Contains the helicopter door and the helicopter fuel cap. The outline is at
+<a href="../asm/60A6.html#90f2">90F2</a> and the tiles are at <a href="../asm/C274.html#c554">C554</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-62" src="../images/udgs/room-62.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-63"></span></div>
+<div class="box box-1">
+<div class="box-title">Room 3F: Lift</div>
+<div class="paragraph">
+Always lit. The lift appears once on every level of the map.
+</div>
+<div class="paragraph">
+Contains the lift sign, the lift up button and the lift down button. The outline
+is at <a href="../asm/60A6.html#915e">915E</a> and the tiles are at <a href="../asm/C274.html#c564">C564</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-63" src="../images/udgs/room-63.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-64"></span></div>
+<div class="box box-2">
+<div class="box-title">Room 40: Left Entrance</div>
+<div class="paragraph">
+On the first level. Lit during the day. This can be blocked by the third truck.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#928c">928C</a> and the tiles are at <a href="../asm/C274.html#c56b">C56B</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-64" src="../images/udgs/room-64.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-65"></span></div>
+<div class="box box-1">
+<div class="box-title">Room 41: Main Entrance</div>
+<div class="paragraph">
+On the first level. Lit during the day. This can be blocked by the first truck.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#9348">9348</a> and the tiles are at <a href="../asm/C274.html#c572">C572</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-65" src="../images/udgs/room-65.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-66"></span></div>
+<div class="box box-2">
+<div class="box-title">Room 42: Right Entrance</div>
+<div class="paragraph">
+On the first level. Lit during the day. This can be blocked by the second truck.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#9444">9444</a>, and there are no tiles.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-66" src="../images/udgs/room-66.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-67"></span></div>
+<div class="box box-1">
+<div class="box-title">Room 43: Outside</div>
+<div class="paragraph">
+On the first level. Lit during the day.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#94b6">94B6</a>, and there are no tiles.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-67" src="../images/udgs/room-67.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-68"></span></div>
+<div class="box box-2">
+<div class="box-title">Room 44: Outside</div>
+<div class="paragraph">
+On the first level. Lit during the day.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#94d0">94D0</a>, and there are no tiles.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-68" src="../images/udgs/room-68.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-69"></span></div>
+<div class="box box-1">
+<div class="box-title">Room 45: Outside</div>
+<div class="paragraph">
+On the first level. Lit during the day.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#950a">950A</a>, and there are no tiles.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-69" src="../images/udgs/room-69.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-70"></span></div>
+<div class="box box-2">
+<div class="box-title">Room 46: Outside</div>
+<div class="paragraph">
+On the first level. Lit during the day.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#9544">9544</a>, and there are no tiles.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-70" src="../images/udgs/room-70.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-71"></span></div>
+<div class="box box-1">
+<div class="box-title">Room 47: Outside</div>
+<div class="paragraph">
+On the first level. Lit during the day.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#955c">955C</a>, and there are no tiles.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-71" src="../images/udgs/room-71.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-72"></span></div>
+<div class="box box-2">
+<div class="box-title">Room 48: Outside</div>
+<div class="paragraph">
+On the first level. Lit during the day.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#9594">9594</a>, and there are no tiles.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-72" src="../images/udgs/room-72.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-73"></span></div>
+<div class="box box-1">
+<div class="box-title">Room 49: Outside</div>
+<div class="paragraph">
+On the first level. Lit during the day.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#95cc">95CC</a>, and there are no tiles.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-73" src="../images/udgs/room-73.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-74"></span></div>
+<div class="box box-2">
+<div class="box-title">Room 4A: Outside</div>
+<div class="paragraph">
+On the first level. Lit during the day.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#95ee">95EE</a>, and there are no tiles.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-74" src="../images/udgs/room-74.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-75"></span></div>
+<div class="box box-1">
+<div class="box-title">Room 4B: First Truck Cab</div>
+<div class="paragraph">
+Always lit. Pressing the pedal here blocks the main entrance.
+</div>
+<div class="paragraph">
+Contains the first truck ignition and the first truck pedal. The outline is at
+<a href="../asm/60A6.html#9608">9608</a> and the tiles are at <a href="../asm/C274.html#c57f">C57F</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-75" src="../images/udgs/room-75.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-76"></span></div>
+<div class="box box-2">
+<div class="box-title">Room 4C: Helicopter Cockpit</div>
+<div class="paragraph">
+Always lit. The game is won from here.
+</div>
+<div class="paragraph">
+Contains the helicopter control stick and the helicopter fuel gauge. The outline
+is at <a href="../asm/60A6.html#9722">9722</a> and the tiles are at <a href="../asm/C274.html#c59b">C59B</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-76" src="../images/udgs/room-76.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-77"></span></div>
+<div class="box box-1">
+<div class="box-title">Room 4D: First Truck</div>
+<div class="paragraph">
+On the first level. Lit during the day.
+</div>
+<div class="paragraph">
+Contains the first truck door. The outline is at <a href="../asm/60A6.html#9814">9814</a> and the tiles are at
+<a href="../asm/C274.html#c5ae">C5AE</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-77" src="../images/udgs/room-77.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-78"></span></div>
+<div class="box box-2">
+<div class="box-title">Room 4E: Van</div>
+<div class="paragraph">
+The fuel for the helicopter comes from here.
+</div>
+<div class="paragraph">
+Contains the van fuel cap. The outline is at <a href="../asm/60A6.html#982e">982E</a> and the tiles are at
+<a href="../asm/C274.html#c5c1">C5C1</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-78" src="../images/udgs/room-78.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-79"></span></div>
+<div class="box box-1">
+<div class="box-title">Room 4F: Crowd Of Zombies</div>
+<div class="paragraph">
+Always lit. Characters who step out of the building end up here.
+</div>
+<div class="paragraph">
+The outline is at <a href="../asm/60A6.html#9874">9874</a> and the tiles are at <a href="../asm/C274.html#c5cb">C5CB</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-79" src="../images/udgs/room-79.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-80"></span></div>
+<div class="box box-2">
+<div class="box-title">Room 50: Second Truck Cab</div>
+<div class="paragraph">
+Always lit. Pressing the pedal here blocks the right entrance.
+</div>
+<div class="paragraph">
+Contains the second truck ignition and the second truck pedal. The outline is at
+<a href="../asm/60A6.html#9608">9608</a> and the tiles are at <a href="../asm/C274.html#c5e7">C5E7</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-80" src="../images/udgs/room-80.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-81"></span></div>
+<div class="box box-1">
+<div class="box-title">Room 51: Third Truck Cab</div>
+<div class="paragraph">
+Always lit. Pressing the pedal here blocks the left entrance.
+</div>
+<div class="paragraph">
+Contains the third truck ignition and the third truck pedal. The outline is at
+<a href="../asm/60A6.html#9608">9608</a> and the tiles are at <a href="../asm/C274.html#c603">C603</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-81" src="../images/udgs/room-81.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-82"></span></div>
+<div class="box box-2">
+<div class="box-title">Room 52: Second Truck</div>
+<div class="paragraph">
+On the first level. Lit during the day.
+</div>
+<div class="paragraph">
+Contains the second truck door. The outline is at <a href="../asm/60A6.html#9814">9814</a> and the tiles are at
+<a href="../asm/C274.html#c61f">C61F</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-82" src="../images/udgs/room-82.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="room-83"></span></div>
+<div class="box box-1">
+<div class="box-title">Room 53: Third Truck</div>
+<div class="paragraph">
+On the first level. Lit during the day.
+</div>
+<div class="paragraph">
+Contains the third truck door. The outline is at <a href="../asm/60A6.html#9814">9814</a> and the tiles are at
+<a href="../asm/C274.html#c632">C632</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-83" src="../images/udgs/room-83.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../dec/graphics/locations.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

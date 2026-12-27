@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Routine at C649</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Routine at C649. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Routine at C649" />
+<meta property="og:description" content="Zombi: Routine at C649. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/C649.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/C649.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Routine at C649",
+"name": "Zombi: Routine at C649",
+"description": "Zombi: Routine at C649. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/C649.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at C649"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/C649.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C645.html">C645</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#c649">Map</a></td>
+<td class="next">
+Next: <a href="C686.html">C686</a>
+</td>
+</tr>
+</table>
+<div class="description">C649: Initialise Game</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="FF00.html">Load_Game</a>.
+</div>
+<div class="paragraph">
+Runs once after the game has loaded. Copies the starting position of every object to <a href="5D00.html">ObjectsBackup</a>, and the four portraits from the screen to <a href="5B00.html">PortraitsBuffer</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Initialise_Game</td>
+<td class="address-2"><span id="c649"></span>C649</td>
+<td class="instruction">DI</td>
+<td class="comment-1" rowspan="1">Disable interrupts.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c64a"></span>
+<div class="comments">
+<div class="paragraph">
+Copy the location, co-ordinates and flags of every object, so that they can be put back for each new game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c64a"></span>C64A</td>
+<td class="instruction">LD A,$6F</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">A</span> for all 6F objects.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c64c"></span>C64C</td>
+<td class="instruction">LD HL,$F420</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the objects at <a href="F420.html">Objects</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c64f"></span>C64F</td>
+<td class="instruction">LD DE,$5D00</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the copy at <a href="5D00.html">ObjectsBackup</a>.</td>
+</tr>
+<tr>
+<td class="asm-label">Initialise_Game_CopyObjects_Loop</td>
+<td class="address-2"><span id="c652"></span>C652</td>
+<td class="instruction">LDI</td>
+<td class="comment-1" rowspan="1">Copy the location of the object.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c654"></span>C654</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="3">Skip the size and the graphic, as these never change.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c655"></span>C655</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c656"></span>C656</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c657"></span>C657</td>
+<td class="instruction">LDI</td>
+<td class="comment-1" rowspan="3">Copy the co-ordinates and the flags.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c659"></span>C659</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c65b"></span>C65B</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c65d"></span>C65D</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1">Decrease the objects counter by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c65e"></span>C65E</td>
+<td class="instruction">JR NZ,<a href="C649.html#c652">Initialise_Game_CopyObjects_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="C649.html#c652">Initialise_Game_CopyObjects_Loop</a> until every object has been copied.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c660"></span>
+<div class="comments">
+<div class="paragraph">
+Next, copy the four portraits which are part of the screen that was loaded from the tape.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c660"></span>C660</td>
+<td class="instruction">LD C,$04</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">C</span> for the 04 portraits.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c662"></span>C662</td>
+<td class="instruction">LD DE,$5B00</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="5B00.html">PortraitsBuffer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c665"></span>C665</td>
+<td class="instruction">LD HL,$4003</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at 4003 (screen buffer).</td>
+</tr>
+<tr>
+<td class="asm-label">Initialise_Game_CopyPortrait</td>
+<td class="address-2"><span id="c668"></span>C668</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the screen position of the portrait on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c669"></span>C669</td>
+<td class="instruction">LD B,$20</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the 20 rows of the portrait.</td>
+</tr>
+<tr>
+<td class="asm-label">Initialise_Game_CopyPortrait_Row</td>
+<td class="address-2"><span id="c66b"></span>C66B</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="2">Stash the counters and the screen position on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c66c"></span>C66C</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c66d"></span>C66D</td>
+<td class="instruction">LD B,$04</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the 04 bytes in each row.</td>
+</tr>
+<tr>
+<td class="asm-label">Initialise_Game_CopyPortrait_Byte</td>
+<td class="address-2"><span id="c66f"></span>C66F</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Fetch a byte of the portrait from the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c670"></span>C670</td>
+<td class="instruction">XOR %11111111</td>
+<td class="comment-1" rowspan="1">Flip all of the bits.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c672"></span>C672</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="1">Write the byte to the portraits buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c673"></span>C673</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="2">Move on to the next byte of the screen and the buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c674"></span>C674</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c675"></span>C675</td>
+<td class="instruction">DJNZ <a href="C649.html#c66f">Initialise_Game_CopyPortrait_Byte</a></td>
+<td class="comment-1" rowspan="1">Decrease the byte counter by one and loop back to <a href="C649.html#c66f">Initialise_Game_CopyPortrait_Byte</a> until the row is copied.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c677"></span>C677</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the screen position from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c678"></span>C678</td>
+<td class="instruction">CALL <a href="D826.html">Step_Screen_Row_Down</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D826.html">Step_Screen_Row_Down</a> to move down one row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c67b"></span>C67B</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counters from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c67c"></span>C67C</td>
+<td class="instruction">DJNZ <a href="C649.html#c66b">Initialise_Game_CopyPortrait_Row</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one and loop back to <a href="C649.html#c66b">Initialise_Game_CopyPortrait_Row</a> until the portrait is copied.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c67e"></span>C67E</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the screen position of the portrait from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c67f"></span>C67F</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="4">Move right by 04 bytes to the next portrait.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c680"></span>C680</td>
+<td class="instruction">INC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c681"></span>C681</td>
+<td class="instruction">INC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c682"></span>C682</td>
+<td class="instruction">INC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c683"></span>C683</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="1">Decrease the portraits counter by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c684"></span>C684</td>
+<td class="instruction">JR NZ,<a href="C649.html#c668">Initialise_Game_CopyPortrait</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="C649.html#c668">Initialise_Game_CopyPortrait</a> until all four portraits have been copied.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+Continue on to <a href="C686.html">Run_Game</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C645.html">C645</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#c649">Map</a></td>
+<td class="next">
+Next: <a href="C686.html">C686</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../dec/asm/50761.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

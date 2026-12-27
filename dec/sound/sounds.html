@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Sounds</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Sounds. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Sounds" />
+<meta property="og:description" content="Zombi: Sounds. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/sound/sounds.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/sound/sounds.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Sounds",
+"name": "Zombi: Sounds",
+"description": "Zombi: Sounds. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/sound/sounds.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Sounds"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/sound/sounds.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Sounds">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Sounds</td>
+</tr>
+</table>
+<ul class="contents">
+<li><a href="#click">Click</a></li>
+<li><a href="#zombie-attack">Zombie Attack</a></li>
+<li><a href="#turn-key">Turn Key</a></li>
+<li><a href="#move-truck">Move Truck</a></li>
+<li><a href="#eat-or-drink">Eat Or Drink</a></li>
+<li><a href="#electric-shock">Electric Shock</a></li>
+<li><a href="#hit-zombie">Hit Zombie</a></li>
+<li><a href="#gunshot">Gunshot</a></li>
+<li><a href="#dispose-of-body">Dispose Of Body</a></li>
+<li><a href="#press-button">Press Button</a></li>
+<li><a href="#open-or-close">Open Or Close</a></li>
+</ul>
+<div><span id="click"></span></div>
+<div class="box box-1">
+<div class="box-title">Click</div>
+<div class="paragraph">
+Played by <a href="../asm/50822.html">Run_Game</a> each time that a room is shown, by <a href="../asm/52009.html">Handle_Panel_Action</a> when the character
+starts using an object, and by <a href="../asm/52886.html">Find_Held_Object_Position</a> and <a href="../asm/52905.html">Find_Container_Object_Position</a> when looking through the
+objects which are being held or are in a container.
+</div>
+<div class="paragraph">
+All of the sounds are played by <a href="../asm/54797.html">Play_Sound</a>, using the values in <a href="../asm/54753.html">Table_SoundEffects</a>. The
+recordings leave out the interrupts, which add short gaps during the game.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/click.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/click.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="zombie-attack"></span></div>
+<div class="box box-2">
+<div class="box-title">Zombie Attack</div>
+<div class="paragraph">
+Played by <a href="../asm/56294.html">Update_Zombie_Attack</a> when a zombie attacks the character.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/zombie-attack.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/zombie-attack.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="turn-key"></span></div>
+<div class="box box-1">
+<div class="box-title">Turn Key</div>
+<div class="paragraph">
+Played by <a href="../asm/51155.html">Handle_Pointer_Action</a> when one of the trucks is locked or unlocked.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/turn-key.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/turn-key.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="move-truck"></span></div>
+<div class="box box-2">
+<div class="box-title">Move Truck</div>
+<div class="paragraph">
+Played by <a href="../asm/51155.html">Handle_Pointer_Action</a> when a truck is moved to block one of the entrances.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/move-truck.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/move-truck.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="eat-or-drink"></span></div>
+<div class="box box-1">
+<div class="box-title">Eat Or Drink</div>
+<div class="paragraph">
+Played by <a href="../asm/51155.html">Handle_Pointer_Action</a> when the character eats or drinks something.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/eat-or-drink.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/eat-or-drink.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="electric-shock"></span></div>
+<div class="box box-2">
+<div class="box-title">Electric Shock</div>
+<div class="paragraph">
+Played by <a href="../asm/51155.html">Handle_Pointer_Action</a> when the character gets an electric shock from the fuse box.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/electric-shock.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/electric-shock.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="hit-zombie"></span></div>
+<div class="box box-1">
+<div class="box-title">Hit Zombie</div>
+<div class="paragraph">
+Played by <a href="../asm/51155.html">Handle_Pointer_Action</a> when the character hits a zombie without using a gun.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/hit-zombie.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/hit-zombie.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="gunshot"></span></div>
+<div class="box box-2">
+<div class="box-title">Gunshot</div>
+<div class="paragraph">
+Played by <a href="../asm/51155.html">Handle_Pointer_Action</a> when the character shoots a zombie.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/gunshot.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/gunshot.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="dispose-of-body"></span></div>
+<div class="box box-1">
+<div class="box-title">Dispose Of Body</div>
+<div class="paragraph">
+Played by <a href="../asm/52672.html">Put_Down_Object</a> when a body is put down in the cold store.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/dispose-of-body.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/dispose-of-body.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="press-button"></span></div>
+<div class="box box-2">
+<div class="box-title">Press Button</div>
+<div class="paragraph">
+Played by <a href="../asm/51155.html">Handle_Pointer_Action</a> for the power switch, the buttons inside the lift and the
+buttons which call it.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/press-button.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/press-button.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="open-or-close"></span></div>
+<div class="box box-1">
+<div class="box-title">Open Or Close</div>
+<div class="paragraph">
+Played by <a href="../asm/51155.html">Handle_Pointer_Action</a> when the character opens or closes something, such as a door
+or a container.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/open-or-close.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/open-or-close.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../../sound/sounds.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

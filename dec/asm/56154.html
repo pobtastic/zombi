@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Routine at 56154</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Routine at 56154. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Routine at 56154" />
+<meta property="og:description" content="Zombi: Routine at 56154. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/56154.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/56154.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Routine at 56154",
+"name": "Zombi: Routine at 56154",
+"description": "Zombi: Routine at 56154. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/56154.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 56154"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/56154.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56134.html">56134</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56154">Map</a></td>
+<td class="next">
+Next: <a href="56172.html">56172</a>
+</td>
+</tr>
+</table>
+<div class="description">56154: Draw Room Object</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="56004.html">Draw_Room</a>.
+</div>
+<div class="paragraph">
+Draws an object which is in the room. The object number is also stored in <a href="58364.html">RoomContainer</a> if the object is an open container.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Pointer to the object data</td>
+</tr>
+<tr>
+<td class="register">B</td>
+<td class="register-desc">Object number</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Room_Object</td>
+<td class="address-2"><span id="56154"></span>56154</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the object pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56155"></span>56155</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="2">Copy the object pointer into <span class="register">IX</span> (using the stack).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56156"></span>56156</td>
+<td class="instruction">POP IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56158"></span>56158</td>
+<td class="instruction">LD A,(IX+6)</td>
+<td class="comment-1" rowspan="1">Fetch the flags of the object.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56161"></span>56161</td>
+<td class="instruction">AND %10010000</td>
+<td class="comment-1" rowspan="1">Keep only bits 4 and 7, which are for a container and for being open.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56163"></span>56163</td>
+<td class="instruction">CP 144</td>
+<td class="comment-1" rowspan="2">Jump to <a href="56154.html#56171">Draw_Room_Object_Draw</a> if this isn't an open container.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56165"></span>56165</td>
+<td class="instruction">JR NZ,<a href="56154.html#56171">Draw_Room_Object_Draw</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56167"></span>56167</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="2">Write the object number to *<a href="58364.html">RoomContainer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56168"></span>56168</td>
+<td class="instruction">LD (58364),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56171"></span>
+<div class="comments">
+<div class="paragraph">
+It's drawn in the same way as any other object.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Room_Object_Draw</td>
+<td class="address-2"><span id="56171"></span>56171</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the object pointer from the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+Continue on to <a href="56172.html">Draw_Object</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56134.html">56134</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56154">Map</a></td>
+<td class="next">
+Next: <a href="56172.html">56172</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../../asm/DB5A.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

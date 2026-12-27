@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Routine at 65280</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Routine at 65280. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Routine at 65280" />
+<meta property="og:description" content="Zombi: Routine at 65280. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/65280.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/65280.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Routine at 65280",
+"name": "Zombi: Routine at 65280",
+"description": "Zombi: Routine at 65280. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/65280.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 65280"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/65280.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="65024.html">65024</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#65280">Map</a></td>
+<td class="next">
+Next: <a href="65316.html">65316</a>
+</td>
+</tr>
+</table>
+<div class="description">65280: Load Game</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Loads the rest of the game from the tape. The first and the last block are both screens, and the one between them is the game.
+</div>
+<div class="paragraph">
+This is run by the one line of BASIC at the start of the tape:
+</div>
+<div class="paragraph">
+<code>10 CLEAR 24576: LOAD ""CODE : RANDOMIZE USR 65280</code>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Load_Game</td>
+<td class="address-2"><span id="65280"></span>65280</td>
+<td class="instruction">LD SP,65535</td>
+<td class="comment-1" rowspan="1">Set the stack pointer to 65535.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="65283"></span>
+<div class="comments">
+<div class="paragraph">
+Load the <a href="../loader/16384.html">loading screen</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65283"></span>65283</td>
+<td class="instruction">LD IX,16384</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at 16384 (screen buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65287"></span>65287</td>
+<td class="instruction">LD DE,6912</td>
+<td class="comment-1" rowspan="1">Set the length in <span class="register">DE</span> to 6912.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65290"></span>65290</td>
+<td class="instruction">CALL <a href="65316.html">Load_Game_Block</a></td>
+<td class="comment-1" rowspan="1">Call <a href="65316.html">Load_Game_Block</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="65293"></span>
+<div class="comments">
+<div class="paragraph">
+Load the game itself.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65293"></span>65293</td>
+<td class="instruction">LD IX,24576</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="24576.html">Table_RoomOutlineOffsets</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65297"></span>65297</td>
+<td class="instruction">LD DE,40704</td>
+<td class="comment-1" rowspan="1">Set the length in <span class="register">DE</span> to 40704.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65300"></span>65300</td>
+<td class="instruction">CALL <a href="65316.html">Load_Game_Block</a></td>
+<td class="comment-1" rowspan="1">Call <a href="65316.html">Load_Game_Block</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="65303"></span>
+<div class="comments">
+<div class="paragraph">
+Load <a href="16384.html">ControlPanel</a>, which also has the portraits.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65303"></span>65303</td>
+<td class="instruction">LD IX,16384</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at 16384 (screen buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65307"></span>65307</td>
+<td class="instruction">LD DE,6912</td>
+<td class="comment-1" rowspan="1">Set the length in <span class="register">DE</span> to 6912.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65310"></span>65310</td>
+<td class="instruction">CALL <a href="65316.html">Load_Game_Block</a></td>
+<td class="comment-1" rowspan="1">Call <a href="65316.html">Load_Game_Block</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="65313"></span>
+<div class="comments">
+<div class="paragraph">
+Everything has loaded, so start the game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Start_Game</td>
+<td class="address-1"><span id="65313"></span>65313</td>
+<td class="instruction">JP <a href="50761.html">Initialise_Game</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="50761.html">Initialise_Game</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="65024.html">65024</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#65280">Map</a></td>
+<td class="next">
+Next: <a href="65316.html">65316</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../../asm/FF00.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

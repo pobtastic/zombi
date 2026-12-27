@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Routine at DBA6</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Routine at DBA6. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Routine at DBA6" />
+<meta property="og:description" content="Zombi: Routine at DBA6. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/DBA6.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/DBA6.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Routine at DBA6",
+"name": "Zombi: Routine at DBA6",
+"description": "Zombi: Routine at DBA6. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/DBA6.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at DBA6"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/DBA6.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="DB6C.html">DB6C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#dba6">Map</a></td>
+<td class="next">
+Next: <a href="DBE6.html">DBE6</a>
+</td>
+</tr>
+</table>
+<div class="description">DBA6: Handle Interrupt</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Runs on every interrupt. Updates the pointer, the clock and the message, and reads the controls. The order depends on how far down the screen the pointer is.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Interrupt</td>
+<td class="address-2"><span id="dba6"></span>DBA6</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="10">Stash all of the registers on the stack, except for <span class="register">AF'</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dba7"></span>DBA7</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dba8"></span>DBA8</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dba9"></span>DBA9</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dbaa"></span>DBAA</td>
+<td class="instruction">PUSH IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dbac"></span>DBAC</td>
+<td class="instruction">PUSH IY</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dbae"></span>DBAE</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dbaf"></span>DBAF</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dbb0"></span>DBB0</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dbb1"></span>DBB1</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dbb2"></span>DBB2</td>
+<td class="instruction">LD A,($E3EC)</td>
+<td class="comment-1" rowspan="2">Compare *<a href="E3EC.html">PointerVerticalPosition</a> with 50.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dbb5"></span>DBB5</td>
+<td class="instruction">CP $50</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dbb7"></span>DBB7</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Stash the result on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dbb8"></span>DBB8</td>
+<td class="instruction">JR NC,<a href="DBA6.html#dbbd">Handle_Interrupt_UpdateClock</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="DBA6.html#dbbd">Handle_Interrupt_UpdateClock</a> if the pointer is in the lower part of the screen.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="dbba"></span>
+<div class="comments">
+<div class="paragraph">
+The pointer is high up, so move it straight away.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dbba"></span>DBBA</td>
+<td class="instruction">CALL <a href="D963.html">Update_Pointer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D963.html">Update_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="dbbd"></span>
+<div class="comments">
+<div class="paragraph">
+The clock runs all of the time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Interrupt_UpdateClock</td>
+<td class="address-2"><span id="dbbd"></span>DBBD</td>
+<td class="instruction">CALL <a href="DA9C.html">Update_Clock</a></td>
+<td class="comment-1" rowspan="1">Call <a href="DA9C.html">Update_Clock</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dbc0"></span>DBC0</td>
+<td class="instruction">CALL <a href="DA59.html">Display_Clock</a></td>
+<td class="comment-1" rowspan="1">Call <a href="DA59.html">Display_Clock</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dbc3"></span>DBC3</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the result from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dbc4"></span>DBC4</td>
+<td class="instruction">JR C,<a href="DBA6.html#dbc9">Handle_Interrupt_Finish</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="DBA6.html#dbc9">Handle_Interrupt_Finish</a> if the pointer has already been moved.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dbc6"></span>DBC6</td>
+<td class="instruction">CALL <a href="D963.html">Update_Pointer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D963.html">Update_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="dbc9"></span>
+<div class="comments">
+<div class="paragraph">
+The rest can be done at any time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Interrupt_Finish</td>
+<td class="address-2"><span id="dbc9"></span>DBC9</td>
+<td class="instruction">CALL <a href="DA59.html">Display_Clock</a></td>
+<td class="comment-1" rowspan="1">Call <a href="DA59.html">Display_Clock</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dbcc"></span>DBCC</td>
+<td class="instruction">LD A,($E3EC)</td>
+<td class="comment-1" rowspan="3">Call <a href="D353.html">Scroll_Message</a> if *<a href="E3EC.html">PointerVerticalPosition</a> is less than 50, as <a href="D963.html">Update_Pointer</a> only does this when the pointer is lower down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dbcf"></span>DBCF</td>
+<td class="instruction">CP $50</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dbd1"></span>DBD1</td>
+<td class="instruction">CALL C,<a href="D353.html">Scroll_Message</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dbd4"></span>DBD4</td>
+<td class="instruction">CALL <a href="D8B8.html">Read_Controls</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D8B8.html">Read_Controls</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dbd7"></span>DBD7</td>
+<td class="instruction">EI</td>
+<td class="comment-1" rowspan="1">Enable interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dbd8"></span>DBD8</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="10">Restore all of the registers from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dbd9"></span>DBD9</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dbda"></span>DBDA</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dbdb"></span>DBDB</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dbdc"></span>DBDC</td>
+<td class="instruction">POP IY</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dbde"></span>DBDE</td>
+<td class="instruction">POP IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dbe0"></span>DBE0</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dbe1"></span>DBE1</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dbe2"></span>DBE2</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dbe3"></span>DBE3</td>
+<td class="instruction">POP AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dbe4"></span>DBE4</td>
+<td class="instruction">RETI</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="DB6C.html">DB6C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#dba6">Map</a></td>
+<td class="next">
+Next: <a href="DBE6.html">DBE6</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../dec/asm/56230.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

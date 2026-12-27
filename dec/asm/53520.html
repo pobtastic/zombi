@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Routine at 53520</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Routine at 53520. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Routine at 53520" />
+<meta property="og:description" content="Zombi: Routine at 53520. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/53520.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/53520.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Routine at 53520",
+"name": "Zombi: Routine at 53520",
+"description": "Zombi: Routine at 53520. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/53520.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 53520"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/53520.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="53504.html">53504</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#53520">Map</a></td>
+<td class="next">
+Next: <a href="53798.html">53798</a>
+</td>
+</tr>
+</table>
+<div class="description">53520: Reset Game</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="50822.html">Run_Game</a>.
+</div>
+<div class="paragraph">
+Sets up everything for a new game. This covers the variables, the objects, the map, the four characters and the interrupts.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53520"></span>
+<div class="comments">
+<div class="paragraph">
+Clear all of the variables from <a href="58307.html">CurrentCharacterName</a> to <a href="58390.html">RedrawFlag</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Reset_Game</td>
+<td class="address-2"><span id="53520"></span>53520</td>
+<td class="instruction">LD HL,58307</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="58307.html">CurrentCharacterName</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53523"></span>53523</td>
+<td class="instruction">LD BC,84</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">BC</span> of 0084 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label">Reset_Game_ClearVariables_Loop</td>
+<td class="address-2"><span id="53526"></span>53526</td>
+<td class="instruction">LD (HL),0</td>
+<td class="comment-1" rowspan="1">Clear one byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53528"></span>53528</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the next byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53529"></span>53529</td>
+<td class="instruction">DEC BC</td>
+<td class="comment-1" rowspan="1">Decrease the byte counter by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53530"></span>53530</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Jump back to <a href="53520.html#53526">Reset_Game_ClearVariables_Loop</a> until all of the bytes are clear.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53531"></span>53531</td>
+<td class="instruction">OR B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53532"></span>53532</td>
+<td class="instruction">JR NZ,<a href="53520.html#53526">Reset_Game_ClearVariables_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53534"></span>
+<div class="comments">
+<div class="paragraph">
+Put every object back to where it was when the game was loaded.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53534"></span>53534</td>
+<td class="instruction">LD A,111</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">A</span> for all 111 objects.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53536"></span>53536</td>
+<td class="instruction">LD DE,62496</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the objects at <a href="62496.html">Objects</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53539"></span>53539</td>
+<td class="instruction">LD HL,23808</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the copy at <a href="23808.html">ObjectsBackup</a>.</td>
+</tr>
+<tr>
+<td class="asm-label">Reset_Game_RestoreObjects_Loop</td>
+<td class="address-2"><span id="53542"></span>53542</td>
+<td class="instruction">LDI</td>
+<td class="comment-1" rowspan="1">Restore the location of the object.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53544"></span>53544</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="3">Skip the size and the graphic, as these never change.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53545"></span>53545</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53546"></span>53546</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53547"></span>53547</td>
+<td class="instruction">LDI</td>
+<td class="comment-1" rowspan="3">Restore the co-ordinates and the flags.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53549"></span>53549</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53551"></span>53551</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53553"></span>53553</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1">Decrease the objects counter by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53554"></span>53554</td>
+<td class="instruction">JR NZ,<a href="53520.html#53542">Reset_Game_RestoreObjects_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="53520.html#53542">Reset_Game_RestoreObjects_Loop</a> until every object has been restored.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53556"></span>53556</td>
+<td class="instruction">LD HL,57497</td>
+<td class="comment-1" rowspan="2">Write <a href="57497.html">Messaging_Introduction</a> to *<a href="58373.html">MessagePointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53559"></span>53559</td>
+<td class="instruction">LD (58373),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53562"></span>
+<div class="comments">
+<div class="paragraph">
+Put the three trucks back to where they started, along with the rooms and exits around them.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53562"></span>53562</td>
+<td class="instruction">LD HL,57066</td>
+<td class="comment-1" rowspan="2">Write <a href="56961.html#57066">Map_FirstTruck</a> to *<a href="57444.html#57472">RoomLink_FirstTruck</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53565"></span>53565</td>
+<td class="instruction">LD (57472),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53568"></span>53568</td>
+<td class="instruction">LD HL,57038</td>
+<td class="comment-1" rowspan="2">Write <a href="56961.html#57038">Map_SecondTruck</a> to *<a href="57444.html#57478">RoomLink_SecondTruck</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53571"></span>53571</td>
+<td class="instruction">LD (57478),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53574"></span>53574</td>
+<td class="instruction">LD HL,57017</td>
+<td class="comment-1" rowspan="2">Write <a href="56961.html#57017">Map_ThirdTruck</a> to *<a href="57444.html#57484">RoomLink_ThirdTruck</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53577"></span>53577</td>
+<td class="instruction">LD (57484),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53580"></span>53580</td>
+<td class="instruction">LD A,19</td>
+<td class="comment-1" rowspan="2">Write 19 to *<a href="57297.html#57315">RoomFlags_MainEntranceCorridor</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53582"></span>53582</td>
+<td class="instruction">LD (57315),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53585"></span>53585</td>
+<td class="instruction">LD A,11</td>
+<td class="comment-1" rowspan="2">Write 11 to *<a href="57297.html#57327">RoomFlags_RightEntranceCorridor</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53587"></span>53587</td>
+<td class="instruction">LD (57327),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53590"></span>53590</td>
+<td class="instruction">LD A,43</td>
+<td class="comment-1" rowspan="3">Write 43 to *<a href="57297.html#57328">RoomFlags_LeftEntranceCorridor</a> and *<a href="57297.html#57378">RoomFlags_SecondTruck</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53592"></span>53592</td>
+<td class="instruction">LD (57328),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53595"></span>53595</td>
+<td class="instruction">LD (57378),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53598"></span>53598</td>
+<td class="instruction">LD HL,16717</td>
+<td class="comment-1" rowspan="2">Write 77 and 65 to *<a href="56961.html#57066">Map_FirstTruck</a> and *<a href="56961.html#57067">Map_MainEntrance</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53601"></span>53601</td>
+<td class="instruction">LD (57066),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53604"></span>53604</td>
+<td class="instruction">LD HL,21058</td>
+<td class="comment-1" rowspan="2">Write 66 and 82 to *<a href="56961.html#57037">Map_RightEntrance</a> and *<a href="56961.html#57038">Map_SecondTruck</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53607"></span>53607</td>
+<td class="instruction">LD (57037),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53610"></span>53610</td>
+<td class="instruction">LD A,83</td>
+<td class="comment-1" rowspan="2">Write 83 to *<a href="56961.html#57017">Map_ThirdTruck</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53612"></span>53612</td>
+<td class="instruction">LD (57017),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53615"></span>53615</td>
+<td class="instruction">LD A,64</td>
+<td class="comment-1" rowspan="2">Write 64 to *<a href="56961.html#57025">Map_LeftEntrance</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53617"></span>53617</td>
+<td class="instruction">LD (57025),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53620"></span>
+<div class="comments">
+<div class="paragraph">
+Set up the pointer.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53620"></span>53620</td>
+<td class="instruction">LD HL,56897</td>
+<td class="comment-1" rowspan="2">Write <a href="56897.html">Graphics_ArrowPointer</a> to *<a href="58335.html">PointerGraphic</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53623"></span>53623</td>
+<td class="instruction">LD (58335),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53626"></span>53626</td>
+<td class="instruction">LD HL,20672</td>
+<td class="comment-1" rowspan="3">Write 20672 (screen buffer) to; <ul class="">
+<li>*<a href="58351.html">PreviousPointerScreenAddress</a></li>
+<li>*<a href="58349.html">PointerScreenAddress</a></li>
+</ul></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53629"></span>53629</td>
+<td class="instruction">LD (58351),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53632"></span>53632</td>
+<td class="instruction">LD (58349),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53635"></span>53635</td>
+<td class="instruction">LD HL,45056</td>
+<td class="comment-1" rowspan="2">Set the vertical position to 176 and the horizontal position to 0, using *<a href="58347.html">PointerHorizontalPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53638"></span>53638</td>
+<td class="instruction">LD (58347),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53641"></span>
+<div class="comments">
+<div class="paragraph">
+The game starts at 11:15.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53641"></span>53641</td>
+<td class="instruction">LD HL,1</td>
+<td class="comment-1" rowspan="2">Write 1 to *<a href="58303.html">ClockInterrupts</a> and 0 to *<a href="58304.html">ClockTicks</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53644"></span>53644</td>
+<td class="instruction">LD (58303),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53647"></span>53647</td>
+<td class="instruction">LD HL,4373</td>
+<td class="comment-1" rowspan="2">Write 17 to *<a href="58306.html">ClockHours</a> and 21 to *<a href="58305.html">ClockMinutes</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53650"></span>53650</td>
+<td class="instruction">LD (58305),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53653"></span>
+<div class="comments">
+<div class="paragraph">
+Everyone starts in the same room, at the top of the building.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53653"></span>53653</td>
+<td class="instruction">LD A,4</td>
+<td class="comment-1" rowspan="3">Write 4 to; <ul class="">
+<li>*<a href="58320.html">CurrentMapColumn</a></li>
+<li>*<a href="58321.html">CurrentMapRow</a></li>
+</ul></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53655"></span>53655</td>
+<td class="instruction">LD (58320),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53658"></span>53658</td>
+<td class="instruction">LD (58321),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53661"></span>53661</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Write 3 to *<a href="58302.html">FourthLevelAccess</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53662"></span>53662</td>
+<td class="instruction">LD (58302),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53665"></span>53665</td>
+<td class="instruction">LD A,20</td>
+<td class="comment-1" rowspan="2">Write 20 to *<a href="58371.html">EncounterCountdown</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53667"></span>53667</td>
+<td class="instruction">LD (58371),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53670"></span>53670</td>
+<td class="instruction">LD A,15</td>
+<td class="comment-1" rowspan="2">Write 15 to *<a href="58339.html">EncounterDelay</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53672"></span>53672</td>
+<td class="instruction">LD (58339),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53675"></span>53675</td>
+<td class="instruction">LD A,5</td>
+<td class="comment-1" rowspan="2">Write 5 to *<a href="58319.html">CurrentMapLevel</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53677"></span>53677</td>
+<td class="instruction">LD (58319),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53680"></span>53680</td>
+<td class="instruction">LD HL,57019</td>
+<td class="comment-1" rowspan="2">Write <a href="56961.html#57019">Map_FirstLevelLift</a> to *<a href="58368.html">LiftMapPointer</a>, which is on the first level.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53683"></span>53683</td>
+<td class="instruction">LD (58368),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53686"></span>53686</td>
+<td class="instruction">LD HL,57277</td>
+<td class="comment-1" rowspan="2">Write <a href="56961.html#57277">Map_Roof</a> to *<a href="58317.html">CurrentMapPointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53689"></span>53689</td>
+<td class="instruction">LD (58317),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53692"></span>53692</td>
+<td class="instruction">LD HL,62496</td>
+<td class="comment-1" rowspan="4">Write <a href="62496.html">Objects</a> to; <ul class="">
+<li>*<a href="58379.html">FollowedFromPointer</a></li>
+<li>*<a href="58324.html">HeldObjectPointer</a></li>
+<li>*<a href="58332.html">ContainerObjectPointer</a></li>
+</ul></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53695"></span>53695</td>
+<td class="instruction">LD (58379),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53698"></span>53698</td>
+<td class="instruction">LD (58324),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53701"></span>53701</td>
+<td class="instruction">LD (58332),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53704"></span>53704</td>
+<td class="instruction">LD A,55</td>
+<td class="comment-1" rowspan="4">Write 55 to; <ul class="">
+<li>*<a href="58329.html">FoodLevel</a></li>
+<li>*<a href="58331.html">StaminaLevel</a></li>
+<li>*<a href="58330.html">HealthLevel</a></li>
+</ul></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53706"></span>53706</td>
+<td class="instruction">LD (58329),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53709"></span>53709</td>
+<td class="instruction">LD (58331),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53712"></span>53712</td>
+<td class="instruction">LD (58330),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53715"></span>53715</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="2">Write 1 to *<a href="58301.html">LiftLevel</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53717"></span>53717</td>
+<td class="instruction">LD (58301),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53720"></span>53720</td>
+<td class="instruction">LD A,63</td>
+<td class="comment-1" rowspan="2">Write INK:WHITE, PAPER:WHITE to *<a href="58323.html">CurrentRoomAttribute</a>, which stands for a fully lit room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53722"></span>53722</td>
+<td class="instruction">LD (58323),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53725"></span>
+<div class="comments">
+<div class="paragraph">
+Give all four characters the same starting values. The names are left alone.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53725"></span>53725</td>
+<td class="instruction">LD A,4</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">A</span> for the 4 characters.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53727"></span>53727</td>
+<td class="instruction">LD DE,58402</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="58392.html#58402">Alexandre_Status</a>, which is after the name in the first record.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53730"></span>53730</td>
+<td class="instruction">LD HL,58317</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="58317.html">CurrentMapPointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53733"></span>53733</td>
+<td class="instruction">LD BC,24</td>
+<td class="comment-1" rowspan="1">Set the length in <span class="register">BC</span> to 0024.</td>
+</tr>
+<tr>
+<td class="asm-label">Reset_Game_CopyCharacter_Loop</td>
+<td class="address-2"><span id="53736"></span>53736</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="2">Stash the length and the source on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53737"></span>53737</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53738"></span>53738</td>
+<td class="instruction">LDIR</td>
+<td class="comment-1" rowspan="1">Copy the values into the record.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53740"></span>53740</td>
+<td class="instruction">LD HL,10</td>
+<td class="comment-1" rowspan="3">Skip the name in the next record.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53743"></span>53743</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53744"></span>53744</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53745"></span>53745</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Restore the source and the length from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53746"></span>53746</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53747"></span>53747</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1">Decrease the characters counter by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53748"></span>53748</td>
+<td class="instruction">JR NZ,<a href="53520.html#53736">Reset_Game_CopyCharacter_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="53520.html#53736">Reset_Game_CopyCharacter_Loop</a> until all four characters are ready.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53750"></span>
+<div class="comments">
+<div class="paragraph">
+Load the first character. Alexandre is the only one who starts with an item, which is the helicopter key (67).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53750"></span>53750</td>
+<td class="instruction">CALL <a href="56502.html">Get_Character_Record</a></td>
+<td class="comment-1" rowspan="1">Call <a href="56502.html">Get_Character_Record</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53753"></span>53753</td>
+<td class="instruction">LDIR</td>
+<td class="comment-1" rowspan="1">Copy the record to <a href="58307.html">CurrentCharacterName</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53755"></span>53755</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="2">Write 1 to *<a href="58328.html">ItemsCarried</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53757"></span>53757</td>
+<td class="instruction">LD (58328),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53760"></span>53760</td>
+<td class="instruction">CALL <a href="56525.html">Save_Character</a></td>
+<td class="comment-1" rowspan="1">Call <a href="56525.html">Save_Character</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53763"></span>
+<div class="comments">
+<div class="paragraph">
+Set up the interrupts. Filling the whole table with the same byte means that it doesn't matter which entry gets used.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53763"></span>53763</td>
+<td class="instruction">LD HL,65024</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="65024.html">InterruptVectorTable</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53766"></span>53766</td>
+<td class="instruction">LD BC,253</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> of 0, which is 256 bytes, and set <span class="register">C</span> to 253.</td>
+</tr>
+<tr>
+<td class="asm-label">Reset_Game_FillVectorTable_Loop</td>
+<td class="address-2"><span id="53769"></span>53769</td>
+<td class="instruction">LD (HL),C</td>
+<td class="comment-1" rowspan="1">Write 253 to the table.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53770"></span>53770</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the next byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53771"></span>53771</td>
+<td class="instruction">DJNZ <a href="53520.html#53769">Reset_Game_FillVectorTable_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the byte counter by one and loop back to <a href="53520.html#53769">Reset_Game_FillVectorTable_Loop</a> until the table is full.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53773"></span>53773</td>
+<td class="instruction">LD (HL),C</td>
+<td class="comment-1" rowspan="1">Write one more, as an address uses two bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53774"></span>53774</td>
+<td class="instruction">LD A,195</td>
+<td class="comment-1" rowspan="2">Write the opcode for a jump to *<a href="65021.html">InterruptJump</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53776"></span>53776</td>
+<td class="instruction">LD (65021),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53779"></span>53779</td>
+<td class="instruction">LD HL,56230</td>
+<td class="comment-1" rowspan="2">Write <a href="56230.html">Handle_Interrupt</a> as the address to jump to.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53782"></span>53782</td>
+<td class="instruction">LD (65022),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53785"></span>53785</td>
+<td class="instruction">LD A,254</td>
+<td class="comment-1" rowspan="2">Point the interrupt register at <a href="65024.html">InterruptVectorTable</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53787"></span>53787</td>
+<td class="instruction">LD I,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53789"></span>53789</td>
+<td class="instruction">IM 2</td>
+<td class="comment-1" rowspan="1">Set interrupt mode 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53791"></span>53791</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="2">Write 1 to *<a href="58387.html">PointerEnabledFlag</a> to show the pointer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53793"></span>53793</td>
+<td class="instruction">LD (58387),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53796"></span>53796</td>
+<td class="instruction">EI</td>
+<td class="comment-1" rowspan="1">Enable interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53797"></span>53797</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="53504.html">53504</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#53520">Map</a></td>
+<td class="next">
+Next: <a href="53798.html">53798</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../../asm/D110.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

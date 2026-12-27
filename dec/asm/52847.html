@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Routine at 52847</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Routine at 52847. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Routine at 52847" />
+<meta property="og:description" content="Zombi: Routine at 52847. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/52847.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/52847.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Routine at 52847",
+"name": "Zombi: Routine at 52847",
+"description": "Zombi: Routine at 52847. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/52847.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 52847"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/52847.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="52840.html">52840</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#52847">Map</a></td>
+<td class="next">
+Next: <a href="52886.html">52886</a>
+</td>
+</tr>
+</table>
+<div class="description">52847: Drop All Items</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="50822.html">Run_Game</a> and <a href="52987.html">Move_Character</a>.
+</div>
+<div class="paragraph">
+The current character has died. Leaves everything they were carrying in the room, and adds one to the number of dead characters.
+</div>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">E</td>
+<td class="register-desc">Character number</td>
+</tr>
+<tr>
+<td class="register">C</td>
+<td class="register-desc">Room number</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Drop_All_Items</td>
+<td class="address-2"><span id="52847"></span>52847</td>
+<td class="instruction">LD HL,58385</td>
+<td class="comment-1" rowspan="2">Increase *<a href="58385.html">DeadCharacters</a> by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52850"></span>52850</td>
+<td class="instruction">INC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52851"></span>52851</td>
+<td class="instruction">LD A,(58322)</td>
+<td class="comment-1" rowspan="2">Copy the current room from *<a href="58322.html">CurrentRoom</a> into <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52854"></span>52854</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52855"></span>52855</td>
+<td class="instruction">LD A,(58342)</td>
+<td class="comment-1" rowspan="2">Copy the character number from *<a href="58342.html">CurrentCharacter</a> into <span class="register">E</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52858"></span>52858</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52859"></span>52859</td>
+<td class="instruction">ADD A,252</td>
+<td class="comment-1" rowspan="2">Convert it into the location for objects which the character is holding, and keep it in <span class="register">D</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52861"></span>52861</td>
+<td class="instruction">LD D,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52862"></span>52862</td>
+<td class="instruction">LD HL,62496</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="62496.html">Objects</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52865"></span>52865</td>
+<td class="instruction">LD B,111</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for all 111 objects.</td>
+</tr>
+<tr>
+<td class="asm-label">Drop_All_Items_Loop</td>
+<td class="address-2"><span id="52867"></span>52867</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="52847.html#52878">Drop_All_Items_Skip</a> if the character isn't holding this object.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52868"></span>52868</td>
+<td class="instruction">CP D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52869"></span>52869</td>
+<td class="instruction">JR NZ,<a href="52847.html#52878">Drop_All_Items_Skip</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52871"></span>52871</td>
+<td class="instruction">CALL <a href="51144.html">Place_Object</a></td>
+<td class="comment-1" rowspan="1">Call <a href="51144.html">Place_Object</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52874"></span>52874</td>
+<td class="instruction">LD A,2</td>
+<td class="comment-1" rowspan="1">Set the distance to the next object to 2, as the call has already moved <span class="register">HL</span> by 5.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52876"></span>52876</td>
+<td class="instruction">JR <a href="52847.html#52880">Drop_All_Items_Next</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="52847.html#52880">Drop_All_Items_Next</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52878"></span>
+<div class="comments">
+<div class="paragraph">
+This object isn't affected.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Drop_All_Items_Skip</td>
+<td class="address-2"><span id="52878"></span>52878</td>
+<td class="instruction">LD A,7</td>
+<td class="comment-1" rowspan="1">Set the distance to the next object to 7.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52880"></span>
+<div class="comments">
+<div class="paragraph">
+Carry on with the next object.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Drop_All_Items_Next</td>
+<td class="address-2"><span id="52880"></span>52880</td>
+<td class="instruction">CALL <a href="55641.html">Add_Offset</a></td>
+<td class="comment-1" rowspan="1">Move on to the next object using <a href="55641.html">Add_Offset</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52883"></span>52883</td>
+<td class="instruction">DJNZ <a href="52847.html#52867">Drop_All_Items_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the objects counter by one and loop back to <a href="52847.html#52867">Drop_All_Items_Loop</a> until they have all been tested.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52885"></span>52885</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="52840.html">52840</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#52847">Map</a></td>
+<td class="next">
+Next: <a href="52886.html">52886</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../../asm/CE6F.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

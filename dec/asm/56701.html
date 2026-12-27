@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Routine at 56701</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Routine at 56701. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Routine at 56701" />
+<meta property="og:description" content="Zombi: Routine at 56701. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/56701.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/56701.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Routine at 56701",
+"name": "Zombi: Routine at 56701",
+"description": "Zombi: Routine at 56701. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/56701.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 56701"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/56701.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56671.html">56671</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56701">Map</a></td>
+<td class="next">
+Next: <a href="56783.html">56783</a>
+</td>
+</tr>
+</table>
+<div class="description">56701: Display Container Object</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="50822.html">Run_Game</a> and <a href="56532.html">Load_Character</a>.
+</div>
+<div class="paragraph">
+Draws the current object from inside the open container, if there is one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Display_Container_Object</td>
+<td class="address-2"><span id="56701"></span>56701</td>
+<td class="instruction">LD HL,20533</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at 20533 (screen buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56704"></span>56704</td>
+<td class="instruction">LD E,0</td>
+<td class="comment-1" rowspan="1">Set the byte to write to 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56706"></span>56706</td>
+<td class="instruction">LD BC,8196</td>
+<td class="comment-1" rowspan="1">Set a height of 32 and a width of 4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56709"></span>56709</td>
+<td class="instruction">CALL <a href="56818.html">Fill_Screen_Area</a></td>
+<td class="comment-1" rowspan="1">Call <a href="56818.html">Fill_Screen_Area</a> to clear what was there before.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56712"></span>
+<div class="comments">
+<div class="paragraph">
+An open container which is being held is used before one in the room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56712"></span>56712</td>
+<td class="instruction">LD A,(58365)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="56701.html#56724">Display_Container_Object_FindObject</a> if *<a href="58365.html">HeldContainer</a> is set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56715"></span>56715</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56716"></span>56716</td>
+<td class="instruction">JR NZ,<a href="56701.html#56724">Display_Container_Object_FindObject</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56718"></span>56718</td>
+<td class="instruction">LD A,(58364)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="56701.html#56782">Display_Container_Object_Return</a> if *<a href="58364.html">RoomContainer</a> shows that there isn't one in the room either.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56721"></span>56721</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56722"></span>56722</td>
+<td class="instruction">JR Z,<a href="56701.html#56782">Display_Container_Object_Return</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56724"></span>
+<div class="comments">
+<div class="paragraph">
+Look for something inside the container, starting with the last one which was shown.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Display_Container_Object_FindObject</td>
+<td class="address-2"><span id="56724"></span>56724</td>
+<td class="instruction">OR %10000000</td>
+<td class="comment-1" rowspan="1">Set bit 7 of the container number.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56726"></span>56726</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">Copy the location into <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56727"></span>56727</td>
+<td class="instruction">LD HL,(58332)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="58332.html">ContainerObjectPointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56730"></span>56730</td>
+<td class="instruction">LD E,2</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">E</span> of 2, so that every object is searched even when starting part of the way through.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56732"></span>56732</td>
+<td class="instruction">LD A,(58334)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="58334.html">ContainerObject</a> into <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56735"></span>56735</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label">Display_Container_Object_Loop</td>
+<td class="address-2"><span id="56736"></span>56736</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="56701.html#56756">Display_Container_Object_Next</a> if this object isn't in the container.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56737"></span>56737</td>
+<td class="instruction">CP C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56738"></span>56738</td>
+<td class="instruction">JR NZ,<a href="56701.html#56756">Display_Container_Object_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56740"></span>56740</td>
+<td class="instruction">LD (58332),HL</td>
+<td class="comment-1" rowspan="1">Write the object pointer to *<a href="58332.html">ContainerObjectPointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56743"></span>56743</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="2">Write the object number to *<a href="58334.html">ContainerObject</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56744"></span>56744</td>
+<td class="instruction">LD (58334),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56747"></span>56747</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="4">These four instructions have no effect.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56748"></span>56748</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56749"></span>56749</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56750"></span>56750</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56751"></span>56751</td>
+<td class="instruction">CALL <a href="56172.html">Draw_Object</a></td>
+<td class="comment-1" rowspan="1">Call <a href="56172.html">Draw_Object</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56754"></span>56754</td>
+<td class="instruction">EI</td>
+<td class="comment-1" rowspan="1">Enable interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56755"></span>56755</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56756"></span>
+<div class="comments">
+<div class="paragraph">
+Try the next object.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Display_Container_Object_Next</td>
+<td class="address-2"><span id="56756"></span>56756</td>
+<td class="instruction">LD A,7</td>
+<td class="comment-1" rowspan="2">Move on to the next object using <a href="55641.html">Add_Offset</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56758"></span>56758</td>
+<td class="instruction">CALL <a href="55641.html">Add_Offset</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56761"></span>56761</td>
+<td class="instruction">INC B</td>
+<td class="comment-1" rowspan="1">Increase the object number by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56762"></span>56762</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="3">Jump back to <a href="56701.html#56736">Display_Container_Object_Loop</a> if this isn't the end of the objects.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56763"></span>56763</td>
+<td class="instruction">CP 111</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56765"></span>56765</td>
+<td class="instruction">JR NZ,<a href="56701.html#56736">Display_Container_Object_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56767"></span>56767</td>
+<td class="instruction">LD HL,62496</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="62496.html">Objects</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56770"></span>56770</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="1">Set the object number to 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56772"></span>56772</td>
+<td class="instruction">DEC E</td>
+<td class="comment-1" rowspan="1">Decrease the counter by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56773"></span>56773</td>
+<td class="instruction">JR NZ,<a href="56701.html#56736">Display_Container_Object_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="56701.html#56736">Display_Container_Object_Loop</a> to search from the beginning, but only once.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56775"></span>
+<div class="comments">
+<div class="paragraph">
+The container is empty.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56775"></span>56775</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="58334.html">ContainerObject</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56776"></span>56776</td>
+<td class="instruction">LD (58334),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56779"></span>56779</td>
+<td class="instruction">LD (58332),HL</td>
+<td class="comment-1" rowspan="1">Write <a href="62496.html">Objects</a> to *<a href="58332.html">ContainerObjectPointer</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56782"></span>
+<div class="comments">
+<div class="paragraph">
+There is nothing else to draw.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Display_Container_Object_Return</td>
+<td class="address-2"><span id="56782"></span>56782</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56671.html">56671</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56701">Map</a></td>
+<td class="next">
+Next: <a href="56783.html">56783</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../../asm/DD7D.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Routine at D940</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Routine at D940. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Routine at D940" />
+<meta property="og:description" content="Zombi: Routine at D940. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/D940.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/D940.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Routine at D940",
+"name": "Zombi: Routine at D940",
+"description": "Zombi: Routine at D940. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/D940.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at D940"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/D940.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D93F.html">D93F</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d940">Map</a></td>
+<td class="next">
+Next: <a href="D959.html">D959</a>
+</td>
+</tr>
+</table>
+<div class="description">D940: Save Pointer Background</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="D96E.html">Draw_Pointer</a>.
+</div>
+<div class="paragraph">
+Copies the part of the screen which is about to be covered by the pointer to <a href="E384.html">PointerBackground</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Save_Pointer_Background</td>
+<td class="address-2"><span id="d940"></span>D940</td>
+<td class="instruction">LD HL,($E3ED)</td>
+<td class="comment-1" rowspan="1">Fetch the screen position of the pointer from *<a href="E3ED.html">PointerScreenAddress</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d943"></span>D943</td>
+<td class="instruction">LD DE,$E384</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="E384.html">PointerBackground</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d946"></span>D946</td>
+<td class="instruction">LD B,$10</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the 10 rows of the pointer.</td>
+</tr>
+<tr>
+<td class="asm-label">Save_Pointer_Background_Loop</td>
+<td class="address-2"><span id="d948"></span>D948</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the row counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d949"></span>D949</td>
+<td class="instruction">LDI</td>
+<td class="comment-1" rowspan="3">Copy 03 bytes from the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d94b"></span>D94B</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d94d"></span>D94D</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d94f"></span>D94F</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="3">Move back to the start of the row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d950"></span>D950</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d951"></span>D951</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d952"></span>D952</td>
+<td class="instruction">CALL <a href="D826.html">Step_Screen_Row_Down</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D826.html">Step_Screen_Row_Down</a> to move down one row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d955"></span>D955</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the row counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d956"></span>D956</td>
+<td class="instruction">DJNZ <a href="D940.html#d948">Save_Pointer_Background_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one and loop back to <a href="D940.html#d948">Save_Pointer_Background_Loop</a> until every row is saved.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d958"></span>D958</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D93F.html">D93F</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d940">Map</a></td>
+<td class="next">
+Next: <a href="D959.html">D959</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../dec/asm/55616.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

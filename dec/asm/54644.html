@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Routine at 54644</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Routine at 54644. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Routine at 54644" />
+<meta property="og:description" content="Zombi: Routine at 54644. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/54644.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/54644.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Routine at 54644",
+"name": "Zombi: Routine at 54644",
+"description": "Zombi: Routine at 54644. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/54644.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 54644"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/54644.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54614.html">54614</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54644">Map</a></td>
+<td class="next">
+Next: <a href="54753.html">54753</a>
+</td>
+</tr>
+</table>
+<div class="description">54644: Display Game Won</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="50822.html">Run_Game</a>.
+</div>
+<div class="paragraph">
+Slides the picture down off the play area, waits for the message to finish and then starts a new game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Display_Game_Won</td>
+<td class="address-2"><span id="54644"></span>54644</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="58387.html">PointerEnabledFlag</a> to hide the pointer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54645"></span>54645</td>
+<td class="instruction">LD (58387),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54648"></span>54648</td>
+<td class="instruction">HALT</td>
+<td class="comment-1" rowspan="1">Wait for the next interrupt.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54649"></span>54649</td>
+<td class="instruction">LD C,79</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">C</span> of 79 rows to slide the picture down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54651"></span>54651</td>
+<td class="instruction">LD DE,16545</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at 16545 (screen buffer).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="54654"></span>
+<div class="comments">
+<div class="paragraph">
+Slide the picture down by one row, with a short delay each time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Display_Game_Won_Row</td>
+<td class="address-2"><span id="54654"></span>54654</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="2">Stash the row counter and the screen position on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54655"></span>54655</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54656"></span>54656</td>
+<td class="instruction">HALT</td>
+<td class="comment-1" rowspan="1">Wait for the next interrupt.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54657"></span>54657</td>
+<td class="instruction">LD HL,2048</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">HL</span> of 2048 for the delay.</td>
+</tr>
+<tr>
+<td class="asm-label">Display_Game_Won_Delay_Loop</td>
+<td class="address-2"><span id="54660"></span>54660</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1">Decrease the delay counter by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54661"></span>54661</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="3">Jump back to <a href="54644.html#54660">Display_Game_Won_Delay_Loop</a> until the delay counter is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54662"></span>54662</td>
+<td class="instruction">OR H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54663"></span>54663</td>
+<td class="instruction">JR NZ,<a href="54644.html#54660">Display_Game_Won_Delay_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="54665"></span>
+<div class="comments">
+<div class="paragraph">
+Clear the row at the top of the picture, as nothing else will be drawn there.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54665"></span>54665</td>
+<td class="instruction">LD L,E</td>
+<td class="comment-1" rowspan="2">Copy the screen position into <span class="register">HL</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54666"></span>54666</td>
+<td class="instruction">LD H,D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54667"></span>54667</td>
+<td class="instruction">LD B,5</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the 5 groups of 4 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label">Display_Game_Won_ClearRow_Loop</td>
+<td class="address-2"><span id="54669"></span>54669</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="9">Clear 4 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54670"></span>54670</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54671"></span>54671</td>
+<td class="instruction">INC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54672"></span>54672</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54673"></span>54673</td>
+<td class="instruction">INC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54674"></span>54674</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54675"></span>54675</td>
+<td class="instruction">INC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54676"></span>54676</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54677"></span>54677</td>
+<td class="instruction">INC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54678"></span>54678</td>
+<td class="instruction">DJNZ <a href="54644.html#54669">Display_Game_Won_ClearRow_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="54644.html#54669">Display_Game_Won_ClearRow_Loop</a> until the row is clear.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="54680"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the rest of the picture below it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54680"></span>54680</td>
+<td class="instruction">LD HL,59936</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="59936.html">RoomBuffer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54683"></span>54683</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">A</span> for the number of rows left.</td>
+</tr>
+<tr>
+<td class="asm-label">Display_Game_Won_CopyRow_Loop</td>
+<td class="address-2"><span id="54684"></span>54684</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Stash the rows left on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54685"></span>54685</td>
+<td class="instruction">CALL <a href="55367.html">Step_ScreenRowDown_Destination</a></td>
+<td class="comment-1" rowspan="1">Call <a href="55367.html">Step_ScreenRowDown_Destination</a> to move down one row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54688"></span>54688</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="1">Stash the screen position on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54689"></span>54689</td>
+<td class="instruction">LDI</td>
+<td class="comment-1" rowspan="20">Copy one row of 20 bytes to the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54691"></span>54691</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54693"></span>54693</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54695"></span>54695</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54697"></span>54697</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54699"></span>54699</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54701"></span>54701</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54703"></span>54703</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54705"></span>54705</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54707"></span>54707</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54709"></span>54709</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54711"></span>54711</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54713"></span>54713</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54715"></span>54715</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54717"></span>54717</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54719"></span>54719</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54721"></span>54721</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54723"></span>54723</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54725"></span>54725</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54727"></span>54727</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54729"></span>54729</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="2">Restore the screen position and the rows left from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54730"></span>54730</td>
+<td class="instruction">POP AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54731"></span>54731</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1">Decrease the rows left by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54732"></span>54732</td>
+<td class="instruction">JR NZ,<a href="54644.html#54684">Display_Game_Won_CopyRow_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="54644.html#54684">Display_Game_Won_CopyRow_Loop</a> until the picture has been drawn.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="54734"></span>
+<div class="comments">
+<div class="paragraph">
+Start one row lower the next time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54734"></span>54734</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Restore the screen position from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54735"></span>54735</td>
+<td class="instruction">CALL <a href="55367.html">Step_ScreenRowDown_Destination</a></td>
+<td class="comment-1" rowspan="1">Call <a href="55367.html">Step_ScreenRowDown_Destination</a> to move down one row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54738"></span>54738</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the row counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54739"></span>54739</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54740"></span>54740</td>
+<td class="instruction">JR NZ,<a href="54644.html#54654">Display_Game_Won_Row</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="54644.html#54654">Display_Game_Won_Row</a> until the picture has gone.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="54742"></span>
+<div class="comments">
+<div class="paragraph">
+Give the player time to read the message.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Display_Game_Won_Wait_Loop</td>
+<td class="address-2"><span id="54742"></span>54742</td>
+<td class="instruction">LD HL,(58373)</td>
+<td class="comment-1" rowspan="4">Jump back to <a href="54644.html#54742">Display_Game_Won_Wait_Loop</a> until the message at *<a href="58373.html">MessagePointer</a> has finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54745"></span>54745</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54746"></span>54746</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54747"></span>54747</td>
+<td class="instruction">JP P,<a href="54644.html#54742">Display_Game_Won_Wait_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54750"></span>54750</td>
+<td class="instruction">JP <a href="50822.html">Run_Game</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="50822.html">Run_Game</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54614.html">54614</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54644">Map</a></td>
+<td class="next">
+Next: <a href="54753.html">54753</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../../asm/D574.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

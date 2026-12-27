@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Routine at 54199</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Routine at 54199. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Routine at 54199" />
+<meta property="og:description" content="Zombi: Routine at 54199. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/54199.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/54199.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Routine at 54199",
+"name": "Zombi: Routine at 54199",
+"description": "Zombi: Routine at 54199. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/54199.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 54199"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/54199.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54160.html">54160</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54199">Map</a></td>
+<td class="next">
+Next: <a href="54270.html">54270</a>
+</td>
+</tr>
+</table>
+<div class="description">54199: Display Portrait</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="54160.html">Display_Portraits</a>.
+</div>
+<div class="paragraph">
+Draws one portrait, which gets shorter as the character gets weaker. <a href="58528.html">Graphics_Cross</a> or <a href="59424.html">Graphics_DeadPortraits</a> is drawn if the character is dead.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">DE</td>
+<td class="register-desc">Screen buffer address</td>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Pointer to the portrait graphic</td>
+</tr>
+<tr>
+<td class="register">IY</td>
+<td class="register-desc">Pointer into the character record</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Display_Portrait</td>
+<td class="address-2"><span id="54199"></span>54199</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="2">Stash the screen position and the portrait pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54200"></span>54200</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54201"></span>54201</td>
+<td class="instruction">LD A,(IY+0)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="54199.html#54233">Display_Portrait_TestHeight</a> if the character is still alive.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54204"></span>54204</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54205"></span>54205</td>
+<td class="instruction">JR NZ,<a href="54199.html#54233">Display_Portrait_TestHeight</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="54207"></span>
+<div class="comments">
+<div class="paragraph">
+The character is dead, so test how they died.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54207"></span>54207</td>
+<td class="instruction">LD C,(IY-14)</td>
+<td class="comment-1" rowspan="3">Fetch the current room of the character from the map.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54210"></span>54210</td>
+<td class="instruction">LD B,(IY-13)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54213"></span>54213</td>
+<td class="instruction">LD A,(BC)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54214"></span>54214</td>
+<td class="instruction">CP 79</td>
+<td class="comment-1" rowspan="2">Jump to <a href="54199.html#54226">Display_Portrait_Cross</a> if this isn't the crowd of zombies (room 79).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54216"></span>54216</td>
+<td class="instruction">JR NZ,<a href="54199.html#54226">Display_Portrait_Cross</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54218"></span>54218</td>
+<td class="instruction">LD BC,36128</td>
+<td class="comment-1" rowspan="2">Move the portrait pointer from <a href="23296.html">PortraitsBuffer</a> to the same place in <a href="59424.html">Graphics_DeadPortraits</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54221"></span>54221</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54222"></span>54222</td>
+<td class="instruction">LD B,32</td>
+<td class="comment-1" rowspan="1">Set a height of 32.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54224"></span>54224</td>
+<td class="instruction">JR <a href="54199.html#54262">Display_Portrait_Draw</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="54199.html#54262">Display_Portrait_Draw</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="54226"></span>
+<div class="comments">
+<div class="paragraph">
+They died inside the building.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Display_Portrait_Cross</td>
+<td class="address-2"><span id="54226"></span>54226</td>
+<td class="instruction">LD HL,58528</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="58528.html">Graphics_Cross</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54229"></span>54229</td>
+<td class="instruction">LD B,32</td>
+<td class="comment-1" rowspan="1">Set a height of 32.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54231"></span>54231</td>
+<td class="instruction">JR <a href="54199.html#54262">Display_Portrait_Draw</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="54199.html#54262">Display_Portrait_Draw</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="54233"></span>
+<div class="comments">
+<div class="paragraph">
+The height of the portrait shows how strong the character is, with the top of it going first.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Display_Portrait_TestHeight</td>
+<td class="address-2"><span id="54233"></span>54233</td>
+<td class="instruction">ADD A,9</td>
+<td class="comment-1" rowspan="2">Work out the height from the stamina level, by adding 9 and dividing by 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54235"></span>54235</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54237"></span>54237</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Stash the height on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54238"></span>54238</td>
+<td class="instruction">SUB 32</td>
+<td class="comment-1" rowspan="1">Subtract 32 for a full portrait.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54240"></span>54240</td>
+<td class="instruction">JR Z,<a href="54199.html#54260">Display_Portrait_SetHeight</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="54199.html#54260">Display_Portrait_SetHeight</a> if there is nothing missing.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54242"></span>54242</td>
+<td class="instruction">NEG</td>
+<td class="comment-1" rowspan="2">Set a counter in <span class="register">C</span> for the number of rows to clear.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54244"></span>54244</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="54245"></span>
+<div class="comments">
+<div class="paragraph">
+Clear the rows above the portrait.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Display_Portrait_ClearRow</td>
+<td class="address-2"><span id="54245"></span>54245</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="1">Stash the screen position on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54246"></span>54246</td>
+<td class="instruction">LD B,4</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the 4 bytes in each row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54248"></span>54248</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">Set <span class="register">A</span> to 0 for clearing the row.</td>
+</tr>
+<tr>
+<td class="asm-label">Display_Portrait_ClearByte_Loop</td>
+<td class="address-2"><span id="54249"></span>54249</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="1">Clear one byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54250"></span>54250</td>
+<td class="instruction">INC E</td>
+<td class="comment-1" rowspan="1">Move right by one byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54251"></span>54251</td>
+<td class="instruction">DJNZ <a href="54199.html#54249">Display_Portrait_ClearByte_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the byte counter by one and loop back to <a href="54199.html#54249">Display_Portrait_ClearByte_Loop</a> until the row is clear.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54253"></span>54253</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Restore the screen position from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54254"></span>54254</td>
+<td class="instruction">CALL <a href="55367.html">Step_ScreenRowDown_Destination</a></td>
+<td class="comment-1" rowspan="1">Call <a href="55367.html">Step_ScreenRowDown_Destination</a> to move down one row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54257"></span>54257</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54258"></span>54258</td>
+<td class="instruction">JR NZ,<a href="54199.html#54245">Display_Portrait_ClearRow</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="54199.html#54245">Display_Portrait_ClearRow</a> until all of the missing rows are clear.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="54260"></span>
+<div class="comments">
+<div class="paragraph">
+Draw what is left of the portrait below them.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Display_Portrait_SetHeight</td>
+<td class="address-2"><span id="54260"></span>54260</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="2">Restore the height from the stack into <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54261"></span>54261</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="54262"></span>
+<div class="comments">
+<div class="paragraph">
+All three types of portrait are drawn here.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Display_Portrait_Draw</td>
+<td class="address-2"><span id="54262"></span>54262</td>
+<td class="instruction">LD C,4</td>
+<td class="comment-1" rowspan="1">Set a width of 4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54264"></span>54264</td>
+<td class="instruction">CALL <a href="56428.html">Draw_Inverted_Graphic</a></td>
+<td class="comment-1" rowspan="1">Call <a href="56428.html">Draw_Inverted_Graphic</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54267"></span>54267</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Restore the portrait pointer and the screen position from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54268"></span>54268</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54269"></span>54269</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54160.html">54160</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54199">Map</a></td>
+<td class="next">
+Next: <a href="54270.html">54270</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../../asm/D3B7.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

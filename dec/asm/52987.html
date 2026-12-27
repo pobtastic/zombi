@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Routine at 52987</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Routine at 52987. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Routine at 52987" />
+<meta property="og:description" content="Zombi: Routine at 52987. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/52987.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/52987.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Routine at 52987",
+"name": "Zombi: Routine at 52987",
+"description": "Zombi: Routine at 52987. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/52987.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 52987"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/52987.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="52958.html">52958</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#52987">Map</a></td>
+<td class="next">
+Next: <a href="53356.html">53356</a>
+</td>
+</tr>
+</table>
+<div class="description">52987: Move Character</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="50822.html">Run_Game</a>.
+</div>
+<div class="paragraph">
+Moves the current character to the next room, if there is a way through. Moving to a place on the map which has no room is fatal.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">C</td>
+<td class="register-desc">Direction (one bit for each)</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">F</td>
+<td class="register-desc">The zero flag is set if the character has not moved</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Character</td>
+<td class="address-2"><span id="52987"></span>52987</td>
+<td class="instruction">LD HL,(58317)</td>
+<td class="comment-1" rowspan="1">Fetch the current place on the map from *<a href="58317.html">CurrentMapPointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52990"></span>52990</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="2">Stash it on the stack twice. One of these is used at the end, to test if the character has moved.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52991"></span>52991</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52992"></span>52992</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Fetch the current room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52993"></span>52993</td>
+<td class="instruction">LD HL,57296</td>
+<td class="comment-1" rowspan="5">Fetch the flags for the room from <a href="57297.html">Table_RoomFlags</a> into <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52996"></span>52996</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52997"></span>52997</td>
+<td class="instruction">LD D,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52999"></span>52999</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53000"></span>53000</td>
+<td class="instruction">LD B,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53001"></span>53001</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the place on the map from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53002"></span>53002</td>
+<td class="instruction">CALL <a href="54533.html">Find_Room_Link</a></td>
+<td class="comment-1" rowspan="1">Call <a href="54533.html">Find_Room_Link</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53005"></span>53005</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="2">Copy the place on the map into <span class="register">IX</span> (using the stack).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53006"></span>53006</td>
+<td class="instruction">POP IX</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53008"></span>
+<div class="comments">
+<div class="paragraph">
+Each bit of the direction is tested in turn. If there was a link then none of them are set, and <span class="register">HL</span> already points at the new room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53008"></span>53008</td>
+<td class="instruction">SRL C</td>
+<td class="comment-1" rowspan="1">Move bit 0 of the direction into the carry flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53010"></span>53010</td>
+<td class="instruction">JR NC,<a href="52987.html#53077">Move_Character_TestLeft</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="52987.html#53077">Move_Character_TestLeft</a> if the character isn't moving right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53012"></span>53012</td>
+<td class="instruction">BIT 4,B</td>
+<td class="comment-1" rowspan="2">Jump to <a href="52987.html#53077">Move_Character_TestLeft</a> if bit 4 of the room flags shows that there is no way out on the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53014"></span>53014</td>
+<td class="instruction">JR NZ,<a href="52987.html#53077">Move_Character_TestLeft</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53016"></span>53016</td>
+<td class="instruction">LD A,(IX+0)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="52987.html#53054">Move_Character_TestRight</a> if this isn't the hardware shop (room 38).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53019"></span>53019</td>
+<td class="instruction">CP 38</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53021"></span>53021</td>
+<td class="instruction">JR NZ,<a href="52987.html#53054">Move_Character_TestRight</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53023"></span>
+<div class="comments">
+<div class="paragraph">
+The way out of the hardware shop (room 38) is to climb down from it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53023"></span>53023</td>
+<td class="instruction">LD A,(62530)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="52987.html#53077">Move_Character_TestLeft</a> if the hardware shop window (4) is closed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53026"></span>53026</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53027"></span>53027</td>
+<td class="instruction">JP P,<a href="52987.html#53077">Move_Character_TestLeft</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53030"></span>53030</td>
+<td class="instruction">LD A,(58326)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="52987.html#53333">Move_Character_Die</a> if *<a href="58326.html">HeldObject</a> isn't the rope (30), as the character falls.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53033"></span>53033</td>
+<td class="instruction">CP 30</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53035"></span>53035</td>
+<td class="instruction">JP NZ,<a href="52987.html#53333">Move_Character_Die</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53038"></span>53038</td>
+<td class="instruction">CALL <a href="51120.html">Leave_Rope</a></td>
+<td class="comment-1" rowspan="1">Call <a href="51120.html">Leave_Rope</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53041"></span>53041</td>
+<td class="instruction">LD DE,65480</td>
+<td class="comment-1" rowspan="2">Move down by one level on the map.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53044"></span>53044</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53045"></span>53045</td>
+<td class="instruction">LD A,(58319)</td>
+<td class="comment-1" rowspan="3">Decrease *<a href="58319.html">CurrentMapLevel</a> by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53048"></span>53048</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53049"></span>53049</td>
+<td class="instruction">LD (58319),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53052"></span>53052</td>
+<td class="instruction">JR <a href="52987.html#53061">Move_Character_Right</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="52987.html#53061">Move_Character_Right</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53054"></span>
+<div class="comments">
+<div class="paragraph">
+There is nothing special about this room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Character_TestRight</td>
+<td class="address-2"><span id="53054"></span>53054</td>
+<td class="instruction">LD A,(IX+1)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="52987.html#53327">Move_Character_LeaveBuilding</a> if there is no room on the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53057"></span>53057</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53058"></span>53058</td>
+<td class="instruction">JP Z,<a href="52987.html#53327">Move_Character_LeaveBuilding</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53061"></span>
+<div class="comments">
+<div class="paragraph">
+Move to the right, unless this is the edge of the map.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Character_Right</td>
+<td class="address-2"><span id="53061"></span>53061</td>
+<td class="instruction">LD A,(58320)</td>
+<td class="comment-1" rowspan="2">Fetch *<a href="58320.html">CurrentMapColumn</a> and increase it by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53064"></span>53064</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53065"></span>53065</td>
+<td class="instruction">CP 8</td>
+<td class="comment-1" rowspan="2">Jump to <a href="52987.html#53327">Move_Character_LeaveBuilding</a> if this is past the last column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53067"></span>53067</td>
+<td class="instruction">JP Z,<a href="52987.html#53327">Move_Character_LeaveBuilding</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53070"></span>53070</td>
+<td class="instruction">LD (58320),A</td>
+<td class="comment-1" rowspan="1">Write the new column to *<a href="58320.html">CurrentMapColumn</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53073"></span>53073</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move right by one column on the map.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53074"></span>53074</td>
+<td class="instruction">JP <a href="52987.html#53300">Move_Character_SetPlace</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="52987.html#53300">Move_Character_SetPlace</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53077"></span>
+<div class="comments">
+<div class="paragraph">
+The character isn't moving right, so try the left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Character_TestLeft</td>
+<td class="address-2"><span id="53077"></span>53077</td>
+<td class="instruction">SRL C</td>
+<td class="comment-1" rowspan="1">Move the next bit of the direction into the carry flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53079"></span>53079</td>
+<td class="instruction">JR NC,<a href="52987.html#53144">Move_Character_TestDown</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="52987.html#53144">Move_Character_TestDown</a> if the character isn't moving left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53081"></span>53081</td>
+<td class="instruction">BIT 2,B</td>
+<td class="comment-1" rowspan="2">Jump to <a href="52987.html#53144">Move_Character_TestDown</a> if bit 2 of the room flags shows that there is no way out on the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53083"></span>53083</td>
+<td class="instruction">JR NZ,<a href="52987.html#53144">Move_Character_TestDown</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53085"></span>53085</td>
+<td class="instruction">LD A,(IX+0)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="52987.html#53123">Move_Character_TestLeftRoom</a> if this isn't the restaurant (room 35).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53088"></span>53088</td>
+<td class="instruction">CP 35</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53090"></span>53090</td>
+<td class="instruction">JR NZ,<a href="52987.html#53123">Move_Character_TestLeftRoom</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53092"></span>
+<div class="comments">
+<div class="paragraph">
+The way out of the restaurant (room 35) is also to climb down from it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53092"></span>53092</td>
+<td class="instruction">LD A,(62523)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="52987.html#53144">Move_Character_TestDown</a> if the restaurant window (3) is closed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53095"></span>53095</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53096"></span>53096</td>
+<td class="instruction">JP P,<a href="52987.html#53144">Move_Character_TestDown</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53099"></span>53099</td>
+<td class="instruction">LD A,(58326)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="52987.html#53333">Move_Character_Die</a> if *<a href="58326.html">HeldObject</a> isn't the rope (30), as the character falls.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53102"></span>53102</td>
+<td class="instruction">CP 30</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53104"></span>53104</td>
+<td class="instruction">JP NZ,<a href="52987.html#53333">Move_Character_Die</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53107"></span>53107</td>
+<td class="instruction">CALL <a href="51120.html">Leave_Rope</a></td>
+<td class="comment-1" rowspan="1">Call <a href="51120.html">Leave_Rope</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53110"></span>53110</td>
+<td class="instruction">LD A,(58319)</td>
+<td class="comment-1" rowspan="3">Decrease *<a href="58319.html">CurrentMapLevel</a> by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53113"></span>53113</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53114"></span>53114</td>
+<td class="instruction">LD (58319),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53117"></span>53117</td>
+<td class="instruction">LD DE,65480</td>
+<td class="comment-1" rowspan="2">Move down by one level on the map.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53120"></span>53120</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53121"></span>53121</td>
+<td class="instruction">JR <a href="52987.html#53130">Move_Character_Left</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="52987.html#53130">Move_Character_Left</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53123"></span>
+<div class="comments">
+<div class="paragraph">
+There is nothing special about this room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Character_TestLeftRoom</td>
+<td class="address-2"><span id="53123"></span>53123</td>
+<td class="instruction">LD A,(IX-1)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="52987.html#53327">Move_Character_LeaveBuilding</a> if there is no room on the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53126"></span>53126</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53127"></span>53127</td>
+<td class="instruction">JP Z,<a href="52987.html#53327">Move_Character_LeaveBuilding</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53130"></span>
+<div class="comments">
+<div class="paragraph">
+Move to the left, unless this is the edge of the map.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Character_Left</td>
+<td class="address-2"><span id="53130"></span>53130</td>
+<td class="instruction">LD A,(58320)</td>
+<td class="comment-1" rowspan="2">Fetch *<a href="58320.html">CurrentMapColumn</a> and decrease it by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53133"></span>53133</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53134"></span>53134</td>
+<td class="instruction">JP M,<a href="52987.html#53327">Move_Character_LeaveBuilding</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="52987.html#53327">Move_Character_LeaveBuilding</a> if this is before the first column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53137"></span>53137</td>
+<td class="instruction">LD (58320),A</td>
+<td class="comment-1" rowspan="1">Write the new column to *<a href="58320.html">CurrentMapColumn</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53140"></span>53140</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1">Move left by one column on the map.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53141"></span>53141</td>
+<td class="instruction">JP <a href="52987.html#53300">Move_Character_SetPlace</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="52987.html#53300">Move_Character_SetPlace</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53144"></span>
+<div class="comments">
+<div class="paragraph">
+Next is the bottom edge, which either goes down the stairs or backwards.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Character_TestDown</td>
+<td class="address-2"><span id="53144"></span>53144</td>
+<td class="instruction">SRL C</td>
+<td class="comment-1" rowspan="1">Move the next bit of the direction into the carry flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53146"></span>53146</td>
+<td class="instruction">JR NC,<a href="52987.html#53239">Move_Character_TestUp</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="52987.html#53239">Move_Character_TestUp</a> if the character isn't moving this way.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53148"></span>53148</td>
+<td class="instruction">BIT 1,B</td>
+<td class="comment-1" rowspan="2">Jump to <a href="52987.html#53168">Move_Character_TestBackwards</a> if bit 1 of the room flags shows that there is no way down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53150"></span>53150</td>
+<td class="instruction">JR NZ,<a href="52987.html#53168">Move_Character_TestBackwards</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53152"></span>53152</td>
+<td class="instruction">LD A,(58319)</td>
+<td class="comment-1" rowspan="3">Decrease *<a href="58319.html">CurrentMapLevel</a> by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53155"></span>53155</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53156"></span>53156</td>
+<td class="instruction">LD (58319),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53159"></span>53159</td>
+<td class="instruction">LD DE,56</td>
+<td class="comment-1" rowspan="3">Move down by one level on the map.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53162"></span>53162</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53163"></span>53163</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53165"></span>53165</td>
+<td class="instruction">JP <a href="52987.html#53300">Move_Character_SetPlace</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="52987.html#53300">Move_Character_SetPlace</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53168"></span>
+<div class="comments">
+<div class="paragraph">
+There are no stairs down, so go backwards instead.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Character_TestBackwards</td>
+<td class="address-2"><span id="53168"></span>53168</td>
+<td class="instruction">BIT 5,B</td>
+<td class="comment-1" rowspan="2">Jump to <a href="52987.html#53239">Move_Character_TestUp</a> if bit 5 of the room flags shows that there is no way out here.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53170"></span>53170</td>
+<td class="instruction">JR NZ,<a href="52987.html#53239">Move_Character_TestUp</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53172"></span>53172</td>
+<td class="instruction">LD A,(IX+8)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="52987.html#53327">Move_Character_LeaveBuilding</a> if there is no room behind this one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53175"></span>53175</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53176"></span>53176</td>
+<td class="instruction">JP Z,<a href="52987.html#53327">Move_Character_LeaveBuilding</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53179"></span>53179</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="52987.html#53221">Move_Character_Backwards</a> if this room isn't the lift.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53180"></span>53180</td>
+<td class="instruction">CP 63</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53182"></span>53182</td>
+<td class="instruction">JR NZ,<a href="52987.html#53221">Move_Character_Backwards</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53184"></span>
+<div class="comments">
+<div class="paragraph">
+The character is leaving the lift. This only works on the fourth level after they have done it once while holding the lift keys (29).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53184"></span>53184</td>
+<td class="instruction">LD A,(58302)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="52987.html#53212">Move_Character_LeaveLift</a> if *<a href="58302.html">FourthLevelAccess</a> is 4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53187"></span>53187</td>
+<td class="instruction">CP 4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53189"></span>53189</td>
+<td class="instruction">JR Z,<a href="52987.html#53212">Move_Character_LeaveLift</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53191"></span>53191</td>
+<td class="instruction">LD A,(58326)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="52987.html#53205">Move_Character_TestFourthLevel</a> if *<a href="58326.html">HeldObject</a> isn't the lift keys (29).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53194"></span>53194</td>
+<td class="instruction">CP 29</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53196"></span>53196</td>
+<td class="instruction">JR NZ,<a href="52987.html#53205">Move_Character_TestFourthLevel</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53198"></span>53198</td>
+<td class="instruction">LD A,4</td>
+<td class="comment-1" rowspan="2">Write 4 to *<a href="58302.html">FourthLevelAccess</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53200"></span>53200</td>
+<td class="instruction">LD (58302),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53203"></span>53203</td>
+<td class="instruction">JR <a href="52987.html#53212">Move_Character_LeaveLift</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="52987.html#53212">Move_Character_LeaveLift</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53205"></span>
+<div class="comments">
+<div class="paragraph">
+The character doesn't have the object.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Character_TestFourthLevel</td>
+<td class="address-2"><span id="53205"></span>53205</td>
+<td class="instruction">LD A,(58301)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="52987.html#53239">Move_Character_TestUp</a> if *<a href="58301.html">LiftLevel</a> is the fourth level.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53208"></span>53208</td>
+<td class="instruction">CP 4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53210"></span>53210</td>
+<td class="instruction">JR Z,<a href="52987.html#53239">Move_Character_TestUp</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53212"></span>
+<div class="comments">
+<div class="paragraph">
+Leave the lift on the level where it has stopped.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Character_LeaveLift</td>
+<td class="address-2"><span id="53212"></span>53212</td>
+<td class="instruction">LD A,(58301)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="58301.html">LiftLevel</a> to *<a href="58319.html">CurrentMapLevel</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53215"></span>53215</td>
+<td class="instruction">LD (58319),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53218"></span>53218</td>
+<td class="instruction">LD HL,(58368)</td>
+<td class="comment-1" rowspan="1">Fetch the place on the map from *<a href="58368.html">LiftMapPointer</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53221"></span>
+<div class="comments">
+<div class="paragraph">
+Move backwards, unless this is the edge of the map.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Character_Backwards</td>
+<td class="address-2"><span id="53221"></span>53221</td>
+<td class="instruction">LD A,(58321)</td>
+<td class="comment-1" rowspan="2">Fetch *<a href="58321.html">CurrentMapRow</a> and increase it by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53224"></span>53224</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53225"></span>53225</td>
+<td class="instruction">CP 7</td>
+<td class="comment-1" rowspan="2">Jump to <a href="52987.html#53327">Move_Character_LeaveBuilding</a> if this is past the last row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53227"></span>53227</td>
+<td class="instruction">JP Z,<a href="52987.html#53327">Move_Character_LeaveBuilding</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53230"></span>53230</td>
+<td class="instruction">LD (58321),A</td>
+<td class="comment-1" rowspan="1">Write the new row to *<a href="58321.html">CurrentMapRow</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53233"></span>53233</td>
+<td class="instruction">LD DE,8</td>
+<td class="comment-1" rowspan="2">Move on by one row on the map.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53236"></span>53236</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53237"></span>53237</td>
+<td class="instruction">JR <a href="52987.html#53300">Move_Character_SetPlace</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="52987.html#53300">Move_Character_SetPlace</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53239"></span>
+<div class="comments">
+<div class="paragraph">
+The top edge is the last one, which either goes up the stairs or forwards.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Character_TestUp</td>
+<td class="address-2"><span id="53239"></span>53239</td>
+<td class="instruction">SRL C</td>
+<td class="comment-1" rowspan="1">Move the next bit of the direction into the carry flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53241"></span>53241</td>
+<td class="instruction">JR NC,<a href="52987.html#53300">Move_Character_SetPlace</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="52987.html#53300">Move_Character_SetPlace</a> if the character isn't moving this way.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53243"></span>53243</td>
+<td class="instruction">BIT 0,B</td>
+<td class="comment-1" rowspan="2">Jump to <a href="52987.html#53260">Move_Character_TestForwards</a> if bit 0 of the room flags shows that there is no way up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53245"></span>53245</td>
+<td class="instruction">JR NZ,<a href="52987.html#53260">Move_Character_TestForwards</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53247"></span>53247</td>
+<td class="instruction">LD A,(58319)</td>
+<td class="comment-1" rowspan="3">Increase *<a href="58319.html">CurrentMapLevel</a> by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53250"></span>53250</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53251"></span>53251</td>
+<td class="instruction">LD (58319),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53254"></span>53254</td>
+<td class="instruction">LD DE,56</td>
+<td class="comment-1" rowspan="2">Move up by one level on the map.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53257"></span>53257</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53258"></span>53258</td>
+<td class="instruction">JR <a href="52987.html#53300">Move_Character_SetPlace</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="52987.html#53300">Move_Character_SetPlace</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53260"></span>
+<div class="comments">
+<div class="paragraph">
+There are no stairs up, so go forwards instead.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Character_TestForwards</td>
+<td class="address-2"><span id="53260"></span>53260</td>
+<td class="instruction">BIT 3,B</td>
+<td class="comment-1" rowspan="2">Jump to <a href="52987.html#53300">Move_Character_SetPlace</a> if bit 3 of the room flags shows that there is no way out here.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53262"></span>53262</td>
+<td class="instruction">JR NZ,<a href="52987.html#53300">Move_Character_SetPlace</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53264"></span>53264</td>
+<td class="instruction">LD A,(IX-8)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="52987.html#53327">Move_Character_LeaveBuilding</a> if there is no room in front of this one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53267"></span>53267</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53268"></span>53268</td>
+<td class="instruction">JR Z,<a href="52987.html#53327">Move_Character_LeaveBuilding</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53270"></span>53270</td>
+<td class="instruction">CP 63</td>
+<td class="comment-1" rowspan="2">Jump to <a href="52987.html#53284">Move_Character_Forwards</a> if the room in front isn't the lift.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53272"></span>53272</td>
+<td class="instruction">JR NZ,<a href="52987.html#53284">Move_Character_Forwards</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53274"></span>53274</td>
+<td class="instruction">LD A,(58319)</td>
+<td class="comment-1" rowspan="5">Jump to <a href="52987.html#53300">Move_Character_SetPlace</a> if *<a href="58301.html">LiftLevel</a> is on a different level to *<a href="58319.html">CurrentMapLevel</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53277"></span>53277</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53278"></span>53278</td>
+<td class="instruction">LD A,(58301)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53281"></span>53281</td>
+<td class="instruction">CP E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53282"></span>53282</td>
+<td class="instruction">JR NZ,<a href="52987.html#53300">Move_Character_SetPlace</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53284"></span>
+<div class="comments">
+<div class="paragraph">
+Move forwards, unless this is the edge of the map.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Character_Forwards</td>
+<td class="address-2"><span id="53284"></span>53284</td>
+<td class="instruction">LD A,(58321)</td>
+<td class="comment-1" rowspan="2">Fetch *<a href="58321.html">CurrentMapRow</a> and decrease it by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53287"></span>53287</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53288"></span>53288</td>
+<td class="instruction">JP M,<a href="52987.html#53327">Move_Character_LeaveBuilding</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="52987.html#53327">Move_Character_LeaveBuilding</a> if this is before the first row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53291"></span>53291</td>
+<td class="instruction">LD (58321),A</td>
+<td class="comment-1" rowspan="1">Write the new row to *<a href="58321.html">CurrentMapRow</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53294"></span>53294</td>
+<td class="instruction">LD DE,8</td>
+<td class="comment-1" rowspan="3">Move back by one row on the map.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53297"></span>53297</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53298"></span>53298</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53300"></span>
+<div class="comments">
+<div class="paragraph">
+Every direction finishes here, even when the way was blocked.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Character_SetPlace</td>
+<td class="address-2"><span id="53300"></span>53300</td>
+<td class="instruction">LD (58317),HL</td>
+<td class="comment-1" rowspan="1">Write the place on the map to *<a href="58317.html">CurrentMapPointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53303"></span>53303</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Restore the previous place on the map from the stack into <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53304"></span>53304</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Return if there are any directions left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53305"></span>53305</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53306"></span>53306</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53307"></span>
+<div class="comments">
+<div class="paragraph">
+Compare the new place with the previous one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53307"></span>53307</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1">Subtract the previous place from the new one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53309"></span>53309</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="3">Return if they are the same, as the character has not moved.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53310"></span>53310</td>
+<td class="instruction">OR L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53311"></span>53311</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53312"></span>
+<div class="comments">
+<div class="paragraph">
+Moving to another room brings the next zombie closer.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53312"></span>53312</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Stash the result on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53313"></span>53313</td>
+<td class="instruction">CALL <a href="54086.html">Decrease_Encounter_Delay</a></td>
+<td class="comment-1" rowspan="4">Call <a href="54086.html">Decrease_Encounter_Delay</a> four times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53316"></span>53316</td>
+<td class="instruction">CALL <a href="54086.html">Decrease_Encounter_Delay</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53319"></span>53319</td>
+<td class="instruction">CALL <a href="54086.html">Decrease_Encounter_Delay</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53322"></span>53322</td>
+<td class="instruction">CALL <a href="54086.html">Decrease_Encounter_Delay</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53325"></span>53325</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the result from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53326"></span>53326</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53327"></span>
+<div class="comments">
+<div class="paragraph">
+The character has walked out of the building.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Character_LeaveBuilding</td>
+<td class="address-2"><span id="53327"></span>53327</td>
+<td class="instruction">LD HL,57496</td>
+<td class="comment-1" rowspan="2">Write <a href="57496.html">DeadRoom</a> to *<a href="58317.html">CurrentMapPointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53330"></span>53330</td>
+<td class="instruction">LD (58317),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53333"></span>
+<div class="comments">
+<div class="paragraph">
+Falling is always fatal.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Character_Die</td>
+<td class="address-2"><span id="53333"></span>53333</td>
+<td class="instruction">CALL <a href="52847.html">Drop_All_Items</a></td>
+<td class="comment-1" rowspan="1">Call <a href="52847.html">Drop_All_Items</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53336"></span>53336</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="4">Write 0 to; <ul class="">
+<li>*<a href="58331.html">StaminaLevel</a></li>
+<li>*<a href="58330.html">HealthLevel</a></li>
+<li>*<a href="58329.html">FoodLevel</a></li>
+</ul></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53337"></span>53337</td>
+<td class="instruction">LD (58331),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53340"></span>53340</td>
+<td class="instruction">LD (58330),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53343"></span>53343</td>
+<td class="instruction">LD (58329),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53346"></span>53346</td>
+<td class="instruction">CALL <a href="56525.html">Save_Character</a></td>
+<td class="comment-1" rowspan="1">Call <a href="56525.html">Save_Character</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53349"></span>53349</td>
+<td class="instruction">CALL <a href="56532.html">Load_Character</a></td>
+<td class="comment-1" rowspan="1">Call <a href="56532.html">Load_Character</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53352"></span>53352</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Remove the previous place on the map from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53353"></span>53353</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Reset the zero flag, so that the screen is updated.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53354"></span>53354</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53355"></span>53355</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="52958.html">52958</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#52987">Map</a></td>
+<td class="next">
+Next: <a href="53356.html">53356</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../../asm/CEFB.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Routine at CEA9</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Routine at CEA9. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Routine at CEA9" />
+<meta property="og:description" content="Zombi: Routine at CEA9. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/CEA9.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/CEA9.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Routine at CEA9",
+"name": "Zombi: Routine at CEA9",
+"description": "Zombi: Routine at CEA9. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/CEA9.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at CEA9"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/CEA9.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CE96.html">CE96</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#cea9">Map</a></td>
+<td class="next">
+Next: <a href="CEC2.html">CEC2</a>
+</td>
+</tr>
+</table>
+<div class="description">CEA9: Find Container Object Position</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="CB29.html">Handle_Panel_Action</a>.
+</div>
+<div class="paragraph">
+The same as <a href="CE96.html">Find_Held_Object_Position</a>, but for the objects inside the container.
+</div>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Pointer to the current object</td>
+</tr>
+<tr>
+<td class="register">B</td>
+<td class="register-desc">Object number</td>
+</tr>
+<tr>
+<td class="register">C</td>
+<td class="register-desc">Object number</td>
+</tr>
+<tr>
+<td class="register">E</td>
+<td class="register-desc">Location code to look for</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cea9"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../audio/click.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/click.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_Container_Object_Position</td>
+<td class="address-2"><span id="cea9"></span>CEA9</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Play the "click" sound (00) using <a href="D60D.html">Play_Sound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ceaa"></span>CEAA</td>
+<td class="instruction">CALL <a href="D60D.html">Play_Sound</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cead"></span>CEAD</td>
+<td class="instruction">LD A,($E3DE)</td>
+<td class="comment-1" rowspan="3">Copy the object from *<a href="E3DE.html">ContainerObject</a> into <span class="register">B</span> and <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ceb0"></span>CEB0</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ceb1"></span>CEB1</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ceb2"></span>CEB2</td>
+<td class="instruction">LD A,($E3FD)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CEA9.html#cebb">Find_Container_Object_Position_SetLocation</a> if *<a href="E3FD.html">HeldContainer</a> shows that an open container is being held.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ceb5"></span>CEB5</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ceb6"></span>CEB6</td>
+<td class="instruction">JR NZ,<a href="CEA9.html#cebb">Find_Container_Object_Position_SetLocation</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ceb8"></span>CEB8</td>
+<td class="instruction">LD A,($E3FC)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="E3FC.html">RoomContainer</a> instead.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cebb"></span>
+<div class="comments">
+<div class="paragraph">
+Objects inside a container use its number as their location, with bit 7 set.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_Container_Object_Position_SetLocation</td>
+<td class="address-2"><span id="cebb"></span>CEBB</td>
+<td class="instruction">OR %10000000</td>
+<td class="comment-1" rowspan="1">Set bit 7 of the container number.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cebd"></span>CEBD</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1">Copy the location into <span class="register">E</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cebe"></span>CEBE</td>
+<td class="instruction">LD HL,($E3DC)</td>
+<td class="comment-1" rowspan="1">Fetch the object pointer from *<a href="E3DC.html">ContainerObjectPointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cec1"></span>CEC1</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CE96.html">CE96</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#cea9">Map</a></td>
+<td class="next">
+Next: <a href="CEC2.html">CEC2</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../dec/asm/52905.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

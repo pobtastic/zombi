@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Routine at 52905</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Routine at 52905. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Routine at 52905" />
+<meta property="og:description" content="Zombi: Routine at 52905. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/52905.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/52905.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Routine at 52905",
+"name": "Zombi: Routine at 52905",
+"description": "Zombi: Routine at 52905. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/52905.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 52905"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/52905.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="52886.html">52886</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#52905">Map</a></td>
+<td class="next">
+Next: <a href="52930.html">52930</a>
+</td>
+</tr>
+</table>
+<div class="description">52905: Find Container Object Position</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="52009.html">Handle_Panel_Action</a>.
+</div>
+<div class="paragraph">
+The same as <a href="52886.html">Find_Held_Object_Position</a>, but for the objects inside the container.
+</div>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Pointer to the current object</td>
+</tr>
+<tr>
+<td class="register">B</td>
+<td class="register-desc">Object number</td>
+</tr>
+<tr>
+<td class="register">C</td>
+<td class="register-desc">Object number</td>
+</tr>
+<tr>
+<td class="register">E</td>
+<td class="register-desc">Location code to look for</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52905"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../../audio/click.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/click.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_Container_Object_Position</td>
+<td class="address-2"><span id="52905"></span>52905</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Play the "click" sound (0) using <a href="54797.html">Play_Sound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52906"></span>52906</td>
+<td class="instruction">CALL <a href="54797.html">Play_Sound</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52909"></span>52909</td>
+<td class="instruction">LD A,(58334)</td>
+<td class="comment-1" rowspan="3">Copy the object from *<a href="58334.html">ContainerObject</a> into <span class="register">B</span> and <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52912"></span>52912</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52913"></span>52913</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52914"></span>52914</td>
+<td class="instruction">LD A,(58365)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="52905.html#52923">Find_Container_Object_Position_SetLocation</a> if *<a href="58365.html">HeldContainer</a> shows that an open container is being held.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52917"></span>52917</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52918"></span>52918</td>
+<td class="instruction">JR NZ,<a href="52905.html#52923">Find_Container_Object_Position_SetLocation</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52920"></span>52920</td>
+<td class="instruction">LD A,(58364)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="58364.html">RoomContainer</a> instead.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52923"></span>
+<div class="comments">
+<div class="paragraph">
+Objects inside a container use its number as their location, with bit 7 set.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_Container_Object_Position_SetLocation</td>
+<td class="address-2"><span id="52923"></span>52923</td>
+<td class="instruction">OR %10000000</td>
+<td class="comment-1" rowspan="1">Set bit 7 of the container number.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52925"></span>52925</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1">Copy the location into <span class="register">E</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52926"></span>52926</td>
+<td class="instruction">LD HL,(58332)</td>
+<td class="comment-1" rowspan="1">Fetch the object pointer from *<a href="58332.html">ContainerObjectPointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52929"></span>52929</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="52886.html">52886</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#52905">Map</a></td>
+<td class="next">
+Next: <a href="52930.html">52930</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../../asm/CEA9.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

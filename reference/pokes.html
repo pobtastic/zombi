@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Pokes</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Pokes. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Pokes" />
+<meta property="og:description" content="Zombi: Pokes. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/reference/pokes.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/reference/pokes.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Pokes",
+"name": "Zombi: Pokes",
+"description": "Zombi: Pokes. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/reference/pokes.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Pokes"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/reference/pokes.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Pokes">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Pokes</td>
+</tr>
+</table>
+<ul class="contents">
+<li><a href="#immunity">Immunity</a></li>
+<li><a href="#infinite_time">Infinite Time</a></li>
+</ul>
+<div><span id="immunity"></span></div>
+<div class="box box-1">
+<div class="box-title">Immunity</div>
+<div class="paragraph">
+<code>
+<div>POKE <a href="../asm/DBE6.html#dc0a">DC0A</a>,B6</div>
+</code>
+</div>
+<div class="paragraph">
+<a href="../asm/DBE6.html">Update_Zombie_Attack</a> counts down to the next attack while there is a zombie in the room. This
+changes the instruction to one which only looks at the timer, so the attack
+never comes.
+</div>
+<div class="paragraph">
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/DBE6.html#dc0a">DC0A</a></td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="paragraph">
+To:
+</div>
+<div class="paragraph">
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/DBE6.html#dc0a">DC0A</a></td>
+<td class="instruction">OR (HL)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div><span id="infinite_time"></span></div>
+<div class="box box-2">
+<div class="box-title">Infinite Time</div>
+<div class="paragraph">
+<code>
+<div>POKE <a href="../asm/C686.html#c6ee">C6EE</a>,21</div>
+<div>POKE <a href="../asm/C686.html#c6ee">C6EF</a>,15</div>
+<div>POKE <a href="../asm/C686.html#c6ee">C6F0</a>,11</div>
+<div>POKE <a href="../asm/C686.html#c6f1">C6F1</a>,22</div>
+<div>POKE <a href="../asm/C686.html#c6f1">C6F2</a>,C1</div>
+<div>POKE <a href="../asm/C686.html#c6f3">C6F3</a>,E3</div>
+<div>POKE <a href="../asm/C686.html#c6f3">C6F4</a>,00</div>
+</code>
+</div>
+<div class="paragraph">
+The game is lost when the clock reaches 10:00. This replaces the check with
+instructions which keep setting the clock back to 11:15, the time that the game
+starts at.
+</div>
+<div class="paragraph">
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/C686.html#c6ee">C6EE</a></td>
+<td class="instruction">LD A,(<a href="../asm/E3C2.html">E3C2</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><a href="../asm/C686.html#c6f1">C6F1</a></td>
+<td class="instruction">CP 10</td>
+</tr>
+<tr>
+<td class="address-1"><a href="../asm/C686.html#c6f3">C6F3</a></td>
+<td class="instruction">JR Z,<a href="../asm/C686.html#c6fc">C6FC</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="paragraph">
+To:
+</div>
+<div class="paragraph">
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/C686.html#c6ee">C6EE</a></td>
+<td class="instruction">LD HL,1115</td>
+</tr>
+<tr>
+<td class="address-1"><a href="../asm/C686.html#c6f1">C6F1</a></td>
+<td class="instruction">LD (<a href="../asm/E3C1.html">E3C1</a>),HL</td>
+</tr>
+<tr>
+<td class="address-1"><a href="../asm/C686.html#c6f3">C6F4</a></td>
+<td class="instruction">NOP</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../dec/reference/pokes.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

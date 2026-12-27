@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Game status buffer entry at 62496</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Game status buffer entry at 62496. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Game status buffer entry at 62496" />
+<meta property="og:description" content="Zombi: Game status buffer entry at 62496. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/62496.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/62496.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Game status buffer entry at 62496",
+"name": "Zombi: Game status buffer entry at 62496",
+"description": "Zombi: Game status buffer entry at 62496. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/62496.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Game status buffer entry at 62496"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/62496.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-g">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Game status buffer</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="62112.html">62112</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#62496">Map</a></td>
+<td class="next">
+Next: <a href="63273.html">63273</a>
+</td>
+</tr>
+</table>
+<div class="description">62496: Objects</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+There are 111 objects, with seven bytes for each one: the location, the size (the width in bytes is in the high nibble and the height in characters is in the low nibble), the offset of the graphic from <a href="63280.html">Graphics_Objects</a> (two bytes), the horizontal and vertical position, and the flags. The location is a room number, or 252-255 for each character, or an object number with bit 7 set for inside a container. It is 0 for the bodies, as they aren't anywhere yet.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="62496"></span>
+<div class="comments">
+<div class="paragraph">
+The flags are: <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Bit</th>
+<th colspan="1" rowspan="1">Meaning</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">0</td>
+<td class="centre" colspan="1" rowspan="1">Unlocked (ignitions) or full (jerry can)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">4</td>
+<td class="centre" colspan="1" rowspan="1">Container</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">5</td>
+<td class="centre" colspan="1" rowspan="1">Can be opened or switched on</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">6</td>
+<td class="centre" colspan="1" rowspan="1">Can be picked up</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">7</td>
+<td class="centre" colspan="1" rowspan="1">Visible or open</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Objects</td>
+<td class="address-1"><span id="62496"></span>62496</td>
+<td class="instruction">DEFB 77,36,0,0,96,32</td>
+<td class="comment-1" rowspan="1">0: First truck door. Location: first truck (room 77). Position: 96,32. Can be opened. <img alt="truck-door" src="../../images/udgs/truck-door.png" /></td>
+</tr>
+<tr>
+<td class="asm-label">Object_FirstTruckDoor_Flags</td>
+<td class="address-1"><span id="62502"></span>62502</td>
+<td class="instruction">DEFB %00100000</td>
+<td class="comment-1" rowspan="1">Flags.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62503"></span>62503</td>
+<td class="instruction">DEFB 62,36,64,0,48,32</td>
+<td class="comment-1" rowspan="1">1: Helicopter door. Location: roof (room 62). Position: 48,32. Can be opened. <img alt="helicopter-door" src="../../images/udgs/helicopter-door.png" /></td>
+</tr>
+<tr>
+<td class="asm-label">Object_HelicopterDoor_Flags</td>
+<td class="address-1"><span id="62509"></span>62509</td>
+<td class="instruction">DEFB %00100000</td>
+<td class="comment-1" rowspan="1">Flags.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62510"></span>62510</td>
+<td class="instruction">DEFB 62,34,128,0,32,32</td>
+<td class="comment-1" rowspan="1">2: Helicopter fuel cap. Location: roof (room 62). Position: 32,32. Can be opened. <img alt="fuel-cap" src="../../images/udgs/fuel-cap.png" /></td>
+</tr>
+<tr>
+<td class="asm-label">Object_HelicopterFuelCap_Flags</td>
+<td class="address-1"><span id="62516"></span>62516</td>
+<td class="instruction">DEFB %00100000</td>
+<td class="comment-1" rowspan="1">Flags.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62517"></span>62517</td>
+<td class="instruction">DEFB 35,36,160,0,16,16</td>
+<td class="comment-1" rowspan="1">3: Restaurant window. Location: restaurant (room 35). Position: 16,16. Can be opened. <img alt="restaurant-window" src="../../images/udgs/restaurant-window.png" /></td>
+</tr>
+<tr>
+<td class="asm-label">Object_RestaurantWindow_Flags</td>
+<td class="address-1"><span id="62523"></span>62523</td>
+<td class="instruction">DEFB %00100000</td>
+<td class="comment-1" rowspan="1">Flags.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62524"></span>62524</td>
+<td class="instruction">DEFB 38,36,224,0,128,16</td>
+<td class="comment-1" rowspan="1">4: Hardware shop window. Location: hardware shop (room 38). Position: 128,16. Can be opened. <img alt="hardware-window" src="../../images/udgs/hardware-window.png" /></td>
+</tr>
+<tr>
+<td class="asm-label">Object_HardwareShopWindow_Flags</td>
+<td class="address-1"><span id="62530"></span>62530</td>
+<td class="instruction">DEFB %00100000</td>
+<td class="comment-1" rowspan="1">Flags.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62531"></span>62531</td>
+<td class="instruction">DEFB 17,34,32,1,112,16,48</td>
+<td class="comment-1" rowspan="1">5: Fuse box. Location: fuse box (room 17). Position: 112,16. Container. <img alt="fuse-box" src="../../images/udgs/fuse-box.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62538"></span>62538</td>
+<td class="instruction">DEFB 51,34,64,1,80,16,48</td>
+<td class="comment-1" rowspan="1">6: Medicine cabinet. Location: pharmacy (room 51). Position: 80,16. Container. <img alt="medicine-cabinet" src="../../images/udgs/medicine-cabinet.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62545"></span>62545</td>
+<td class="instruction">DEFB 52,36,96,1,16,32,48</td>
+<td class="comment-1" rowspan="1">7: Cupboard. Location: third level corridor (room 52). Position: 16,32. Container. <img alt="cupboard" src="../../images/udgs/cupboard.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62552"></span>62552</td>
+<td class="instruction">DEFB 38,34,160,1,144,48,48</td>
+<td class="comment-1" rowspan="1">8: Tool drawer. Location: hardware shop (room 38). Position: 144,48. Container. <img alt="tool-drawer" src="../../images/udgs/tool-drawer.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62559"></span>62559</td>
+<td class="instruction">DEFB 41,66,192,1,48,16,192</td>
+<td class="comment-1" rowspan="1">9: Rifle. Location: gun shop (room 41). Position: 48,16. Can be picked up. <img alt="rifle" src="../../images/udgs/rifle.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62566"></span>62566</td>
+<td class="instruction">DEFB 41,34,0,2,80,16,192</td>
+<td class="comment-1" rowspan="1">10: Pistol. Location: gun shop (room 41). Position: 80,16. Can be picked up. <img alt="pistol" src="../../images/udgs/pistol.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62573"></span>62573</td>
+<td class="instruction">DEFB 41,34,32,2,96,16,192</td>
+<td class="comment-1" rowspan="1">11: Revolver. Location: gun shop (room 41). Position: 96,16. Can be picked up. <img alt="revolver" src="../../images/udgs/revolver.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62580"></span>62580</td>
+<td class="instruction">DEFB 136,34,64,2,168,104,192</td>
+<td class="comment-1" rowspan="1">12: Torch. Inside the tool drawer (8). Can be picked up. <img alt="torch" src="../../images/udgs/torch.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62587"></span>62587</td>
+<td class="instruction">DEFB 136,34,96,2,168,104,192</td>
+<td class="comment-1" rowspan="1">13: Hammer. Inside the tool drawer (8). Can be picked up. <img alt="hammer" src="../../images/udgs/hammer.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62594"></span>62594</td>
+<td class="instruction">DEFB 136,66,128,2,160,104,192</td>
+<td class="comment-1" rowspan="1">14: Sledgehammer. Inside the tool drawer (8). Can be picked up. <img alt="sledgehammer" src="../../images/udgs/sledgehammer.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62601"></span>62601</td>
+<td class="instruction">DEFB 23,66,192,2,80,48,208</td>
+<td class="comment-1" rowspan="1">15: Shopping trolley. Location: first level corridor (room 23). Position: 80,48. Can be picked up. Container. <img alt="shopping-trolley" src="../../images/udgs/shopping-trolley.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62608"></span>62608</td>
+<td class="instruction">DEFB 47,34,0,3,48,64,192</td>
+<td class="comment-1" rowspan="1">16: Walkie-talkie. Location: office (room 47). Position: 48,64. Can be picked up. <img alt="walkie-talkie" src="../../images/udgs/walkie-talkie.png" /></td>
+</tr>
+<tr>
+<td class="asm-label">Object_VideoCassette</td>
+<td class="address-1"><span id="62615"></span>62615</td>
+<td class="instruction">DEFB 48,34,32,3,96,64,192</td>
+<td class="comment-1" rowspan="1">17: Video cassette. Location: video shop (room 48). Position: 96,64. Can be picked up. <img alt="video-cassette" src="../../images/udgs/video-cassette.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62622"></span>62622</td>
+<td class="instruction">DEFB 26,34,64,3,64,48,192</td>
+<td class="comment-1" rowspan="1">18: Hose. Location: plant shop (room 26). Position: 64,48. Can be picked up. <img alt="hose" src="../../images/udgs/hose.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62629"></span>62629</td>
+<td class="instruction">DEFB 135,34,96,3,168,104,192</td>
+<td class="comment-1" rowspan="1">19: Gloves. Inside the cupboard (7). Can be picked up. <img alt="gloves" src="../../images/udgs/gloves.png" /></td>
+</tr>
+<tr>
+<td class="asm-label">Object_JerryCan</td>
+<td class="address-1"><span id="62636"></span>62636</td>
+<td class="instruction">DEFB 135,34,128,3,168,104</td>
+<td class="comment-1" rowspan="1">20: Jerry can. Inside the cupboard (7). Can be picked up. <img alt="jerry-can" src="../../images/udgs/jerry-can.png" /></td>
+</tr>
+<tr>
+<td class="asm-label">Object_JerryCan_Flags</td>
+<td class="address-1"><span id="62642"></span>62642</td>
+<td class="instruction">DEFB %11000000</td>
+<td class="comment-1" rowspan="1">Flags.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62643"></span>62643</td>
+<td class="instruction">DEFB 15,66,160,3,64,48,208</td>
+<td class="comment-1" rowspan="1">21: Cage trolley. Location: basement corridor (room 15). Position: 64,48. Can be picked up. Container. <img alt="cage-trolley" src="../../images/udgs/cage-trolley.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62650"></span>62650</td>
+<td class="instruction">DEFB 134,34,224,3,168,104,192</td>
+<td class="comment-1" rowspan="1">22: First aid kit. Inside the medicine cabinet (6). Can be picked up. <img alt="first-aid-kit" src="../../images/udgs/first-aid-kit.png" /></td>
+</tr>
+<tr>
+<td class="asm-label">Object_Fuse</td>
+<td class="address-1"><span id="62657"></span>62657</td>
+<td class="instruction">DEFB 58,34,0,4,80,48,192</td>
+<td class="comment-1" rowspan="1">23: Fuse. Location: electronics shop (room 58). Position: 80,48. Can be picked up. <img alt="fuse" src="../../images/udgs/fuse.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62664"></span>62664</td>
+<td class="instruction">DEFB 28,34,32,4,8,32,192</td>
+<td class="comment-1" rowspan="1">24: Binoculars. Location: optician (room 28). Position: 8,32. Can be picked up. <img alt="binoculars" src="../../images/udgs/binoculars.png" /></td>
+</tr>
+<tr>
+<td class="asm-label">Object_AlexandresBody</td>
+<td class="address-1"><span id="62671"></span>62671</td>
+<td class="instruction">DEFB 0,66,64,4,80,64,192</td>
+<td class="comment-1" rowspan="1">25: Alexandre's body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62678"></span>62678</td>
+<td class="instruction">DEFB 0,66,64,4,80,64,192</td>
+<td class="comment-1" rowspan="1">26: Sylvie's body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62685"></span>62685</td>
+<td class="instruction">DEFB 0,66,64,4,80,64,192</td>
+<td class="comment-1" rowspan="1">27: Yannick's body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62692"></span>62692</td>
+<td class="instruction">DEFB 0,66,64,4,80,64,192</td>
+<td class="comment-1" rowspan="1">28: Patrick's body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62699"></span>62699</td>
+<td class="instruction">DEFB 47,34,128,4,96,48,192</td>
+<td class="comment-1" rowspan="1">29: Lift keys. Location: office (room 47). Position: 96,48. Can be picked up. <img alt="lift-keys" src="../../images/udgs/lift-keys.png" /></td>
+</tr>
+<tr>
+<td class="asm-label">Object_Rope</td>
+<td class="address-1"><span id="62706"></span>62706</td>
+<td class="instruction">DEFB 53,34,160,4,48,64,192</td>
+<td class="comment-1" rowspan="1">30: Rope. Location: sports shop (room 53). Position: 48,64. Can be picked up. <img alt="rope" src="../../images/udgs/rope.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62713"></span>62713</td>
+<td class="instruction">DEFB 21,34,192,4,64,64,192</td>
+<td class="comment-1" rowspan="1">31: Book. Location: bookshop (room 21). Position: 64,64. Can be picked up. <img alt="book" src="../../images/udgs/book.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62720"></span>62720</td>
+<td class="instruction">DEFB 136,34,224,4,168,104,192</td>
+<td class="comment-1" rowspan="1">32: Screwdriver. Inside the tool drawer (8). Can be picked up. <img alt="screwdriver" src="../../images/udgs/screwdriver.png" /></td>
+</tr>
+<tr>
+<td class="asm-label">Object_FirstZombieBody</td>
+<td class="address-1"><span id="62727"></span>62727</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">33: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62734"></span>62734</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">34: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62741"></span>62741</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">35: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62748"></span>62748</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">36: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62755"></span>62755</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">37: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62762"></span>62762</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">38: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62769"></span>62769</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">39: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62776"></span>62776</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">40: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62783"></span>62783</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">41: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62790"></span>62790</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">42: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label">Object_FirstTruckKey</td>
+<td class="address-1"><span id="62797"></span>62797</td>
+<td class="instruction">DEFB 59,34,64,5,48,64,192</td>
+<td class="comment-1" rowspan="1">43: First truck key. Location: control room (room 59). Position: 48,64. Can be picked up. <img alt="truck-key" src="../../images/udgs/truck-key.png" /></td>
+</tr>
+<tr>
+<td class="asm-label">Object_SecondTruckKey</td>
+<td class="address-1"><span id="62804"></span>62804</td>
+<td class="instruction">DEFB 59,34,64,5,96,64,192</td>
+<td class="comment-1" rowspan="1">44: Second truck key. Location: control room (room 59). Position: 96,64. Can be picked up. <img alt="truck-key" src="../../images/udgs/truck-key.png" /></td>
+</tr>
+<tr>
+<td class="asm-label">Object_ThirdTruckKey</td>
+<td class="address-1"><span id="62811"></span>62811</td>
+<td class="instruction">DEFB 59,34,64,5,112,64,192</td>
+<td class="comment-1" rowspan="1">45: Third truck key. Location: control room (room 59). Position: 112,64. Can be picked up. <img alt="truck-key" src="../../images/udgs/truck-key.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62818"></span>62818</td>
+<td class="instruction">DEFB 34,66,96,5,48,48,0</td>
+<td class="comment-1" rowspan="1">46: Bed. Location: furniture shop (room 34). Position: 48,48. <img alt="bed" src="../../images/udgs/bed.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62825"></span>62825</td>
+<td class="instruction">DEFB 76,66,96,5,56,64,0</td>
+<td class="comment-1" rowspan="1">47: Helicopter control stick. Location: helicopter cockpit (room 76). Position: 56,64. <img alt="bed" src="../../images/udgs/bed.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62832"></span>62832</td>
+<td class="instruction">DEFB 29,66,160,5,32,32</td>
+<td class="comment-1" rowspan="1">48: Video recorder. Location: hi-fi shop (room 29). Position: 32,32. Container. <img alt="video-recorder" src="../../images/udgs/video-recorder.png" /></td>
+</tr>
+<tr>
+<td class="asm-label">Object_VideoRecorder_Flags</td>
+<td class="address-1"><span id="62838"></span>62838</td>
+<td class="instruction">DEFB %00110000</td>
+<td class="comment-1" rowspan="1">Flags.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62839"></span>62839</td>
+<td class="instruction">DEFB 29,66,224,5,32,18</td>
+<td class="comment-1" rowspan="1">49: Television screen. Location: hi-fi shop (room 29). Position: 32,18. Can be switched on. <img alt="television-screen" src="../../images/udgs/television-screen.png" /></td>
+</tr>
+<tr>
+<td class="asm-label">Object_TelevisionScreen_Flags</td>
+<td class="address-1"><span id="62845"></span>62845</td>
+<td class="instruction">DEFB %00100000</td>
+<td class="comment-1" rowspan="1">Flags.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62846"></span>62846</td>
+<td class="instruction">DEFB 75,34,32,6,96,48</td>
+<td class="comment-1" rowspan="1">50: First truck ignition. Location: first truck cab (room 75). Position: 96,48. <img alt="truck-ignition" src="../../images/udgs/truck-ignition.png" /></td>
+</tr>
+<tr>
+<td class="asm-label">Object_FirstTruckIgnition_Flags</td>
+<td class="address-1"><span id="62852"></span>62852</td>
+<td class="instruction">DEFB %00100000</td>
+<td class="comment-1" rowspan="1">Flags.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62853"></span>62853</td>
+<td class="instruction">DEFB 80,34,32,6,96,48</td>
+<td class="comment-1" rowspan="1">51: Second truck ignition. Location: second truck cab (room 80). Position: 96,48. <img alt="truck-ignition" src="../../images/udgs/truck-ignition.png" /></td>
+</tr>
+<tr>
+<td class="asm-label">Object_SecondTruckIgnition_Flags</td>
+<td class="address-1"><span id="62859"></span>62859</td>
+<td class="instruction">DEFB %00100000</td>
+<td class="comment-1" rowspan="1">Flags.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62860"></span>62860</td>
+<td class="instruction">DEFB 81,34,32,6,96,48</td>
+<td class="comment-1" rowspan="1">52: Third truck ignition. Location: third truck cab (room 81). Position: 96,48. <img alt="truck-ignition" src="../../images/udgs/truck-ignition.png" /></td>
+</tr>
+<tr>
+<td class="asm-label">Object_ThirdTruckIgnition_Flags</td>
+<td class="address-1"><span id="62866"></span>62866</td>
+<td class="instruction">DEFB %00100000</td>
+<td class="comment-1" rowspan="1">Flags.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62867"></span>62867</td>
+<td class="instruction">DEFB 76,34,64,6,32,48</td>
+<td class="comment-1" rowspan="1">53: Helicopter fuel gauge. Location: helicopter cockpit (room 76). Position: 32,48. <img alt="fuel-gauge" src="../../images/udgs/fuel-gauge.png" /></td>
+</tr>
+<tr>
+<td class="asm-label">Object_HelicopterFuelGauge_Flags</td>
+<td class="address-1"><span id="62873"></span>62873</td>
+<td class="instruction">DEFB %00000000</td>
+<td class="comment-1" rowspan="1">Flags.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62874"></span>62874</td>
+<td class="instruction">DEFB 78,34,160,6,112,32</td>
+<td class="comment-1" rowspan="1">54: Van fuel cap. Location: van (room 78). Position: 112,32. Can be opened. <img alt="van-fuel-cap" src="../../images/udgs/van-fuel-cap.png" /></td>
+</tr>
+<tr>
+<td class="asm-label">Object_VanFuelCap_Flags</td>
+<td class="address-1"><span id="62880"></span>62880</td>
+<td class="instruction">DEFB %00100000</td>
+<td class="comment-1" rowspan="1">Flags.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62881"></span>62881</td>
+<td class="instruction">DEFB 59,34,96,6,128,48</td>
+<td class="comment-1" rowspan="1">55: Power switch. Location: control room (room 59). Position: 128,48. <img alt="power-switch" src="../../images/udgs/power-switch.png" /></td>
+</tr>
+<tr>
+<td class="asm-label">Object_PowerSwitch_Flags</td>
+<td class="address-1"><span id="62887"></span>62887</td>
+<td class="instruction">DEFB %00000000</td>
+<td class="comment-1" rowspan="1">Flags.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62888"></span>62888</td>
+<td class="instruction">DEFB 8,68,0,0,40,16,0</td>
+<td class="comment-1" rowspan="1">56: Basement lift button. Location: basement lift (room 8). Position: 40,16.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62895"></span>62895</td>
+<td class="instruction">DEFB 33,68,0,0,40,16,0</td>
+<td class="comment-1" rowspan="1">57: First level lift button. Location: first level lift (room 33). Position: 40,16.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62902"></span>62902</td>
+<td class="instruction">DEFB 36,68,0,0,40,16,0</td>
+<td class="comment-1" rowspan="1">58: Second level lift button. Location: second level lift (room 36). Position: 40,16.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62909"></span>62909</td>
+<td class="instruction">DEFB 49,68,0,0,40,16,0</td>
+<td class="comment-1" rowspan="1">59: Third level lift button. Location: third level lift (room 49). Position: 40,16.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62916"></span>62916</td>
+<td class="instruction">DEFB 59,68,0,0,40,16,0</td>
+<td class="comment-1" rowspan="1">60: Fourth level lift button. Location: control room (room 59). Position: 40,16.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62923"></span>62923</td>
+<td class="instruction">DEFB 63,68,0,0,128,16,0</td>
+<td class="comment-1" rowspan="1">61: Lift sign. Location: lift (room 63). Position: 128,16.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62930"></span>62930</td>
+<td class="instruction">DEFB 39,36,0,0,96,16,0</td>
+<td class="comment-1" rowspan="1">62: Computer. Location: computer shop (room 39). Position: 96,16.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62937"></span>62937</td>
+<td class="instruction">DEFB 20,68,0,0,128,0,0</td>
+<td class="comment-1" rowspan="1">63: Hanging meat. Location: food shop (room 20). Position: 128,0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62944"></span>62944</td>
+<td class="instruction">DEFB 20,66,0,0,0,16,0</td>
+<td class="comment-1" rowspan="1">64: Bottles. Location: food shop (room 20). Position: 0,16.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62951"></span>62951</td>
+<td class="instruction">DEFB 35,34,0,0,16,48,0</td>
+<td class="comment-1" rowspan="1">65: Restaurant table drink. Location: restaurant (room 35). Position: 16,48.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62958"></span>62958</td>
+<td class="instruction">DEFB 35,34,0,0,32,48,0</td>
+<td class="comment-1" rowspan="1">66: Restaurant table food. Location: restaurant (room 35). Position: 32,48.</td>
+</tr>
+<tr>
+<td class="asm-label">Object_HelicopterKey</td>
+<td class="address-1"><span id="62965"></span>62965</td>
+<td class="instruction">DEFB 252,34,128,6,224,240,192</td>
+<td class="comment-1" rowspan="1">67: Helicopter key. Held by Alexandre. Can be picked up. <img alt="helicopter-key" src="../../images/udgs/helicopter-key.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62972"></span>62972</td>
+<td class="instruction">DEFB 82,36,0,0,96,32</td>
+<td class="comment-1" rowspan="1">68: Second truck door. Location: second truck (room 82). Position: 96,32. Can be opened. <img alt="truck-door" src="../../images/udgs/truck-door.png" /></td>
+</tr>
+<tr>
+<td class="asm-label">Object_SecondTruckDoor_Flags</td>
+<td class="address-1"><span id="62978"></span>62978</td>
+<td class="instruction">DEFB %00100000</td>
+<td class="comment-1" rowspan="1">Flags.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62979"></span>62979</td>
+<td class="instruction">DEFB 83,36,0,0,96,32</td>
+<td class="comment-1" rowspan="1">69: Third truck door. Location: third truck (room 83). Position: 96,32. Can be opened. <img alt="truck-door" src="../../images/udgs/truck-door.png" /></td>
+</tr>
+<tr>
+<td class="asm-label">Object_ThirdTruckDoor_Flags</td>
+<td class="address-1"><span id="62985"></span>62985</td>
+<td class="instruction">DEFB %00100000</td>
+<td class="comment-1" rowspan="1">Flags.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62986"></span>62986</td>
+<td class="instruction">DEFB 75,34,0,0,56,72,0</td>
+<td class="comment-1" rowspan="1">70: First truck pedal. Location: first truck cab (room 75). Position: 56,72.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62993"></span>62993</td>
+<td class="instruction">DEFB 80,34,0,0,56,72,0</td>
+<td class="comment-1" rowspan="1">71: Second truck pedal. Location: second truck cab (room 80). Position: 56,72.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63000"></span>63000</td>
+<td class="instruction">DEFB 81,34,0,0,56,72,0</td>
+<td class="comment-1" rowspan="1">72: Third truck pedal. Location: third truck cab (room 81). Position: 56,72.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63007"></span>63007</td>
+<td class="instruction">DEFB 63,34,0,0,0,8,0</td>
+<td class="comment-1" rowspan="1">73: Lift up button. Location: lift (room 63). Position: 0,8.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63014"></span>63014</td>
+<td class="instruction">DEFB 63,34,0,0,0,24,0</td>
+<td class="comment-1" rowspan="1">74: Lift down button. Location: lift (room 63). Position: 0,24.</td>
+</tr>
+<tr>
+<td class="asm-label">Object_EleventhZombieBody</td>
+<td class="address-1"><span id="63021"></span>63021</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">75: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63028"></span>63028</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">76: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63035"></span>63035</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">77: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63042"></span>63042</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">78: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63049"></span>63049</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">79: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63056"></span>63056</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">80: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63063"></span>63063</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">81: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63070"></span>63070</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">82: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63077"></span>63077</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">83: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63084"></span>63084</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">84: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63091"></span>63091</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">85: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63098"></span>63098</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">86: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63105"></span>63105</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">87: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63112"></span>63112</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">88: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63119"></span>63119</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">89: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63126"></span>63126</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">90: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63133"></span>63133</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">91: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63140"></span>63140</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">92: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63147"></span>63147</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">93: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63154"></span>63154</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">94: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63161"></span>63161</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">95: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63168"></span>63168</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">96: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63175"></span>63175</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">97: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63182"></span>63182</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">98: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63189"></span>63189</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">99: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63196"></span>63196</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">100: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63203"></span>63203</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">101: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63210"></span>63210</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">102: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63217"></span>63217</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">103: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63224"></span>63224</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">104: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63231"></span>63231</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">105: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63238"></span>63238</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">106: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63245"></span>63245</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">107: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63252"></span>63252</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">108: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63259"></span>63259</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">109: Zombie body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63266"></span>63266</td>
+<td class="instruction">DEFB 0,66,0,5,0,0,192</td>
+<td class="comment-1" rowspan="1">110: Zombie body.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="62112.html">62112</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#62496">Map</a></td>
+<td class="next">
+Next: <a href="63273.html">63273</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../../asm/F420.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

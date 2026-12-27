@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Routine at D226</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Routine at D226. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Routine at D226" />
+<meta property="og:description" content="Zombi: Routine at D226. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/D226.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/D226.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Routine at D226",
+"name": "Zombi: Routine at D226",
+"description": "Zombi: Routine at D226. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/D226.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at D226"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/D226.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D110.html">D110</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d226">Map</a></td>
+<td class="next">
+Next: <a href="D2A3.html">D2A3</a>
+</td>
+</tr>
+</table>
+<div class="description">D226: Set Room Colours</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="C686.html">Run_Game</a>.
+</div>
+<div class="paragraph">
+Works out if the current room is lit, from the time of day, <a href="DFD1.html">Table_RoomFlags</a>, the object being used and any other characters who are in the room. Stores the attribute in <a href="E3D3.html">CurrentRoomAttribute</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Room_Colours</td>
+<td class="address-2"><span id="d226"></span>D226</td>
+<td class="instruction">LD C,$01</td>
+<td class="comment-1" rowspan="1">Set <span class="register">C</span> to 01 for daytime.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d228"></span>
+<div class="comments">
+<div class="paragraph">
+It is daytime from 06:00 until 22:00.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d228"></span>D228</td>
+<td class="instruction">LD A,($E3C2)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="D226.html#d233">Set_Room_Colours_Night</a> if the hour in *<a href="E3C2.html">ClockHours</a> is before 06.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d22b"></span>D22B</td>
+<td class="instruction">CP $06</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d22d"></span>D22D</td>
+<td class="instruction">JR C,<a href="D226.html#d233">Set_Room_Colours_Night</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d22f"></span>D22F</td>
+<td class="instruction">CP $22</td>
+<td class="comment-1" rowspan="2">Jump to <a href="D226.html#d234">Set_Room_Colours_TestType</a> if the hour is before 22.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d231"></span>D231</td>
+<td class="instruction">JR C,<a href="D226.html#d234">Set_Room_Colours_TestType</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d233"></span>
+<div class="comments">
+<div class="paragraph">
+It is night.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Room_Colours_Night</td>
+<td class="address-2"><span id="d233"></span>D233</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="1">Set <span class="register">C</span> to 00.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d234"></span>
+<div class="comments">
+<div class="paragraph">
+Find out how the room is lit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Room_Colours_TestType</td>
+<td class="address-2"><span id="d234"></span>D234</td>
+<td class="instruction">LD HL,($E3CD)</td>
+<td class="comment-1" rowspan="3">Fetch the current room from the map using *<a href="E3CD.html">CurrentMapPointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d237"></span>D237</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d238"></span>D238</td>
+<td class="instruction">LD D,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d23a"></span>D23A</td>
+<td class="instruction">LD HL,$DFD0</td>
+<td class="comment-1" rowspan="2">Fetch the flags for the room from <a href="DFD1.html">Table_RoomFlags</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d23d"></span>D23D</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d23e"></span>D23E</td>
+<td class="instruction">LD E,$3F</td>
+<td class="comment-1" rowspan="1">Set the colours in <span class="register">E</span> to INK:WHITE, PAPER:WHITE, which stands for a fully lit room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d240"></span>D240</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Move the type of lighting into bits 0-1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d241"></span>D241</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d242"></span>D242</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d243"></span>D243</td>
+<td class="instruction">AND %00000011</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d245"></span>D245</td>
+<td class="instruction">CP $01</td>
+<td class="comment-1" rowspan="2">Jump to <a href="D226.html#d29e">Set_Room_Colours_Store</a> for type 01, as the room is always lit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d247"></span>D247</td>
+<td class="instruction">JR Z,<a href="D226.html#d29e">Set_Room_Colours_Store</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d249"></span>D249</td>
+<td class="instruction">CP $02</td>
+<td class="comment-1" rowspan="2">Jump to <a href="D226.html#d253">Set_Room_Colours_TestPower</a> if this isn't type 02.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d24b"></span>D24B</td>
+<td class="instruction">JR NZ,<a href="D226.html#d253">Set_Room_Colours_TestPower</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d24d"></span>D24D</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Jump to <a href="D226.html#d29e">Set_Room_Colours_Store</a> if it is daytime, as this type is only lit by the sun.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d24e"></span>D24E</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d24f"></span>D24F</td>
+<td class="instruction">JR NZ,<a href="D226.html#d29e">Set_Room_Colours_Store</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d251"></span>D251</td>
+<td class="instruction">JR <a href="D226.html#d269">Set_Room_Colours_TestLight</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="D226.html#d269">Set_Room_Colours_TestLight</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d253"></span>
+<div class="comments">
+<div class="paragraph">
+The next type is only lit by the power.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Room_Colours_TestPower</td>
+<td class="address-2"><span id="d253"></span>D253</td>
+<td class="instruction">CP $03</td>
+<td class="comment-1" rowspan="2">Jump to <a href="D226.html#d25f">Set_Room_Colours_TestEither</a> if this isn't type 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d255"></span>D255</td>
+<td class="instruction">JR NZ,<a href="D226.html#d25f">Set_Room_Colours_TestEither</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d257"></span>D257</td>
+<td class="instruction">LD A,($E402)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="D226.html#d29e">Set_Room_Colours_Store</a> if *<a href="E402.html">PowerFlag</a> is set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d25a"></span>D25A</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d25b"></span>D25B</td>
+<td class="instruction">JR NZ,<a href="D226.html#d29e">Set_Room_Colours_Store</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d25d"></span>D25D</td>
+<td class="instruction">JR <a href="D226.html#d269">Set_Room_Colours_TestLight</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="D226.html#d269">Set_Room_Colours_TestLight</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d25f"></span>
+<div class="comments">
+<div class="paragraph">
+This leaves type 00, which is lit by either the sun or the power.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Room_Colours_TestEither</td>
+<td class="address-2"><span id="d25f"></span>D25F</td>
+<td class="instruction">LD A,($E402)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="D226.html#d29e">Set_Room_Colours_Store</a> if *<a href="E402.html">PowerFlag</a> is set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d262"></span>D262</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d263"></span>D263</td>
+<td class="instruction">JR NZ,<a href="D226.html#d29e">Set_Room_Colours_Store</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d265"></span>D265</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Jump to <a href="D226.html#d29e">Set_Room_Colours_Store</a> if it is daytime.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d266"></span>D266</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d267"></span>D267</td>
+<td class="instruction">JR NZ,<a href="D226.html#d29e">Set_Room_Colours_Store</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d269"></span>
+<div class="comments">
+<div class="paragraph">
+The room is dark, unless the character is using a light. There are two of these, and each one has its own colour.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Room_Colours_TestLight</td>
+<td class="address-2"><span id="d269"></span>D269</td>
+<td class="instruction">LD E,$09</td>
+<td class="comment-1" rowspan="1">Set the colours to INK:BLUE, PAPER:BLUE.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d26b"></span>D26B</td>
+<td class="instruction">LD A,($E3E4)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="D226.html#d27a">Set_Room_Colours_TestOthers</a> if *<a href="E3E4.html">EquippedObject</a> is the torch (0C).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d26e"></span>D26E</td>
+<td class="instruction">CP $0C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d270"></span>D270</td>
+<td class="instruction">JR Z,<a href="D226.html#d27a">Set_Room_Colours_TestOthers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d272"></span>D272</td>
+<td class="instruction">LD E,$00</td>
+<td class="comment-1" rowspan="1">Set the colours to 00, for no light.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d274"></span>D274</td>
+<td class="instruction">CP $18</td>
+<td class="comment-1" rowspan="2">Jump to <a href="D226.html#d27a">Set_Room_Colours_TestOthers</a> if *<a href="E3E4.html">EquippedObject</a> isn't the binoculars (18).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d276"></span>D276</td>
+<td class="instruction">JR NZ,<a href="D226.html#d27a">Set_Room_Colours_TestOthers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d278"></span>D278</td>
+<td class="instruction">LD E,$12</td>
+<td class="comment-1" rowspan="1">Set the colours to INK:RED, PAPER:RED.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d27a"></span>
+<div class="comments">
+<div class="paragraph">
+Add the light from any other characters who are in the room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Room_Colours_TestOthers</td>
+<td class="address-2"><span id="d27a"></span>D27A</td>
+<td class="instruction">LD HL,$E427</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="E418.html#e427">Alexandre_CurrentRoom</a>, in the first record.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d27d"></span>D27D</td>
+<td class="instruction">LD D,$00</td>
+<td class="comment-1" rowspan="1">Set the character number in <span class="register">D</span> to 00.</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Room_Colours_TestOthers_Loop</td>
+<td class="address-2"><span id="d27f"></span>D27F</td>
+<td class="instruction">LD A,($E3E6)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="D226.html#d294">Set_Room_Colours_NextCharacter</a> if this is the current character in *<a href="E3E6.html">CurrentCharacter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d282"></span>D282</td>
+<td class="instruction">CP D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d283"></span>D283</td>
+<td class="instruction">JR Z,<a href="D226.html#d294">Set_Room_Colours_NextCharacter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d285"></span>D285</td>
+<td class="instruction">LD A,($E3D2)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="D226.html#d294">Set_Room_Colours_NextCharacter</a> if this character isn't in the same room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d288"></span>D288</td>
+<td class="instruction">CP (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d289"></span>D289</td>
+<td class="instruction">JR NZ,<a href="D226.html#d294">Set_Room_Colours_NextCharacter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d28b"></span>D28B</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Fetch the colours which were last used by this character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d28c"></span>D28C</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d28d"></span>D28D</td>
+<td class="instruction">CP $3F</td>
+<td class="comment-1" rowspan="2">Jump to <a href="D226.html#d293">Set_Room_Colours_RestorePointer</a> if they are for a fully lit room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d28f"></span>D28F</td>
+<td class="instruction">JR Z,<a href="D226.html#d293">Set_Room_Colours_RestorePointer</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d291"></span>D291</td>
+<td class="instruction">OR E</td>
+<td class="comment-1" rowspan="2">Merge them into the colours in <span class="register">E</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d292"></span>D292</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d293"></span>
+<div class="comments">
+<div class="paragraph">
+Go back to the current room in this record.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Room_Colours_RestorePointer</td>
+<td class="address-2"><span id="d293"></span>D293</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1">Decrease <span class="register">HL</span> by one.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d294"></span>
+<div class="comments">
+<div class="paragraph">
+Move on to the next character.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Room_Colours_NextCharacter</td>
+<td class="address-2"><span id="d294"></span>D294</td>
+<td class="instruction">LD BC,$0022</td>
+<td class="comment-1" rowspan="2">Add 0022 to <span class="register">HL</span> to point at the next record.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d297"></span>D297</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d298"></span>D298</td>
+<td class="instruction">INC D</td>
+<td class="comment-1" rowspan="1">Increase the character number by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d299"></span>D299</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="3">Jump back to <a href="D226.html#d27f">Set_Room_Colours_TestOthers_Loop</a> until all four characters have been tested.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d29a"></span>D29A</td>
+<td class="instruction">CP $04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d29c"></span>D29C</td>
+<td class="instruction">JR NZ,<a href="D226.html#d27f">Set_Room_Colours_TestOthers_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d29e"></span>
+<div class="comments">
+<div class="paragraph">
+The colours have been chosen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Room_Colours_Store</td>
+<td class="address-2"><span id="d29e"></span>D29E</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="2">Write them to *<a href="E3D3.html">CurrentRoomAttribute</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d29f"></span>D29F</td>
+<td class="instruction">LD ($E3D3),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2a2"></span>D2A2</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D110.html">D110</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d226">Map</a></td>
+<td class="next">
+Next: <a href="D2A3.html">D2A3</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../dec/asm/53798.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

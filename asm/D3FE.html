@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Routine at D3FE</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Routine at D3FE. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Routine at D3FE" />
+<meta property="og:description" content="Zombi: Routine at D3FE. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/D3FE.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/D3FE.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Routine at D3FE",
+"name": "Zombi: Routine at D3FE",
+"description": "Zombi: Routine at D3FE. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/D3FE.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at D3FE"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/D3FE.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D3B7.html">D3B7</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d3fe">Map</a></td>
+<td class="next">
+Next: <a href="D501.html">D501</a>
+</td>
+</tr>
+</table>
+<div class="description">D3FE: Update Characters</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="C686.html">Run_Game</a>.
+</div>
+<div class="paragraph">
+Chooses the next hint, moves any characters who are following the current one, and changes the status levels of all four characters.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Characters</td>
+<td class="address-2"><span id="d3fe"></span>D3FE</td>
+<td class="instruction">LD HL,$E409</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at *<a href="E409.html">CharacterUpdateTimer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d401"></span>D401</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="D3FE.html#d408">Update_Characters_ResetTimer</a> if the timer has reached 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d402"></span>D402</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d403"></span>D403</td>
+<td class="instruction">JR Z,<a href="D3FE.html#d408">Update_Characters_ResetTimer</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d405"></span>D405</td>
+<td class="instruction">DEC (HL)</td>
+<td class="comment-1" rowspan="1">Decrease the timer by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d406"></span>D406</td>
+<td class="instruction">JR <a href="D3FE.html#d476">Update_Characters_AllCharacters</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="D3FE.html#d476">Update_Characters_AllCharacters</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d408"></span>
+<div class="comments">
+<div class="paragraph">
+The timer has finished, so start it again.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Characters_ResetTimer</td>
+<td class="address-2"><span id="d408"></span>D408</td>
+<td class="instruction">LD (HL),$46</td>
+<td class="comment-1" rowspan="1">Write 46 to *<a href="E409.html">CharacterUpdateTimer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d40a"></span>D40A</td>
+<td class="instruction">LD HL,$E3E3</td>
+<td class="comment-1" rowspan="5">Decrease *<a href="E3E3.html">EncounterDelay</a> by one, unless it is already 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d40d"></span>D40D</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d40e"></span>D40E</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d40f"></span>D40F</td>
+<td class="instruction">JR Z,<a href="D3FE.html#d412">Update_Characters_TestHints</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d411"></span>D411</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d412"></span>
+<div class="comments">
+<div class="paragraph">
+Only show a hint if there isn't another message on the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Characters_TestHints</td>
+<td class="address-2"><span id="d412"></span>D412</td>
+<td class="instruction">LD HL,($E405)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="D3FE.html#d476">Update_Characters_AllCharacters</a> if the message at *<a href="E405.html">MessagePointer</a> has not finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d415"></span>D415</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d416"></span>D416</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d417"></span>D417</td>
+<td class="instruction">JP P,<a href="D3FE.html#d476">Update_Characters_AllCharacters</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d41a"></span>
+<div class="comments">
+<div class="paragraph">
+Putting the video cassette (11) into the video recorder (30) and closing it gives the player a hint, but takes an hour. This only works once.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d41a"></span>D41A</td>
+<td class="instruction">LD A,($E3D2)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="D3FE.html#d44e">Update_Characters_TestObjectHints</a> if *<a href="E3D2.html">CurrentRoom</a> isn't the hi-fi shop (room 1D).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d41d"></span>D41D</td>
+<td class="instruction">CP $1D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d41f"></span>D41F</td>
+<td class="instruction">JR NZ,<a href="D3FE.html#d44e">Update_Characters_TestObjectHints</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d421"></span>D421</td>
+<td class="instruction">LD A,($F497)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="D3FE.html#d44e">Update_Characters_TestObjectHints</a> if the video cassette (11) isn't inside the video recorder (30).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d424"></span>D424</td>
+<td class="instruction">CP $B0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d426"></span>D426</td>
+<td class="instruction">JR NZ,<a href="D3FE.html#d44e">Update_Characters_TestObjectHints</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d428"></span>D428</td>
+<td class="instruction">LD A,($F576)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="D3FE.html#d44e">Update_Characters_TestObjectHints</a> if the video recorder (30) is open.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d42b"></span>D42B</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d42c"></span>D42C</td>
+<td class="instruction">JP M,<a href="D3FE.html#d44e">Update_Characters_TestObjectHints</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d42f"></span>D42F</td>
+<td class="instruction">LD HL,$F57D</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="F420.html#f57d">Object_TelevisionScreen_Flags</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d432"></span>D432</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="D3FE.html#d44e">Update_Characters_TestObjectHints</a> if this has already been done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d433"></span>D433</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d434"></span>D434</td>
+<td class="instruction">JP P,<a href="D3FE.html#d44e">Update_Characters_TestObjectHints</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d437"></span>D437</td>
+<td class="instruction">RES 7,(HL)</td>
+<td class="comment-1" rowspan="1">Reset bit 7 of the flags for the television screen (31), so that it is no longer drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d439"></span>D439</td>
+<td class="instruction">LD ($E416),A</td>
+<td class="comment-1" rowspan="1">Write a non-zero value to *<a href="E416.html">RedrawFlag</a> to draw the room again.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d43c"></span>D43C</td>
+<td class="instruction">LD HL,$E3C2</td>
+<td class="comment-1" rowspan="4">Add one hour to *<a href="E3C2.html">ClockHours</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d43f"></span>D43F</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d440"></span>D440</td>
+<td class="instruction">ADD A,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d442"></span>D442</td>
+<td class="instruction">DAA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d443"></span>D443</td>
+<td class="instruction">CP $24</td>
+<td class="comment-1" rowspan="2">Jump to <a href="D3FE.html#d448">Update_Characters_SetHour</a> if it isn't midnight.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d445"></span>D445</td>
+<td class="instruction">JR NZ,<a href="D3FE.html#d448">Update_Characters_SetHour</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d447"></span>D447</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">Set the hour to 00.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d448"></span>
+<div class="comments">
+<div class="paragraph">
+Store the new time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Characters_SetHour</td>
+<td class="address-2"><span id="d448"></span>D448</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Write the hour to *<a href="E3C2.html">ClockHours</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d449"></span>D449</td>
+<td class="instruction">LD HL,$E31A</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="E31A.html">Messaging_ShootBrain</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d44c"></span>D44C</td>
+<td class="instruction">JR <a href="D3FE.html#d473">Update_Characters_ShowHint</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="D3FE.html#d473">Update_Characters_ShowHint</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d44e"></span>
+<div class="comments">
+<div class="paragraph">
+The other hints come from using an object.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Characters_TestObjectHints</td>
+<td class="address-2"><span id="d44e"></span>D44E</td>
+<td class="instruction">LD A,($E3E4)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="D3FE.html#d45a">Update_Characters_TestStageHints</a> if *<a href="E3E4.html">EquippedObject</a> isn't the book (1F).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d451"></span>D451</td>
+<td class="instruction">CP $1F</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d453"></span>D453</td>
+<td class="instruction">JR NZ,<a href="D3FE.html#d45a">Update_Characters_TestStageHints</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d455"></span>D455</td>
+<td class="instruction">LD HL,$E2E8</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="E2E8.html">Messaging_FreezeZombies</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d458"></span>D458</td>
+<td class="instruction">JR <a href="D3FE.html#d473">Update_Characters_ShowHint</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="D3FE.html#d473">Update_Characters_ShowHint</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d45a"></span>
+<div class="comments">
+<div class="paragraph">
+The walkie-talkie (10) tells the player what to do next.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Characters_TestStageHints</td>
+<td class="address-2"><span id="d45a"></span>D45A</td>
+<td class="instruction">CP $10</td>
+<td class="comment-1" rowspan="2">Jump to <a href="D3FE.html#d476">Update_Characters_AllCharacters</a> if *<a href="E3E4.html">EquippedObject</a> isn't the walkie-talkie (10).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d45c"></span>D45C</td>
+<td class="instruction">JR NZ,<a href="D3FE.html#d476">Update_Characters_AllCharacters</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d45e"></span>D45E</td>
+<td class="instruction">LD HL,$E288</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="E288.html">Messaging_ClearTheZombies</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d461"></span>D461</td>
+<td class="instruction">LD A,($E408)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="D3FE.html#d473">Update_Characters_ShowHint</a> if *<a href="E408.html">GameStage</a> is 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d464"></span>D464</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d465"></span>D465</td>
+<td class="instruction">JR Z,<a href="D3FE.html#d473">Update_Characters_ShowHint</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d467"></span>D467</td>
+<td class="instruction">LD HL,$E29B</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="E29B.html">Messaging_ClearThePunks</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d46a"></span>D46A</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="D3FE.html#d473">Update_Characters_ShowHint</a> if the stage is 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d46b"></span>D46B</td>
+<td class="instruction">JR Z,<a href="D3FE.html#d473">Update_Characters_ShowHint</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d46d"></span>D46D</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="D3FE.html#d476">Update_Characters_AllCharacters</a> if the stage isn't 02.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d46e"></span>D46E</td>
+<td class="instruction">JR NZ,<a href="D3FE.html#d476">Update_Characters_AllCharacters</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d470"></span>D470</td>
+<td class="instruction">LD HL,$E2AC</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="E2AC.html">Messaging_RefuelAndGetOut</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d473"></span>
+<div class="comments">
+<div class="paragraph">
+Show the hint that was chosen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Characters_ShowHint</td>
+<td class="address-2"><span id="d473"></span>D473</td>
+<td class="instruction">LD ($E405),HL</td>
+<td class="comment-1" rowspan="1">Write the message pointer to *<a href="E405.html">MessagePointer</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d476"></span>
+<div class="comments">
+<div class="paragraph">
+Each character is loaded in turn, updated and then saved again.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Characters_AllCharacters</td>
+<td class="address-2"><span id="d476"></span>D476</td>
+<td class="instruction">CALL <a href="DCCD.html">Save_Character</a></td>
+<td class="comment-1" rowspan="1">Call <a href="DCCD.html">Save_Character</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d479"></span>D479</td>
+<td class="instruction">LD A,($E3E6)</td>
+<td class="comment-1" rowspan="2">Stash the current character number from *<a href="E3E6.html">CurrentCharacter</a> on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d47c"></span>D47C</td>
+<td class="instruction">PUSH AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d47d"></span>D47D</td>
+<td class="instruction">HALT</td>
+<td class="comment-1" rowspan="1">Wait for the next interrupt.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d47e"></span>D47E</td>
+<td class="instruction">LD A,$03</td>
+<td class="comment-1" rowspan="1">Start with character 03.</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Characters_Loop</td>
+<td class="address-2"><span id="d480"></span>D480</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Stash the character number on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d481"></span>D481</td>
+<td class="instruction">LD ($E3E6),A</td>
+<td class="comment-1" rowspan="1">Write it to *<a href="E3E6.html">CurrentCharacter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d484"></span>D484</td>
+<td class="instruction">CALL <a href="DCB6.html">Get_Character_Record</a></td>
+<td class="comment-1" rowspan="1">Call <a href="DCB6.html">Get_Character_Record</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d487"></span>D487</td>
+<td class="instruction">LDIR</td>
+<td class="comment-1" rowspan="1">Copy the record to <a href="E3C3.html">CurrentCharacterName</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d489"></span>
+<div class="comments">
+<div class="paragraph">
+Test if this character is waiting for someone else to help them climb up.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d489"></span>D489</td>
+<td class="instruction">LD HL,($E3CD)</td>
+<td class="comment-1" rowspan="5">Jump to <a href="D3FE.html#d4b6">Update_Characters_TestStatus</a> if *<a href="E3CD.html">CurrentMapPointer</a> isn't the same as *<a href="E40B.html">FollowedFromPointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d48c"></span>D48C</td>
+<td class="instruction">LD DE,($E40B)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d490"></span>D490</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d491"></span>D491</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d493"></span>D493</td>
+<td class="instruction">JR NZ,<a href="D3FE.html#d4b6">Update_Characters_TestStatus</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d495"></span>D495</td>
+<td class="instruction">LD HL,$E3CF</td>
+<td class="comment-1" rowspan="2">Increase *<a href="E3CF.html">CurrentMapLevel</a> by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d498"></span>D498</td>
+<td class="instruction">INC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d499"></span>D499</td>
+<td class="instruction">LD HL,($E40D)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="E40D.html">FollowedToPointer</a> to *<a href="E3CD.html">CurrentMapPointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d49c"></span>D49C</td>
+<td class="instruction">LD ($E3CD),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d49f"></span>D49F</td>
+<td class="instruction">LD HL,($E40F)</td>
+<td class="comment-1" rowspan="2">Copy the column and the row from *<a href="E40F.html">FollowedToPosition</a> to *<a href="E3D0.html">CurrentMapColumn</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4a2"></span>D4A2</td>
+<td class="instruction">LD ($E3D0),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4a5"></span>D4A5</td>
+<td class="instruction">LD HL,$E3C3</td>
+<td class="comment-1" rowspan="4">Copy the first 09 characters of their name to the start of <a href="E327.html">Messaging_ClimbsUp</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4a8"></span>D4A8</td>
+<td class="instruction">LD DE,$E327</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4ab"></span>D4AB</td>
+<td class="instruction">LD BC,$0009</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4ae"></span>D4AE</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4b0"></span>D4B0</td>
+<td class="instruction">LD HL,$E327</td>
+<td class="comment-1" rowspan="2">Write <a href="E327.html">Messaging_ClimbsUp</a> to *<a href="E405.html">MessagePointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4b3"></span>D4B3</td>
+<td class="instruction">LD ($E405),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d4b6"></span>
+<div class="comments">
+<div class="paragraph">
+The status levels only change when the timer reaches 00.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Characters_TestStatus</td>
+<td class="address-2"><span id="d4b6"></span>D4B6</td>
+<td class="instruction">LD DE,$E3DA</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at *<a href="E3DA.html">HealthLevel</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4b9"></span>D4B9</td>
+<td class="instruction">LD A,($E409)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="D3FE.html#d4d3">Update_Characters_TestDead</a> if *<a href="E409.html">CharacterUpdateTimer</a> is not 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4bc"></span>D4BC</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4bd"></span>D4BD</td>
+<td class="instruction">JR NZ,<a href="D3FE.html#d4d3">Update_Characters_TestDead</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4bf"></span>D4BF</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="D3FE.html#d4c9">Update_Characters_TestHealing</a> if the health level is 1E or more.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4c0"></span>D4C0</td>
+<td class="instruction">CP $1E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4c2"></span>D4C2</td>
+<td class="instruction">JR NC,<a href="D3FE.html#d4c9">Update_Characters_TestHealing</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4c4"></span>D4C4</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at *<a href="E3DB.html">StaminaLevel</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4c5"></span>D4C5</td>
+<td class="instruction">CALL <a href="DA4C.html">Decrease_Status_Level</a></td>
+<td class="comment-1" rowspan="1">Call <a href="DA4C.html">Decrease_Status_Level</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4c8"></span>D4C8</td>
+<td class="instruction">DEC DE</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> back at *<a href="E3DA.html">HealthLevel</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d4c9"></span>
+<div class="comments">
+<div class="paragraph">
+Using the first aid kit (16) raises the health level.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Characters_TestHealing</td>
+<td class="address-2"><span id="d4c9"></span>D4C9</td>
+<td class="instruction">LD A,($E3E4)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="D3FE.html#d4d3">Update_Characters_TestDead</a> if *<a href="E3E4.html">EquippedObject</a> isn't the first aid kit (16).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4cc"></span>D4CC</td>
+<td class="instruction">CP $16</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4ce"></span>D4CE</td>
+<td class="instruction">JR NZ,<a href="D3FE.html#d4d3">Update_Characters_TestDead</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4d0"></span>D4D0</td>
+<td class="instruction">CALL <a href="DA52.html">Increase_Status_Level</a></td>
+<td class="comment-1" rowspan="1">Call <a href="DA52.html">Increase_Status_Level</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d4d3"></span>
+<div class="comments">
+<div class="paragraph">
+The character dies if any of the three status levels are 00.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Characters_TestDead</td>
+<td class="address-2"><span id="d4d3"></span>D4D3</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="D3FE.html#d4e2">Update_Characters_Dead</a> if the health level is 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4d4"></span>D4D4</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4d5"></span>D4D5</td>
+<td class="instruction">JR Z,<a href="D3FE.html#d4e2">Update_Characters_Dead</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4d7"></span>D4D7</td>
+<td class="instruction">DEC DE</td>
+<td class="comment-1" rowspan="4">Jump to <a href="D3FE.html#d4e2">Update_Characters_Dead</a> if the food level is 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4d8"></span>D4D8</td>
+<td class="instruction">LD A,(DE)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4d9"></span>D4D9</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4da"></span>D4DA</td>
+<td class="instruction">JR Z,<a href="D3FE.html#d4e2">Update_Characters_Dead</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4dc"></span>D4DC</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="5">Jump to <a href="D3FE.html#d4ec">Update_Characters_Next</a> if the stamina level isn't 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4dd"></span>D4DD</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4de"></span>D4DE</td>
+<td class="instruction">LD A,(DE)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4df"></span>D4DF</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4e0"></span>D4E0</td>
+<td class="instruction">JR NZ,<a href="D3FE.html#d4ec">Update_Characters_Next</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d4e2"></span>
+<div class="comments">
+<div class="paragraph">
+The character is dead, so clear the others to match.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Characters_Dead</td>
+<td class="address-2"><span id="d4e2"></span>D4E2</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="4">Write 00 to; <ul class="">
+<li>*<a href="E3DB.html">StaminaLevel</a></li>
+<li>*<a href="E3DA.html">HealthLevel</a></li>
+<li>*<a href="E3D9.html">FoodLevel</a></li>
+</ul></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4e3"></span>D4E3</td>
+<td class="instruction">LD ($E3DB),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4e6"></span>D4E6</td>
+<td class="instruction">LD ($E3DA),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4e9"></span>D4E9</td>
+<td class="instruction">LD ($E3D9),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d4ec"></span>
+<div class="comments">
+<div class="paragraph">
+Save this character, and move on to the next.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Characters_Next</td>
+<td class="address-2"><span id="d4ec"></span>D4EC</td>
+<td class="instruction">CALL <a href="DCCD.html">Save_Character</a></td>
+<td class="comment-1" rowspan="1">Call <a href="DCCD.html">Save_Character</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4ef"></span>D4EF</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the character number from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4f0"></span>D4F0</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1">Decrease it by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4f1"></span>D4F1</td>
+<td class="instruction">JP P,<a href="D3FE.html#d480">Update_Characters_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="D3FE.html#d480">Update_Characters_Loop</a> until all four characters have been updated.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d4f4"></span>
+<div class="comments">
+<div class="paragraph">
+Go back to the character who the player was using.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4f4"></span>D4F4</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="2">Restore the current character number from the stack and write it to *<a href="E3E6.html">CurrentCharacter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4f5"></span>D4F5</td>
+<td class="instruction">LD ($E3E6),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4f8"></span>D4F8</td>
+<td class="instruction">CALL <a href="DCB6.html">Get_Character_Record</a></td>
+<td class="comment-1" rowspan="1">Call <a href="DCB6.html">Get_Character_Record</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4fb"></span>D4FB</td>
+<td class="instruction">LDIR</td>
+<td class="comment-1" rowspan="1">Copy the record to <a href="E3C3.html">CurrentCharacterName</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4fd"></span>D4FD</td>
+<td class="instruction">LD ($E40B),HL</td>
+<td class="comment-1" rowspan="1">Write an address which isn't on the map to *<a href="E40B.html">FollowedFromPointer</a>, so that nobody else climbs up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d500"></span>D500</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D3B7.html">D3B7</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d3fe">Map</a></td>
+<td class="next">
+Next: <a href="D501.html">D501</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../dec/asm/54270.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Routine at D8B8</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Routine at D8B8. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Routine at D8B8" />
+<meta property="og:description" content="Zombi: Routine at D8B8. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/D8B8.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/D8B8.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Routine at D8B8",
+"name": "Zombi: Routine at D8B8",
+"description": "Zombi: Routine at D8B8. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/D8B8.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at D8B8"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/D8B8.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D8AE.html">D8AE</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d8b8">Map</a></td>
+<td class="next">
+Next: <a href="D911.html">D911</a>
+</td>
+</tr>
+</table>
+<div class="description">D8B8: Read Controls</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="DBA6.html">Handle_Interrupt</a>.
+</div>
+<div class="paragraph">
+Reads the current control method, and moves the pointer.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Controls</td>
+<td class="address-2"><span id="d8b8"></span>D8B8</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="E3E7.html">FireFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8b9"></span>D8B9</td>
+<td class="instruction">LD ($E3E7),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8bc"></span>D8BC</td>
+<td class="instruction">LD HL,($E3ED)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="E3ED.html">PointerScreenAddress</a> to *<a href="E3EF.html">PreviousPointerScreenAddress</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8bf"></span>D8BF</td>
+<td class="instruction">LD ($E3EF),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d8c2"></span>
+<div class="comments">
+<div class="paragraph">
+Find the entry for the current control method.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8c2"></span>D8C2</td>
+<td class="instruction">LD A,($E3E8)</td>
+<td class="comment-1" rowspan="7">Create an offset from *<a href="E3E8.html">ControlMethod</a> (10 bytes for each) in <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8c5"></span>D8C5</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8c6"></span>D8C6</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8c7"></span>D8C7</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8c8"></span>D8C8</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8c9"></span>D8C9</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8ca"></span>D8CA</td>
+<td class="instruction">LD D,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8cc"></span>D8CC</td>
+<td class="instruction">LD HL,$D86E</td>
+<td class="comment-1" rowspan="2">Add it to <a href="D86E.html">Table_ControlMethods</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8cf"></span>D8CF</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8d0"></span>D8D0</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="1">Fetch the byte which is used to flip the bits into <span class="register">E</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8d1"></span>D8D1</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the first port.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8d2"></span>D8D2</td>
+<td class="instruction">LD IX,$D8AE</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="D8AE.html">Table_ControlHandlers</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8d6"></span>D8D6</td>
+<td class="instruction">LD BC,($E3EB)</td>
+<td class="comment-1" rowspan="1">Fetch the pointer position from *<a href="E3EB.html">PointerHorizontalPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8da"></span>D8DA</td>
+<td class="instruction">LD D,$05</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">D</span> for the 05 controls.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d8dc"></span>
+<div class="comments">
+<div class="paragraph">
+The port number is written straight into the instruction which reads it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Controls_Loop</td>
+<td class="address-2"><span id="d8dc"></span>D8DC</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Fetch the low byte of the port.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8dd"></span>D8DD</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the high byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8de"></span>D8DE</td>
+<td class="instruction">LD ($D8E4),A</td>
+<td class="comment-1" rowspan="1">Write the low byte of the port to *<a href="D8B8.html#d8e3">D8E4</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8e1"></span>D8E1</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Fetch the high byte of the port.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8e2"></span>D8E2</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the bit to test.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8e3"></span>D8E3</td>
+<td class="instruction">IN A,($00)</td>
+<td class="comment-1" rowspan="1">Read from the port.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8e5"></span>D8E5</td>
+<td class="instruction">XOR E</td>
+<td class="comment-1" rowspan="1">Flip the bits if this control method needs it, so that they are always zero when pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8e6"></span>D8E6</td>
+<td class="instruction">AND (HL)</td>
+<td class="comment-1" rowspan="1">Keep only the bit for this control.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8e7"></span>D8E7</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the next control.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8e8"></span>D8E8</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="3">Stash the counter, the table pointer and the handler pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8e9"></span>D8E9</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8ea"></span>D8EA</td>
+<td class="instruction">PUSH IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8ec"></span>D8EC</td>
+<td class="instruction">CALL Z,<a href="D911.html">Run_Control_Handler</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D911.html">Run_Control_Handler</a> if this control is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8ef"></span>D8EF</td>
+<td class="instruction">POP IX</td>
+<td class="comment-1" rowspan="3">Restore the handler pointer, the table pointer and the counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8f1"></span>D8F1</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8f2"></span>D8F2</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8f3"></span>D8F3</td>
+<td class="instruction">INC IX</td>
+<td class="comment-1" rowspan="2">Move on to the next handler.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8f5"></span>D8F5</td>
+<td class="instruction">INC IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8f7"></span>D8F7</td>
+<td class="instruction">DEC D</td>
+<td class="comment-1" rowspan="1">Decrease the counter by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8f8"></span>D8F8</td>
+<td class="instruction">JR NZ,<a href="D8B8.html#d8dc">Read_Controls_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="D8B8.html#d8dc">Read_Controls_Loop</a> until all five controls have been read.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d8fa"></span>
+<div class="comments">
+<div class="paragraph">
+Store the new position, and work out where it is on the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8fa"></span>D8FA</td>
+<td class="instruction">LD ($E3EB),BC</td>
+<td class="comment-1" rowspan="1">Write the pointer position to *<a href="E3EB.html">PointerHorizontalPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8fe"></span>D8FE</td>
+<td class="instruction">LD DE,($E3EB)</td>
+<td class="comment-1" rowspan="1">Fetch it again into <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d902"></span>D902</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="6">Make the position relative to the top left of the play area, as <a href="D71B.html">Get_Screen_Address</a> adds this back on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d903"></span>D903</td>
+<td class="instruction">SUB $28</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d905"></span>D905</td>
+<td class="instruction">LD D,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d906"></span>D906</td>
+<td class="instruction">LD A,E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d907"></span>D907</td>
+<td class="instruction">SUB $08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d909"></span>D909</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d90a"></span>D90A</td>
+<td class="instruction">CALL <a href="D71B.html">Get_Screen_Address</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D71B.html">Get_Screen_Address</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d90d"></span>D90D</td>
+<td class="instruction">LD ($E3ED),HL</td>
+<td class="comment-1" rowspan="1">Write the screen address to *<a href="E3ED.html">PointerScreenAddress</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d910"></span>D910</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D8AE.html">D8AE</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d8b8">Map</a></td>
+<td class="next">
+Next: <a href="D911.html">D911</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../dec/asm/55480.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zombi: Data at 9B59</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zombi: Data at 9B59. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zombi: Data at 9B59" />
+<meta property="og:description" content="Zombi: Data at 9B59. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zombi/asm/9B59.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zombi/asm/9B59.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zombi: Data at 9B59",
+"name": "Zombi: Data at 9B59",
+"description": "Zombi: Data at 9B59. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zombi",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zombi/asm/9B59.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zombi/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zombi"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 9B59"
+,"item": "https://skoolkit.arcadegeek.co.uk/zombi/asm/9B59.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9A78.html">9A78</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9b59">Map</a></td>
+<td class="next">
+Next: <a href="9C3A.html">9C3A</a>
+</td>
+</tr>
+</table>
+<div class="description">9B59: Room Tile Heights</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The height in pixels of each room tile.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_RoomTileHeights</td>
+<td class="address-1"><span id="9b59"></span>9B59</td>
+<td class="instruction">DEFB $0B</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html">Tile 00</a>: 0B pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b5a"></span>9B5A</td>
+<td class="instruction">DEFB $12</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9c71">Tile 01</a>: 12 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b5b"></span>9B5B</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9cef">Tile 02</a>: 04 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b5c"></span>9B5C</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9cf7">Tile 03</a>: 04 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b5d"></span>9B5D</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9d03">Tile 04</a>: 05 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b5e"></span>9B5E</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9d17">Tile 05</a>: 08 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b5f"></span>9B5F</td>
+<td class="instruction">DEFB $0A</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9d5f">Tile 06</a>: 0A pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b60"></span>9B60</td>
+<td class="instruction">DEFB $29</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9d69">Tile 07</a>: 29 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b61"></span>9B61</td>
+<td class="instruction">DEFB $0D</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9e36">Tile 08</a>: 0D pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b62"></span>9B62</td>
+<td class="instruction">DEFB $14</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9e50">Tile 09</a>: 14 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b63"></span>9B63</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9e64">Tile 0A</a>: 07 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b64"></span>9B64</td>
+<td class="instruction">DEFB $0C</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9e6b">Tile 0B</a>: 0C pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b65"></span>9B65</td>
+<td class="instruction">DEFB $0A</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9e83">Tile 0C</a>: 0A pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b66"></span>9B66</td>
+<td class="instruction">DEFB $10</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9e8d">Tile 0D</a>: 10 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b67"></span>9B67</td>
+<td class="instruction">DEFB $0F</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9e9d">Tile 0E</a>: 0F pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b68"></span>9B68</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9ebb">Tile 0F</a>: 07 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b69"></span>9B69</td>
+<td class="instruction">DEFB $19</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9ec2">Tile 10</a>: 19 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b6a"></span>9B6A</td>
+<td class="instruction">DEFB $13</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9ef4">Tile 11</a>: 13 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b6b"></span>9B6B</td>
+<td class="instruction">DEFB $14</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9f1a">Tile 12</a>: 14 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b6c"></span>9B6C</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9f7e">Tile 13</a>: 06 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b6d"></span>9B6D</td>
+<td class="instruction">DEFB $0D</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9f90">Tile 14</a>: 0D pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b6e"></span>9B6E</td>
+<td class="instruction">DEFB $0E</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9fb7">Tile 15</a>: 0E pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b6f"></span>9B6F</td>
+<td class="instruction">DEFB $17</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#9fe1">Tile 16</a>: 17 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b70"></span>9B70</td>
+<td class="instruction">DEFB $0A</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a026">Tile 17</a>: 0A pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b71"></span>9B71</td>
+<td class="instruction">DEFB $10</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a044">Tile 18</a>: 10 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b72"></span>9B72</td>
+<td class="instruction">DEFB $1A</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a054">Tile 19</a>: 1A pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b73"></span>9B73</td>
+<td class="instruction">DEFB $26</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a0a2">Tile 1A</a>: 26 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b74"></span>9B74</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a13a">Tile 1B</a>: 05 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b75"></span>9B75</td>
+<td class="instruction">DEFB $21</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a13f">Tile 1C</a>: 21 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b76"></span>9B76</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a1c3">Tile 1D</a>: 04 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b77"></span>9B77</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a1db">Tile 1E</a>: 07 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b78"></span>9B78</td>
+<td class="instruction">DEFB $0A</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a1e9">Tile 1F</a>: 0A pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b79"></span>9B79</td>
+<td class="instruction">DEFB $0C</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a21b">Tile 20</a>: 0C pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b7a"></span>9B7A</td>
+<td class="instruction">DEFB $18</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a227">Tile 21</a>: 18 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b7b"></span>9B7B</td>
+<td class="instruction">DEFB $1B</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a257">Tile 22</a>: 1B pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b7c"></span>9B7C</td>
+<td class="instruction">DEFB $0D</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a2c3">Tile 23</a>: 0D pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b7d"></span>9B7D</td>
+<td class="instruction">DEFB $09</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a2dd">Tile 24</a>: 09 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b7e"></span>9B7E</td>
+<td class="instruction">DEFB $13</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a301">Tile 25</a>: 13 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b7f"></span>9B7F</td>
+<td class="instruction">DEFB $18</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a327">Tile 26</a>: 18 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b80"></span>9B80</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a357">Tile 27</a>: 05 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b81"></span>9B81</td>
+<td class="instruction">DEFB $0E</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a36b">Tile 28</a>: 0E pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b82"></span>9B82</td>
+<td class="instruction">DEFB $27</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a387">Tile 29</a>: 27 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b83"></span>9B83</td>
+<td class="instruction">DEFB $1A</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a3fc">Tile 2A</a>: 1A pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b84"></span>9B84</td>
+<td class="instruction">DEFB $14</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a44a">Tile 2B</a>: 14 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b85"></span>9B85</td>
+<td class="instruction">DEFB $19</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a49a">Tile 2C</a>: 19 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b86"></span>9B86</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a4fe">Tile 2D</a>: 06 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b87"></span>9B87</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a510">Tile 2E</a>: 06 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b88"></span>9B88</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a558">Tile 2F</a>: 07 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b89"></span>9B89</td>
+<td class="instruction">DEFB $0A</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a56d">Tile 30</a>: 0A pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b8a"></span>9B8A</td>
+<td class="instruction">DEFB $0A</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a581">Tile 31</a>: 0A pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b8b"></span>9B8B</td>
+<td class="instruction">DEFB $1B</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a595">Tile 32</a>: 1B pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b8c"></span>9B8C</td>
+<td class="instruction">DEFB $0B</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a5b0">Tile 33</a>: 0B pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b8d"></span>9B8D</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a5d1">Tile 34</a>: 08 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b8e"></span>9B8E</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a5f9">Tile 35</a>: 05 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b8f"></span>9B8F</td>
+<td class="instruction">DEFB $0C</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a612">Tile 36</a>: 0C pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b90"></span>9B90</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a61e">Tile 37</a>: 07 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b91"></span>9B91</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a62c">Tile 38</a>: 08 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b92"></span>9B92</td>
+<td class="instruction">DEFB $14</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a63c">Tile 39</a>: 14 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b93"></span>9B93</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a68c">Tile 3A</a>: 04 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b94"></span>9B94</td>
+<td class="instruction">DEFB $1F</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a698">Tile 3B</a>: 1F pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b95"></span>9B95</td>
+<td class="instruction">DEFB $18</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a752">Tile 3C</a>: 18 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b96"></span>9B96</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a782">Tile 3D</a>: 07 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b97"></span>9B97</td>
+<td class="instruction">DEFB $0D</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a797">Tile 3E</a>: 0D pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b98"></span>9B98</td>
+<td class="instruction">DEFB $11</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a7cb">Tile 3F</a>: 11 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b99"></span>9B99</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a7ed">Tile 40</a>: 07 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b9a"></span>9B9A</td>
+<td class="instruction">DEFB $09</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a825">Tile 41</a>: 09 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b9b"></span>9B9B</td>
+<td class="instruction">DEFB $0A</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a837">Tile 42</a>: 0A pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b9c"></span>9B9C</td>
+<td class="instruction">DEFB $0D</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a84b">Tile 43</a>: 0D pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b9d"></span>9B9D</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a858">Tile 44</a>: 05 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b9e"></span>9B9E</td>
+<td class="instruction">DEFB $0B</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a867">Tile 45</a>: 0B pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b9f"></span>9B9F</td>
+<td class="instruction">DEFB $0D</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a89e">Tile 46</a>: 0D pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ba0"></span>9BA0</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a8d2">Tile 47</a>: 06 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ba1"></span>9BA1</td>
+<td class="instruction">DEFB $0E</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a8f0">Tile 48</a>: 0E pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ba2"></span>9BA2</td>
+<td class="instruction">DEFB $0C</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a944">Tile 49</a>: 0C pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ba3"></span>9BA3</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a980">Tile 4A</a>: 05 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ba4"></span>9BA4</td>
+<td class="instruction">DEFB $17</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a98f">Tile 4B</a>: 17 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ba5"></span>9BA5</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a9d4">Tile 4C</a>: 07 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ba6"></span>9BA6</td>
+<td class="instruction">DEFB $0A</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a9e2">Tile 4D</a>: 0A pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ba7"></span>9BA7</td>
+<td class="instruction">DEFB $0A</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#a9f6">Tile 4E</a>: 0A pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ba8"></span>9BA8</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#aa0a">Tile 4F</a>: 08 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ba9"></span>9BA9</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#aa22">Tile 50</a>: 08 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9baa"></span>9BAA</td>
+<td class="instruction">DEFB $0A</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#aa32">Tile 51</a>: 0A pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bab"></span>9BAB</td>
+<td class="instruction">DEFB $16</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#aa50">Tile 52</a>: 16 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bac"></span>9BAC</td>
+<td class="instruction">DEFB $0A</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#aa66">Tile 53</a>: 0A pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bad"></span>9BAD</td>
+<td class="instruction">DEFB $0C</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#aa84">Tile 54</a>: 0C pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bae"></span>9BAE</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#aa9c">Tile 55</a>: 06 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9baf"></span>9BAF</td>
+<td class="instruction">DEFB $32</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#aaa2">Tile 56</a>: 32 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bb0"></span>9BB0</td>
+<td class="instruction">DEFB $0A</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#aad4">Tile 57</a>: 0A pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bb1"></span>9BB1</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#aae8">Tile 58</a>: 08 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bb2"></span>9BB2</td>
+<td class="instruction">DEFB $0C</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#aaf0">Tile 59</a>: 0C pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bb3"></span>9BB3</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ab08">Tile 5A</a>: 08 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bb4"></span>9BB4</td>
+<td class="instruction">DEFB $09</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ab20">Tile 5B</a>: 09 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bb5"></span>9BB5</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ab32">Tile 5C</a>: 06 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bb6"></span>9BB6</td>
+<td class="instruction">DEFB $28</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ab4a">Tile 5D</a>: 28 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bb7"></span>9BB7</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ab72">Tile 5E</a>: 08 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bb8"></span>9BB8</td>
+<td class="instruction">DEFB $09</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ab82">Tile 5F</a>: 09 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bb9"></span>9BB9</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#abc1">Tile 60</a>: 07 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bba"></span>9BBA</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#abd6">Tile 61</a>: 04 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bbb"></span>9BBB</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#abda">Tile 62</a>: 04 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bbc"></span>9BBC</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#abe6">Tile 63</a>: 04 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bbd"></span>9BBD</td>
+<td class="instruction">DEFB $22</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#abee">Tile 64</a>: 22 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bbe"></span>9BBE</td>
+<td class="instruction">DEFB $10</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ac32">Tile 65</a>: 10 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bbf"></span>9BBF</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ac62">Tile 66</a>: 07 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bc0"></span>9BC0</td>
+<td class="instruction">DEFB $10</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ac70">Tile 67</a>: 10 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bc1"></span>9BC1</td>
+<td class="instruction">DEFB $0D</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ac90">Tile 68</a>: 0D pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bc2"></span>9BC2</td>
+<td class="instruction">DEFB $0A</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#acaa">Tile 69</a>: 0A pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bc3"></span>9BC3</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#acdc">Tile 6A</a>: 07 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bc4"></span>9BC4</td>
+<td class="instruction">DEFB $09</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#acf8">Tile 6B</a>: 09 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bc5"></span>9BC5</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ad0a">Tile 6C</a>: 08 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bc6"></span>9BC6</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ad22">Tile 6D</a>: 06 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bc7"></span>9BC7</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ad3a">Tile 6E</a>: 08 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bc8"></span>9BC8</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ad52">Tile 6F</a>: 08 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bc9"></span>9BC9</td>
+<td class="instruction">DEFB $1E</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ad6a">Tile 70</a>: 1E pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bca"></span>9BCA</td>
+<td class="instruction">DEFB $1D</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ad88">Tile 71</a>: 1D pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bcb"></span>9BCB</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#adfc">Tile 72</a>: 07 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bcc"></span>9BCC</td>
+<td class="instruction">DEFB $11</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ae03">Tile 73</a>: 11 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bcd"></span>9BCD</td>
+<td class="instruction">DEFB $0E</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ae25">Tile 74</a>: 0E pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bce"></span>9BCE</td>
+<td class="instruction">DEFB $0B</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#aeb1">Tile 75</a>: 0B pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bcf"></span>9BCF</td>
+<td class="instruction">DEFB $14</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#aed2">Tile 76</a>: 14 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bd0"></span>9BD0</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#aefa">Tile 77</a>: 04 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bd1"></span>9BD1</td>
+<td class="instruction">DEFB $0D</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#aefe">Tile 78</a>: 0D pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bd2"></span>9BD2</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#af18">Tile 79</a>: 06 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bd3"></span>9BD3</td>
+<td class="instruction">DEFB $09</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#af2a">Tile 7A</a>: 09 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bd4"></span>9BD4</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#af45">Tile 7B</a>: 08 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bd5"></span>9BD5</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#af5d">Tile 7C</a>: 06 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bd6"></span>9BD6</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#af6f">Tile 7D</a>: 04 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bd7"></span>9BD7</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#af83">Tile 7E</a>: 05 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bd8"></span>9BD8</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#af97">Tile 7F</a>: 05 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bd9"></span>9BD9</td>
+<td class="instruction">DEFB $1A</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#afab">Tile 80</a>: 1A pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bda"></span>9BDA</td>
+<td class="instruction">DEFB $0D</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#afdf">Tile 81</a>: 0D pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bdb"></span>9BDB</td>
+<td class="instruction">DEFB $0D</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b006">Tile 82</a>: 0D pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bdc"></span>9BDC</td>
+<td class="instruction">DEFB $09</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b020">Tile 83</a>: 09 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bdd"></span>9BDD</td>
+<td class="instruction">DEFB $0A</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b04d">Tile 84</a>: 0A pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bde"></span>9BDE</td>
+<td class="instruction">DEFB $16</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b07f">Tile 85</a>: 16 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bdf"></span>9BDF</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b0ab">Tile 86</a>: 07 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9be0"></span>9BE0</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b0b2">Tile 87</a>: 08 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9be1"></span>9BE1</td>
+<td class="instruction">DEFB $10</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b0ca">Tile 88</a>: 10 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9be2"></span>9BE2</td>
+<td class="instruction">DEFB $0E</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b0fa">Tile 89</a>: 0E pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9be3"></span>9BE3</td>
+<td class="instruction">DEFB $1B</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b124">Tile 8A</a>: 1B pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9be4"></span>9BE4</td>
+<td class="instruction">DEFB $17</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b15a">Tile 8B</a>: 17 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9be5"></span>9BE5</td>
+<td class="instruction">DEFB $12</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b188">Tile 8C</a>: 12 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9be6"></span>9BE6</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b1d0">Tile 8D</a>: 07 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9be7"></span>9BE7</td>
+<td class="instruction">DEFB $0B</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b1de">Tile 8E</a>: 0B pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9be8"></span>9BE8</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b220">Tile 8F</a>: 06 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9be9"></span>9BE9</td>
+<td class="instruction">DEFB $0F</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b238">Tile 90</a>: 0F pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bea"></span>9BEA</td>
+<td class="instruction">DEFB $0A</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b265">Tile 91</a>: 0A pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9beb"></span>9BEB</td>
+<td class="instruction">DEFB $0A</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b283">Tile 92</a>: 0A pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bec"></span>9BEC</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b297">Tile 93</a>: 08 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bed"></span>9BED</td>
+<td class="instruction">DEFB $18</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b2af">Tile 94</a>: 18 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bee"></span>9BEE</td>
+<td class="instruction">DEFB $0D</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b30f">Tile 95</a>: 0D pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bef"></span>9BEF</td>
+<td class="instruction">DEFB $19</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b343">Tile 96</a>: 19 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bf0"></span>9BF0</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b375">Tile 97</a>: 08 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bf1"></span>9BF1</td>
+<td class="instruction">DEFB $0A</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b385">Tile 98</a>: 0A pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bf2"></span>9BF2</td>
+<td class="instruction">DEFB $0A</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b3ad">Tile 99</a>: 0A pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bf3"></span>9BF3</td>
+<td class="instruction">DEFB $2A</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b3cb">Tile 9A</a>: 2A pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bf4"></span>9BF4</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b3f5">Tile 9B</a>: 08 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bf5"></span>9BF5</td>
+<td class="instruction">DEFB $12</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b405">Tile 9C</a>: 12 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bf6"></span>9BF6</td>
+<td class="instruction">DEFB $19</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b429">Tile 9D</a>: 19 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bf7"></span>9BF7</td>
+<td class="instruction">DEFB $0C</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b45b">Tile 9E</a>: 0C pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bf8"></span>9BF8</td>
+<td class="instruction">DEFB $1C</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b47f">Tile 9F</a>: 1C pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bf9"></span>9BF9</td>
+<td class="instruction">DEFB $0A</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b4d3">Tile A0</a>: 0A pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bfa"></span>9BFA</td>
+<td class="instruction">DEFB $10</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b4e7">Tile A1</a>: 10 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bfb"></span>9BFB</td>
+<td class="instruction">DEFB $0C</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b527">Tile A2</a>: 0C pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bfc"></span>9BFC</td>
+<td class="instruction">DEFB $13</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b54b">Tile A3</a>: 13 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bfd"></span>9BFD</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b584">Tile A4</a>: 08 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bfe"></span>9BFE</td>
+<td class="instruction">DEFB $09</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b594">Tile A5</a>: 09 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bff"></span>9BFF</td>
+<td class="instruction">DEFB $0A</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b5ca">Tile A6</a>: 0A pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c00"></span>9C00</td>
+<td class="instruction">DEFB $0B</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b5e8">Tile A7</a>: 0B pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c01"></span>9C01</td>
+<td class="instruction">DEFB $13</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b5fe">Tile A8</a>: 13 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c02"></span>9C02</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b624">Tile A9</a>: 07 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c03"></span>9C03</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b632">Tile AA</a>: 05 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c04"></span>9C04</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b646">Tile AB</a>: 06 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c05"></span>9C05</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b664">Tile AC</a>: 05 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c06"></span>9C06</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b678">Tile AD</a>: 06 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c07"></span>9C07</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b696">Tile AE</a>: 08 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c08"></span>9C08</td>
+<td class="instruction">DEFB $0A</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b6d6">Tile AF</a>: 0A pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c09"></span>9C09</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b708">Tile B0</a>: 08 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c0a"></span>9C0A</td>
+<td class="instruction">DEFB $0B</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b740">Tile B1</a>: 0B pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c0b"></span>9C0B</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b78d">Tile B2</a>: 01 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c0c"></span>9C0C</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b794">Tile B3</a>: 07 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c0d"></span>9C0D</td>
+<td class="instruction">DEFB $0D</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b7b0">Tile B4</a>: 0D pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c0e"></span>9C0E</td>
+<td class="instruction">DEFB $09</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b7d7">Tile B5</a>: 09 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c0f"></span>9C0F</td>
+<td class="instruction">DEFB $0A</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b7f2">Tile B6</a>: 0A pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c10"></span>9C10</td>
+<td class="instruction">DEFB $0A</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b806">Tile B7</a>: 0A pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c11"></span>9C11</td>
+<td class="instruction">DEFB $16</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b81a">Tile B8</a>: 16 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c12"></span>9C12</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b85c">Tile B9</a>: 01 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c13"></span>9C13</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b85d">Tile BA</a>: 01 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c14"></span>9C14</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b85e">Tile BB</a>: 04 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c15"></span>9C15</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b872">Tile BC</a>: 07 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c16"></span>9C16</td>
+<td class="instruction">DEFB $10</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b88e">Tile BD</a>: 10 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c17"></span>9C17</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b8ae">Tile BE</a>: 05 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c18"></span>9C18</td>
+<td class="instruction">DEFB $2A</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#b8c2">Tile BF</a>: 2A pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c19"></span>9C19</td>
+<td class="instruction">DEFB $1E</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ba12">Tile C0</a>: 1E pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c1a"></span>9C1A</td>
+<td class="instruction">DEFB $09</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ba4e">Tile C1</a>: 09 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c1b"></span>9C1B</td>
+<td class="instruction">DEFB $13</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ba57">Tile C2</a>: 13 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c1c"></span>9C1C</td>
+<td class="instruction">DEFB $09</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ba6a">Tile C3</a>: 09 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c1d"></span>9C1D</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ba7c">Tile C4</a>: 07 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c1e"></span>9C1E</td>
+<td class="instruction">DEFB $0B</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#ba98">Tile C5</a>: 0B pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c1f"></span>9C1F</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#bab9">Tile C6</a>: 04 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c20"></span>9C20</td>
+<td class="instruction">DEFB $09</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#bac9">Tile C7</a>: 09 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c21"></span>9C21</td>
+<td class="instruction">DEFB $09</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#badb">Tile C8</a>: 09 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c22"></span>9C22</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#baed">Tile C9</a>: 04 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c23"></span>9C23</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#baf5">Tile CA</a>: 05 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c24"></span>9C24</td>
+<td class="instruction">DEFB $20</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#baff">Tile CB</a>: 20 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c25"></span>9C25</td>
+<td class="instruction">DEFB $13</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#bb9f">Tile CC</a>: 13 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c26"></span>9C26</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#bbc5">Tile CD</a>: 07 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c27"></span>9C27</td>
+<td class="instruction">DEFB $0B</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#bbda">Tile CE</a>: 0B pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c28"></span>9C28</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#bbf0">Tile CF</a>: 05 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c29"></span>9C29</td>
+<td class="instruction">DEFB $10</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#bbf5">Tile D0</a>: 10 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c2a"></span>9C2A</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#bc05">Tile D1</a>: 06 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c2b"></span>9C2B</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#bc35">Tile D2</a>: 06 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c2c"></span>9C2C</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#bc59">Tile D3</a>: 05 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c2d"></span>9C2D</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#bc77">Tile D4</a>: 08 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c2e"></span>9C2E</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#bc9f">Tile D5</a>: 05 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c2f"></span>9C2F</td>
+<td class="instruction">DEFB $2A</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#bcb8">Tile D6</a>: 2A pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c30"></span>9C30</td>
+<td class="instruction">DEFB $35</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#bd8a">Tile D7</a>: 35 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c31"></span>9C31</td>
+<td class="instruction">DEFB $31</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#be5e">Tile D8</a>: 31 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c32"></span>9C32</td>
+<td class="instruction">DEFB $23</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#bef1">Tile D9</a>: 23 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c33"></span>9C33</td>
+<td class="instruction">DEFB $2A</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#bf37">Tile DA</a>: 2A pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c34"></span>9C34</td>
+<td class="instruction">DEFB $15</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#bfdf">Tile DB</a>: 15 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c35"></span>9C35</td>
+<td class="instruction">DEFB $19</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#c009">Tile DC</a>: 19 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c36"></span>9C36</td>
+<td class="instruction">DEFB $21</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#c054">Tile DD</a>: 21 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c37"></span>9C37</td>
+<td class="instruction">DEFB $25</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#c11a">Tile DE</a>: 25 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c38"></span>9C38</td>
+<td class="instruction">DEFB $0E</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#c189">Tile DF</a>: 0E pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c39"></span>9C39</td>
+<td class="instruction">DEFB $29</td>
+<td class="comment-1" rowspan="1"><a href="9C3A.html#c1cf">Tile E0</a>: 29 pixels.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9A78.html">9A78</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9b59">Map</a></td>
+<td class="next">
+Next: <a href="9C3A.html">9C3A</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zombi RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
+<div><a href="../dec/asm/39769.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>
