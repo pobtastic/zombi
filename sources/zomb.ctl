@@ -5013,7 +5013,7 @@ D $E098 The room which characters are sent to when they step out of the
 
 t $E099 Messaging: Introduction
 @ $E099 label=Messaging_Introduction
-  $E099,$71 "#STR(#PC,$04,$71)".
+  $E099,$71 "#STR(#PC,$04,$25)#CHR$26#STR(#PC+$26,$04,$4B)".
 B $E10A,$01 Terminator.
 
 t $E10B Messaging: Blank

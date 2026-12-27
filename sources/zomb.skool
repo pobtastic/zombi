@@ -13248,7 +13248,7 @@ g$E098 DEFB $4F
 
 ; Messaging: Introduction
 @label=Messaging_Introduction
-t$E099 DEFM "  Conversion: G.M. Phillips C. Jones & S. Chance.  Press J to cha" ; {"#STR(#PC,$04,$71)".
+t$E099 DEFM "  Conversion: G.M. Phillips C. Jones & S. Chance.  Press J to cha" ; {"#STR(#PC,$04,$25)#CHR$26#STR(#PC+$26,$04,$4B)".
  $E0DA DEFM "nge joystick. Joystick set to Keys Z X L P and M"                  ; }
  $E10A DEFB $00                                                                 ; Terminator.
 
