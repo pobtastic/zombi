@@ -1,0 +1,156 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+; The rooms are drawn by the game's own routines, using the #ENEMY macro defined
+; in zomb.ctl.
+
+[Graphics:characters:Characters]
+The portraits are part of the screen at #R$4000, and #R$C649 copies them to
+#R$5B00. They get shorter as the character loses stamina (see #R$D3B7).
+
+#UDGTABLE(default,centre,centre,centre,centre)
+{ #SCR$04,$03,$00,$04,$04(portrait-alexandre)
+| #SCR$04,$07,$00,$04,$04(portrait-sylvie)
+| #SCR$04,$0B,$00,$04,$04(portrait-yannick)
+| #SCR$04,$0F,$00,$04,$04(portrait-patrick) }
+{ Alexandre | Sylvie | Yannick | Patrick }
+UDGTABLE#
+
+[Graphics:dead-characters:Dead Characters]
+The portrait changes to one of the pictures at #R$E820 when a character has died
+by stepping out of the building.
+
+#UDGTABLE(default,centre,centre,centre,centre)
+{ #UDGARRAY$04,$05,$04,$04($E820-$E883-$01-$20)(dead-portrait-1)
+| #UDGARRAY$04,$05,$04,$04($E8A0-$E903-$01-$20)(dead-portrait-2)
+| #UDGARRAY$04,$05,$04,$04($E920-$E983-$01-$20)(dead-portrait-3)
+| #UDGARRAY$04,$05,$04,$04($E9A0-$EA03-$01-$20)(dead-portrait-4) }
+{ Alexandre | Sylvie | Yannick | Patrick }
+UDGTABLE#
+
+The cross at #R$E4A0 is used when they die anywhere else.
+
+#UDGTABLE(default,centre)
+{ #UDGARRAY$04,$05,$04,$04($E4A0-$E503-$01-$20)(cross) }
+{ Cross }
+UDGTABLE#
+
+[Graphics:zombie:Zombie]
+The picture is at #R$F2A0, and its mask is at #R$F120. #R$DC0C draws it over the
+room.
+
+#UDGTABLE(default,centre,centre,centre)
+{ #UDGARRAY$08,$38,$04,$08($F2A0-$F3E7-$01-$40)(zombie)
+| #UDGARRAY$08,$38,$04,$08($F120-$F267-$01-$40)(zombie-mask)
+| #ENEMY$1D,$00(zombie-room) }
+{ Picture | Mask | In The Game }
+UDGTABLE#
+
+[Graphics:punk:Punk]
+The punks arrive after all of the zombies have been cleared. The picture is at
+#R$E520, and its mask is at #R$E6A0.
+
+#UDGTABLE(default,centre,centre,centre)
+{ #UDGARRAY$08,$38,$04,$08($E520-$E667-$01-$40)(punk)
+| #UDGARRAY$08,$38,$04,$08($E6A0-$E7E7-$01-$40)(punk-mask)
+| #ENEMY$22,$01(punk-room) }
+{ Picture | Mask | In The Game }
+UDGTABLE#
+
+[Graphics:pointers:Pointers]
+The arrow (#R$DE41) is the normal pointer. The hand (#R$E024) is for putting
+down an object, or fighting a zombie without a gun. The target (#R$DE01) is for
+shooting at a zombie.
+
+#UDGTABLE(default,centre,centre,centre)
+{ #UDGARRAY$02,$38,$04,$04,mask=$02($DE42-$DE64-$02-$20:$DE41-$DE63-$02-$20)(pointer-arrow)
+| #UDGARRAY$02,$38,$04,$04,mask=$02($E025-$E047-$02-$20:$E024-$E046-$02-$20)(pointer-hand)
+| #UDGARRAY$02,$38,$04,$04,mask=$02($DE02-$DE24-$02-$20:$DE01-$DE23-$02-$20)(pointer-target) }
+{ Arrow | Hand | Target }
+UDGTABLE#
+
+[Graphics:objects:Objects]
+These can all be picked up. The pictures are at #R$F730 and the details of each
+object are at #R$F420.
+
+#UDGTABLE(default,centre,centre,centre,centre,centre)
+{ #UDGARRAY$04,$38,$04,$04($F8F0-$F913-$01-$20)(rifle)
+| #UDGARRAY$02,$38,$04,$02($F930-$F941-$01-$10)(pistol)
+| #UDGARRAY$02,$38,$04,$02($F950-$F961-$01-$10)(revolver)
+| #UDGARRAY$02,$38,$04,$02($F970-$F981-$01-$10)(torch)
+| #UDGARRAY$02,$38,$04,$02($F990-$F9A1-$01-$10)(hammer) }
+{ Rifle | Pistol | Revolver | Torch | Hammer }
+{ #UDGARRAY$04,$38,$04,$04($F9B0-$F9D3-$01-$20)(sledgehammer)
+| #UDGARRAY$04,$38,$04,$04($F9F0-$FA13-$01-$20)(shopping-trolley)
+| #UDGARRAY$02,$38,$04,$02($FA30-$FA41-$01-$10)(walkie-talkie)
+| #UDGARRAY$02,$38,$04,$02($FA50-$FA61-$01-$10)(video-cassette)
+| #UDGARRAY$02,$38,$04,$02($FA70-$FA81-$01-$10)(hose) }
+{ Sledgehammer | Shopping trolley | Walkie-talkie | Video cassette | Hose }
+{ #UDGARRAY$02,$38,$04,$02($FA90-$FAA1-$01-$10)(gloves)
+| #UDGARRAY$02,$38,$04,$02($FAB0-$FAC1-$01-$10)(jerry-can)
+| #UDGARRAY$04,$38,$04,$04($FAD0-$FAF3-$01-$20)(cage-trolley)
+| #UDGARRAY$02,$38,$04,$02($FB10-$FB21-$01-$10)(first-aid-kit)
+| #UDGARRAY$02,$38,$04,$02($FB30-$FB41-$01-$10)(fuse) }
+{ Gloves | Jerry can | Cage trolley | First aid kit | Fuse }
+{ #UDGARRAY$02,$38,$04,$02($FB50-$FB61-$01-$10)(binoculars)
+| #UDGARRAY$04,$38,$04,$04($FB70-$FB93-$01-$20)(characters-body)
+| #UDGARRAY$02,$38,$04,$02($FBB0-$FBC1-$01-$10)(lift-keys)
+| #UDGARRAY$02,$38,$04,$02($FBD0-$FBE1-$01-$10)(rope)
+| #UDGARRAY$02,$38,$04,$02($FBF0-$FC01-$01-$10)(book) }
+{ Binoculars | Character's body | Lift keys | Rope | Book }
+{ #UDGARRAY$02,$38,$04,$02($FC10-$FC21-$01-$10)(screwdriver)
+| #UDGARRAY$04,$38,$04,$04($FC30-$FC53-$01-$20)(zombie-body)
+| #UDGARRAY$02,$38,$04,$02($FC70-$FC81-$01-$10)(truck-key)
+| #UDGARRAY$02,$38,$04,$02($FDB0-$FDC1-$01-$10)(helicopter-key) }
+{ Screwdriver | Zombie body | Truck key | Helicopter key }
+UDGTABLE#
+
+[Graphics:fixtures:Fixtures]
+These stay where they are. Most of them are drawn over part of the room when
+they are open or have been used.
+
+#UDGTABLE(default,centre,centre,centre,centre,centre)
+{ #UDGARRAY$02,$38,$04,$02($F730-$F761-$01-$10)(truck-door)
+| #UDGARRAY$02,$38,$04,$02($F770-$F7A1-$01-$10)(helicopter-door)
+| #UDGARRAY$02,$38,$04,$02($F7B0-$F7C1-$01-$10)(fuel-cap)
+| #UDGARRAY$02,$38,$04,$02($F7D0-$F801-$01-$10)(restaurant-window)
+| #UDGARRAY$02,$38,$04,$02($F810-$F841-$01-$10)(hardware-window) }
+{ Truck door
+| Helicopter door
+| Helicopter fuel cap
+| Restaurant window
+| Hardware shop window }
+{ #UDGARRAY$02,$38,$04,$02($F850-$F861-$01-$10)(fuse-box)
+| #UDGARRAY$02,$38,$04,$02($F870-$F881-$01-$10)(medicine-cabinet)
+| #UDGARRAY$02,$38,$04,$02($F890-$F8C1-$01-$10)(cupboard)
+| #UDGARRAY$02,$38,$04,$02($F8D0-$F8E1-$01-$10)(tool-drawer)
+| #UDGARRAY$04,$38,$04,$04($FC90-$FCB3-$01-$20)(bed) }
+{ Fuse box | Medicine cabinet | Cupboard | Tool drawer | Bed }
+{ #UDGARRAY$04,$38,$04,$04($FCD0-$FCF3-$01-$20)(video-recorder)
+| #UDGARRAY$04,$38,$04,$04($FD10-$FD33-$01-$20)(television-screen)
+| #UDGARRAY$02,$38,$04,$02($FD50-$FD61-$01-$10)(truck-ignition)
+| #UDGARRAY$02,$38,$04,$02($FD70-$FD81-$01-$10)(fuel-gauge)
+| #UDGARRAY$02,$38,$04,$02($FD90-$FDA1-$01-$10)(power-switch) }
+{ Video recorder
+| Television screen
+| Truck ignition
+| Helicopter fuel gauge
+| Power switch }
+{ #UDGARRAY$02,$38,$04,$02($FDD0-$FDE1-$01-$10)(van-fuel-cap) }
+{ Van fuel cap }
+UDGTABLE#
+
+[Graphics:screens:Screens]
+The #R$4000@loader(loading screen) is shown first, and then #R$4000 replaces it
+for the rest of the game.
+
+#PUSHS #LOADER
+#UDGTABLE(default,centre)
+{ #SCR$02(loading-screen) }
+{ Loading Screen }
+UDGTABLE#
+#POPS
+
+#UDGTABLE(default,centre)
+{ #SCR$02(control-panel) }
+{ Control Panel }
+UDGTABLE#

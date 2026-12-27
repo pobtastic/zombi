@@ -1,0 +1,621 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+; The pictures are drawn by the game's own routine at #R$DAC4, using the #ROOM
+; macro defined in zomb.ctl.
+
+[Location:room-01:Room #N$01: Basement Stairs]
+In the basement. Lit by the power.
+
+The outline is at #R$60A6 and the tiles are at #R$C274.
+
+#UDGTABLE { #ROOM$01(room-01) } UDGTABLE#
+
+[Location:room-02:Room #N$02: Basement Corridor]
+In the basement. Lit by the power.
+
+The outline is at #R$60F8 and the tiles are at #R$C278.
+
+#UDGTABLE { #ROOM$02(room-02) } UDGTABLE#
+
+[Location:room-03:Room #N$03: Basement Corridor]
+In the basement. Lit by the power.
+
+The outline is at #R$616A, and there are no tiles.
+
+#UDGTABLE { #ROOM$03(room-03) } UDGTABLE#
+
+[Location:room-04:Room #N$04: Basement Corridor]
+In the basement. Lit by the power.
+
+The outline is at #R$61CA and the tiles are at #R$C27D.
+
+#UDGTABLE { #ROOM$04(room-04) } UDGTABLE#
+
+[Location:room-05:Room #N$05: Basement Corridor]
+In the basement. Lit by the power.
+
+The outline is at #R$6208 and the tiles are at #R$C281.
+
+#UDGTABLE { #ROOM$05(room-05) } UDGTABLE#
+
+[Location:room-06:Room #N$06: Basement Corridor]
+In the basement. Lit by the power.
+
+The outline is at #R$6240 and the tiles are at #R$C285.
+
+#UDGTABLE { #ROOM$06(room-06) } UDGTABLE#
+
+[Location:room-07:Room #N$07: Basement Corridor]
+In the basement. Lit by the power.
+
+The outline is at #R$626C and the tiles are at #R$C289.
+
+#UDGTABLE { #ROOM$07(room-07) } UDGTABLE#
+
+[Location:room-08:Room #N$08: Basement Lift]
+In the basement. Lit by the power.
+
+Contains the basement lift button. The outline is at #R$62BE and the tiles are
+at #R$C28D.
+
+#UDGTABLE { #ROOM$08(room-08) } UDGTABLE#
+
+[Location:room-09:Room #N$09: Basement Corridor]
+In the basement. Lit by the power.
+
+The outline is at #R$6310, and there are no tiles.
+
+#UDGTABLE { #ROOM$09(room-09) } UDGTABLE#
+
+[Location:room-10:Room #N$0A: Basement Corridor]
+In the basement. Lit by the power.
+
+The outline is at #R$6360 and the tiles are at #R$C298.
+
+#UDGTABLE { #ROOM$0A(room-10) } UDGTABLE#
+
+[Location:room-11:Room #N$0B: Cold Store]
+In the basement. Always lit. Bodies which are put down here are gone for good.
+
+The outline is at #R$63A4 and the tiles are at #R$C29C.
+
+#UDGTABLE { #ROOM$0B(room-11) } UDGTABLE#
+
+[Location:room-12:Room #N$0C: Basement Corridor]
+In the basement. Lit by the power.
+
+The outline is at #R$6428 and the tiles are at #R$C2B2.
+
+#UDGTABLE { #ROOM$0C(room-12) } UDGTABLE#
+
+[Location:room-13:Room #N$0D: Basement Corridor]
+In the basement. Lit by the power.
+
+The outline is at #R$6490 and the tiles are at #R$C2B6.
+
+#UDGTABLE { #ROOM$0D(room-13) } UDGTABLE#
+
+[Location:room-14:Room #N$0E: Basement Corridor]
+In the basement. Lit by the power.
+
+The outline is at #R$64EA and the tiles are at #R$C2BA.
+
+#UDGTABLE { #ROOM$0E(room-14) } UDGTABLE#
+
+[Location:room-15:Room #N$0F: Basement Corridor]
+In the basement. Lit by the power.
+
+Contains the cage trolley. The outline is at #R$654A, and there are no tiles.
+
+#UDGTABLE { #ROOM$0F(room-15) } UDGTABLE#
+
+[Location:room-16:Room #N$10: Basement Corridor]
+In the basement. Lit by the power.
+
+The outline is at #R$65BA, and there are no tiles.
+
+#UDGTABLE { #ROOM$10(room-16) } UDGTABLE#
+
+[Location:room-17:Room #N$11: Fuse Box]
+In the basement. Lit by the power. The fuse has to be put into the fuse box to
+turn on the power.
+
+Contains the fuse box. The outline is at #R$665C and the tiles are at #R$C2C0.
+
+#UDGTABLE { #ROOM$11(room-17) } UDGTABLE#
+
+[Location:room-18:Room #N$12: Stairs To The Basement]
+On the first level. Lit during the day, or by the power.
+
+The outline is at #R$66D8 and the tiles are at #R$C2C4.
+
+#UDGTABLE { #ROOM$12(room-18) } UDGTABLE#
+
+[Location:room-19:Room #N$13: First Level Corridor]
+On the first level. Lit during the day, or by the power.
+
+The outline is at #R$671A and the tiles are at #R$C2CB.
+
+#UDGTABLE { #ROOM$13(room-19) } UDGTABLE#
+
+[Location:room-20:Room #N$14: Food Shop]
+On the first level. Lit during the day, or by the power. The hanging meat raises
+the food level, and the bottles raise the stamina level.
+
+Contains the hanging meat and the bottles. The outline is at #R$6898 and the
+tiles are at #R$C2CF.
+
+#UDGTABLE { #ROOM$14(room-20) } UDGTABLE#
+
+[Location:room-21:Room #N$15: Bookshop]
+On the first level. Lit during the day, or by the power.
+
+Contains the book. The outline is at #R$69A4 and the tiles are at #R$C2D6.
+
+#UDGTABLE { #ROOM$15(room-21) } UDGTABLE#
+
+[Location:room-22:Room #N$16: First Level Corridor]
+On the first level. Lit during the day, or by the power.
+
+The outline is at #R$6AE2 and the tiles are at #R$C2E6.
+
+#UDGTABLE { #ROOM$16(room-22) } UDGTABLE#
+
+[Location:room-23:Room #N$17: First Level Corridor]
+On the first level. Lit during the day, or by the power.
+
+Contains the shopping trolley. The outline is at #R$6C90 and the tiles are at
+#R$C2EA.
+
+#UDGTABLE { #ROOM$17(room-23) } UDGTABLE#
+
+[Location:room-24:Room #N$18: First Level Corridor]
+On the first level. Lit during the day, or by the power.
+
+The outline is at #R$6CBE and the tiles are at #R$C2FA.
+
+#UDGTABLE { #ROOM$18(room-24) } UDGTABLE#
+
+[Location:room-25:Room #N$19: First Level Escalator]
+On the first level. Lit during the day, or by the power.
+
+The outline is at #R$6D26 and the tiles are at #R$C304.
+
+#UDGTABLE { #ROOM$19(room-25) } UDGTABLE#
+
+[Location:room-26:Room #N$1A: Plant Shop]
+On the first level. Lit during the day, or by the power.
+
+Contains the hose. The outline is at #R$6DC2 and the tiles are at #R$C308.
+
+#UDGTABLE { #ROOM$1A(room-26) } UDGTABLE#
+
+[Location:room-27:Room #N$1B: First Level Corridor]
+On the first level. Lit during the day, or by the power.
+
+The outline is at #R$6F00 and the tiles are at #R$C31B.
+
+#UDGTABLE { #ROOM$1B(room-27) } UDGTABLE#
+
+[Location:room-28:Room #N$1C: Optician]
+On the first level. Lit during the day, or by the power.
+
+Contains the binoculars. The outline is at #R$702C and the tiles are at #R$C328.
+
+#UDGTABLE { #ROOM$1C(room-28) } UDGTABLE#
+
+[Location:room-29:Room #N$1D: Hi-Fi Shop]
+On the first level. Lit during the day, or by the power. Playing the video
+cassette here gives the player a hint.
+
+Contains the video recorder and the television screen. The outline is at #R$710A
+and the tiles are at #R$C341.
+
+#UDGTABLE { #ROOM$1D(room-29) } UDGTABLE#
+
+[Location:room-30:Room #N$1E: First Level Corridor]
+On the first level. Lit during the day, or by the power.
+
+The outline is at #R$721C and the tiles are at #R$C363.
+
+#UDGTABLE { #ROOM$1E(room-30) } UDGTABLE#
+
+[Location:room-31:Room #N$1F: First Level Corridor]
+On the first level. Lit during the day, or by the power.
+
+The outline is at #R$736A and the tiles are at #R$C379.
+
+#UDGTABLE { #ROOM$1F(room-31) } UDGTABLE#
+
+[Location:room-32:Room #N$20: First Level Corridor]
+On the first level. Lit during the day, or by the power.
+
+The outline is at #R$741E and the tiles are at #R$C380.
+
+#UDGTABLE { #ROOM$20(room-32) } UDGTABLE#
+
+[Location:room-33:Room #N$21: First Level Lift]
+On the first level. Lit during the day, or by the power.
+
+Contains the first level lift button. The outline is at #R$74DC and the tiles
+are at #R$C38D.
+
+#UDGTABLE { #ROOM$21(room-33) } UDGTABLE#
+
+[Location:room-34:Room #N$22: Furniture Shop]
+On the first level. Lit during the day, or by the power.
+
+Contains the bed. The outline is at #R$75E6 and the tiles are at #R$C3A3.
+
+#UDGTABLE { #ROOM$22(room-34) } UDGTABLE#
+
+[Location:room-35:Room #N$23: Restaurant]
+On the second level. Lit during the day, or by the power. The window is a way
+out for a character with the rope. The food raises the food level, and the drink
+raises the stamina level.
+
+Contains the restaurant window, the drink on the table and the food on the
+table. The outline is at #R$76E2 and the tiles are at #R$C3B0.
+
+#UDGTABLE { #ROOM$23(room-35) } UDGTABLE#
+
+[Location:room-36:Room #N$24: Second Level Lift]
+On the second level. Lit during the day, or by the power.
+
+Contains the second level lift button. The outline is at #R$783E and the tiles
+are at #R$C3D2.
+
+#UDGTABLE { #ROOM$24(room-36) } UDGTABLE#
+
+[Location:room-37:Room #N$25: Second Level Corridor]
+On the second level. Lit during the day, or by the power.
+
+The outline is at #R$78FA and the tiles are at #R$C3E8.
+
+#UDGTABLE { #ROOM$25(room-37) } UDGTABLE#
+
+[Location:room-38:Room #N$26: Hardware Shop]
+On the second level. Lit during the day, or by the power. The window is a way
+out for a character with the rope.
+
+Contains the hardware shop window and the tool drawer (with the torch, the
+hammer, the sledgehammer and the screwdriver inside). The outline is at #R$7A32
+and the tiles are at #R$C3FE.
+
+#UDGTABLE { #ROOM$26(room-38) } UDGTABLE#
+
+[Location:room-39:Room #N$27: Computer Shop]
+On the second level. Lit during the day, or by the power. The computer gives the
+player a hint.
+
+Contains the computer. The outline is at #R$7BD6 and the tiles are at #R$C41A.
+
+#UDGTABLE { #ROOM$27(room-39) } UDGTABLE#
+
+[Location:room-40:Room #N$28: Second Level Corridor]
+On the second level. Lit during the day, or by the power.
+
+The outline is at #R$7D2C and the tiles are at #R$C433.
+
+#UDGTABLE { #ROOM$28(room-40) } UDGTABLE#
+
+[Location:room-41:Room #N$29: Gun Shop]
+On the second level. Lit during the day, or by the power.
+
+Contains the rifle, the pistol and the revolver. The outline is at #R$7EAE and
+the tiles are at #R$C449.
+
+#UDGTABLE { #ROOM$29(room-41) } UDGTABLE#
+
+[Location:room-42:Room #N$2A: Second Level Corridor]
+On the second level. Lit during the day, or by the power.
+
+The outline is at #R$7FB8 and the tiles are at #R$C450.
+
+#UDGTABLE { #ROOM$2A(room-42) } UDGTABLE#
+
+[Location:room-43:Room #N$2B: Second Level Corridor]
+On the second level. Lit during the day, or by the power.
+
+The outline is at #R$814A and the tiles are at #R$C466.
+
+#UDGTABLE { #ROOM$2B(room-43) } UDGTABLE#
+
+[Location:room-44:Room #N$2C: Second Level Corridor]
+On the second level. Lit during the day, or by the power.
+
+The outline is at #R$818C and the tiles are at #R$C470.
+
+#UDGTABLE { #ROOM$2C(room-44) } UDGTABLE#
+
+[Location:room-45:Room #N$2D: Second Level Escalator]
+On the second level. Lit during the day, or by the power.
+
+The outline is at #R$81E0 and the tiles are at #R$C47D.
+
+#UDGTABLE { #ROOM$2D(room-45) } UDGTABLE#
+
+[Location:room-46:Room #N$2E: Balcony]
+On the second level. Lit during the day. A character with the rope can climb
+down from here.
+
+The outline is at #R$829A, and there are no tiles.
+
+#UDGTABLE { #ROOM$2E(room-46) } UDGTABLE#
+
+[Location:room-47:Room #N$2F: Office]
+On the second level. Lit during the day, or by the power.
+
+Contains the walkie-talkie and the lift keys. The outline is at #R$83FA and the
+tiles are at #R$C482.
+
+#UDGTABLE { #ROOM$2F(room-47) } UDGTABLE#
+
+[Location:room-48:Room #N$30: Video Shop]
+On the third level. Lit during the day, or by the power.
+
+Contains the video cassette. The outline is at #R$84BC and the tiles are at
+#R$C492.
+
+#UDGTABLE { #ROOM$30(room-48) } UDGTABLE#
+
+[Location:room-49:Room #N$31: Third Level Lift]
+On the third level. Lit during the day, or by the power.
+
+Contains the third level lift button. The outline is at #R$8576 and the tiles
+are at #R$C4AE.
+
+#UDGTABLE { #ROOM$31(room-49) } UDGTABLE#
+
+[Location:room-50:Room #N$32: Third Level Corridor]
+On the third level. Lit during the day, or by the power.
+
+The outline is at #R$8650 and the tiles are at #R$C4BB.
+
+#UDGTABLE { #ROOM$32(room-50) } UDGTABLE#
+
+[Location:room-51:Room #N$33: Pharmacy]
+On the third level. Lit during the day, or by the power.
+
+Contains the medicine cabinet (with the first aid kit inside). The outline is at
+#R$8806 and the tiles are at #R$C4C5.
+
+#UDGTABLE { #ROOM$33(room-51) } UDGTABLE#
+
+[Location:room-52:Room #N$34: Third Level Corridor]
+On the third level. Lit during the day, or by the power.
+
+Contains the cupboard (with the gloves and the jerry can inside). The outline is
+at #R$88B4 and the tiles are at #R$C4EA.
+
+#UDGTABLE { #ROOM$34(room-52) } UDGTABLE#
+
+[Location:room-53:Room #N$35: Sports Shop]
+On the third level. Lit during the day, or by the power.
+
+Contains the rope. The outline is at #R$8A52 and the tiles are at #R$C4F7.
+
+#UDGTABLE { #ROOM$35(room-53) } UDGTABLE#
+
+[Location:room-54:Room #N$36: Third Level Corridor]
+On the third level. Lit during the day, or by the power.
+
+The outline is at #R$8B94 and the tiles are at #R$C50D.
+
+#UDGTABLE { #ROOM$36(room-54) } UDGTABLE#
+
+[Location:room-55:Room #N$37: Third Level Corridor]
+On the third level. Lit during the day, or by the power.
+
+The outline is at #R$8D52 and the tiles are at #R$C51D.
+
+#UDGTABLE { #ROOM$37(room-55) } UDGTABLE#
+
+[Location:room-56:Room #N$38: Third Level Corridor]
+On the third level. Lit during the day, or by the power.
+
+The outline is at #R$8D96 and the tiles are at #R$C524.
+
+#UDGTABLE { #ROOM$38(room-56) } UDGTABLE#
+
+[Location:room-57:Room #N$39: Third Level Escalator]
+On the third level. Lit during the day, or by the power.
+
+The outline is at #R$81E0 and the tiles are at #R$C52B.
+
+#UDGTABLE { #ROOM$39(room-57) } UDGTABLE#
+
+[Location:room-58:Room #N$3A: Electronics Shop]
+On the third level. Lit during the day, or by the power.
+
+Contains the fuse. The outline is at #R$8DFA and the tiles are at #R$C52F.
+
+#UDGTABLE { #ROOM$3A(room-58) } UDGTABLE#
+
+[Location:room-59:Room #N$3B: Control Room]
+On the fourth level. Always lit. The power is turned on from here.
+
+Contains the first truck key, the second truck key, the third truck key, the
+power switch and the fourth level lift button. The outline is at #R$8F74 and the
+tiles are at #R$C53C.
+
+#UDGTABLE { #ROOM$3B(room-59) } UDGTABLE#
+
+[Location:room-60:Room #N$3C: Fourth Level Escalator]
+On the fourth level. Lit during the day, or by the power.
+
+The outline is at #R$81E0, and there are no tiles.
+
+#UDGTABLE { #ROOM$3C(room-60) } UDGTABLE#
+
+[Location:room-61:Room #N$3D: Way To The Roof]
+On the top level. Lit during the day, or by the power.
+
+The outline is at #R$907C and the tiles are at #R$C54D.
+
+#UDGTABLE { #ROOM$3D(room-61) } UDGTABLE#
+
+[Location:room-62:Room #N$3E: Roof]
+On the top level. Lit during the day. This is where the helicopter is. While the
+character is using the binoculars, room #N$4E is shown instead.
+
+Contains the helicopter door and the helicopter fuel cap. The outline is at
+#R$90F2 and the tiles are at #R$C554.
+
+#UDGTABLE { #ROOM$3E(room-62) } UDGTABLE#
+
+[Location:room-63:Room #N$3F: Lift]
+Always lit. The lift appears once on every level of the map.
+
+Contains the lift sign, the lift up button and the lift down button. The outline
+is at #R$915E and the tiles are at #R$C564.
+
+#UDGTABLE { #ROOM$3F(room-63) } UDGTABLE#
+
+[Location:room-64:Room #N$40: Left Entrance]
+On the first level. Lit during the day. This can be blocked by the third truck.
+
+The outline is at #R$928C and the tiles are at #R$C56B.
+
+#UDGTABLE { #ROOM$40(room-64) } UDGTABLE#
+
+[Location:room-65:Room #N$41: Main Entrance]
+On the first level. Lit during the day. This can be blocked by the first truck.
+
+The outline is at #R$9348 and the tiles are at #R$C572.
+
+#UDGTABLE { #ROOM$41(room-65) } UDGTABLE#
+
+[Location:room-66:Room #N$42: Right Entrance]
+On the first level. Lit during the day. This can be blocked by the second truck.
+
+The outline is at #R$9444, and there are no tiles.
+
+#UDGTABLE { #ROOM$42(room-66) } UDGTABLE#
+
+[Location:room-67:Room #N$43: Outside]
+On the first level. Lit during the day.
+
+The outline is at #R$94B6, and there are no tiles.
+
+#UDGTABLE { #ROOM$43(room-67) } UDGTABLE#
+
+[Location:room-68:Room #N$44: Outside]
+On the first level. Lit during the day.
+
+The outline is at #R$94D0, and there are no tiles.
+
+#UDGTABLE { #ROOM$44(room-68) } UDGTABLE#
+
+[Location:room-69:Room #N$45: Outside]
+On the first level. Lit during the day.
+
+The outline is at #R$950A, and there are no tiles.
+
+#UDGTABLE { #ROOM$45(room-69) } UDGTABLE#
+
+[Location:room-70:Room #N$46: Outside]
+On the first level. Lit during the day.
+
+The outline is at #R$9544, and there are no tiles.
+
+#UDGTABLE { #ROOM$46(room-70) } UDGTABLE#
+
+[Location:room-71:Room #N$47: Outside]
+On the first level. Lit during the day.
+
+The outline is at #R$955C, and there are no tiles.
+
+#UDGTABLE { #ROOM$47(room-71) } UDGTABLE#
+
+[Location:room-72:Room #N$48: Outside]
+On the first level. Lit during the day.
+
+The outline is at #R$9594, and there are no tiles.
+
+#UDGTABLE { #ROOM$48(room-72) } UDGTABLE#
+
+[Location:room-73:Room #N$49: Outside]
+On the first level. Lit during the day.
+
+The outline is at #R$95CC, and there are no tiles.
+
+#UDGTABLE { #ROOM$49(room-73) } UDGTABLE#
+
+[Location:room-74:Room #N$4A: Outside]
+On the first level. Lit during the day.
+
+The outline is at #R$95EE, and there are no tiles.
+
+#UDGTABLE { #ROOM$4A(room-74) } UDGTABLE#
+
+[Location:room-75:Room #N$4B: First Truck Cab]
+Always lit. Pressing the pedal here blocks the main entrance.
+
+Contains the first truck ignition and the first truck pedal. The outline is at
+#R$9608 and the tiles are at #R$C57F.
+
+#UDGTABLE { #ROOM$4B(room-75) } UDGTABLE#
+
+[Location:room-76:Room #N$4C: Helicopter Cockpit]
+Always lit. The game is won from here.
+
+Contains the helicopter control stick and the helicopter fuel gauge. The outline
+is at #R$9722 and the tiles are at #R$C59B.
+
+#UDGTABLE { #ROOM$4C(room-76) } UDGTABLE#
+
+[Location:room-77:Room #N$4D: First Truck]
+On the first level. Lit during the day.
+
+Contains the first truck door. The outline is at #R$9814 and the tiles are at
+#R$C5AE.
+
+#UDGTABLE { #ROOM$4D(room-77) } UDGTABLE#
+
+[Location:room-78:Room #N$4E: Van]
+The fuel for the helicopter comes from here.
+
+Contains the van fuel cap. The outline is at #R$982E and the tiles are at
+#R$C5C1.
+
+#UDGTABLE { #ROOM$4E(room-78) } UDGTABLE#
+
+[Location:room-79:Room #N$4F: Crowd Of Zombies]
+Always lit. Characters who step out of the building end up here.
+
+The outline is at #R$9874 and the tiles are at #R$C5CB.
+
+#UDGTABLE { #ROOM$4F(room-79) } UDGTABLE#
+
+[Location:room-80:Room #N$50: Second Truck Cab]
+Always lit. Pressing the pedal here blocks the right entrance.
+
+Contains the second truck ignition and the second truck pedal. The outline is at
+#R$9608 and the tiles are at #R$C5E7.
+
+#UDGTABLE { #ROOM$50(room-80) } UDGTABLE#
+
+[Location:room-81:Room #N$51: Third Truck Cab]
+Always lit. Pressing the pedal here blocks the left entrance.
+
+Contains the third truck ignition and the third truck pedal. The outline is at
+#R$9608 and the tiles are at #R$C603.
+
+#UDGTABLE { #ROOM$51(room-81) } UDGTABLE#
+
+[Location:room-82:Room #N$52: Second Truck]
+On the first level. Lit during the day.
+
+Contains the second truck door. The outline is at #R$9814 and the tiles are at
+#R$C61F.
+
+#UDGTABLE { #ROOM$52(room-82) } UDGTABLE#
+
+[Location:room-83:Room #N$53: Third Truck]
+On the first level. Lit during the day.
+
+Contains the third truck door. The outline is at #R$9814 and the tiles are at
+#R$C632.
+
+#UDGTABLE { #ROOM$53(room-83) } UDGTABLE#

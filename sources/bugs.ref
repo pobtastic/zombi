@@ -1,0 +1,52 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+[Bug:the_wrong_truck:The Wrong Truck]
+Pressing the pedal in the third truck before unlocking it moves the first truck
+instead, if the first truck has already been unlocked. This blocks the
+main entrance, even though the character isn't in that truck.
+
+The code at #R$C986 finds that the third truck is locked and jumps to #R$C9BE,
+which is also where the test for the first truck ends. The zero flag means "not
+unlocked" for one and "carry on" for the other, so the game carries on and moves
+the first truck.
+
+This also skips the test for the door already being blocked. If the first truck
+has already been moved, then its place on the map moves along by one more column
+each time that the pedal is pressed.
+
+This change sends the locked truck to #R$C9C5 instead, which leaves everything
+as it was:
+
+<code>
+  <div>POKE #R$C99E(#N$C99F),#N$25</div>
+</code>
+
+[Bug:the_magic_hose:The Magic Hose]
+Using the hose in the right room can give the character the powers of an object
+which they don't have.
+
+The code at #R$CCC2 uses #REGa for its fuel tests, which overwrites the number
+of the object being used. When there is no fuel to move, it carries on to
+#R$CD13 and stores whatever was left in #REGa in *#R$E3E4.
+
+If the character is carrying the jerry can, this is the number of the room that
+they are in. These rooms have the same number as an object which does something
+while it is being used:
+
+#TABLE(default,centre,centre,centre)
+{ =h Room | =h Object | =h Effect }
+{ #N$09 | Rifle | Kills zombies with one shot (but not for Sylvie) }
+{ #N$0A | Pistol | Kills zombies with one shot }
+{ #N$0B | Revolver | Kills zombies with one shot }
+{ #N$0C | Torch | Lights dark rooms }
+{ #N$10 | Walkie-talkie | Shows what to do next }
+{ #N$13 | Gloves | Protects from the fuse box }
+{ #N$16 | First aid kit | Raises the health level }
+{ #N$18 | Binoculars | Shows the van from the roof }
+{ #N$1F | Book | Shows the "Freeze zombies!" hint }
+TABLE#
+
+Room #N$0B is the cold store, so using the hose there while carrying the jerry
+can has the same effect as using the revolver.
+
+If the jerry can is somewhere else, then its location is stored instead.

@@ -1,0 +1,63 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+[Audio:click:Click]
+Played by #R$C686 each time that a room is shown, by #R$CB29 when the character
+starts using an object, and by #R$CE96 and #R$CEA9 when looking through the
+objects which are being held or are in a container.
+
+All of the sounds are played by #R$D60D, using the values in #R$D5E1. The
+recordings leave out the interrupts, which add short gaps during the game.
+
+#AUDIO0(click.wav)(#INCLUDE(Click))
+
+[Audio:zombie-attack:Zombie Attack]
+Played by #R$DBE6 when a zombie attacks the character.
+
+#AUDIO0(zombie-attack.wav)(#INCLUDE(ZombieAttack))
+
+[Audio:turn-key:Turn Key]
+Played by #R$C7D3 when one of the trucks is locked or unlocked.
+
+#AUDIO0(turn-key.wav)(#INCLUDE(TurnKey))
+
+[Audio:move-truck:Move Truck]
+Played by #R$C7D3 when a truck is moved to block one of the entrances.
+
+#AUDIO0(move-truck.wav)(#INCLUDE(MoveTruck))
+
+[Audio:eat-or-drink:Eat Or Drink]
+Played by #R$C7D3 when the character eats or drinks something.
+
+#AUDIO0(eat-or-drink.wav)(#INCLUDE(EatOrDrink))
+
+[Audio:electric-shock:Electric Shock]
+Played by #R$C7D3 when the character gets an electric shock from the fuse box.
+
+#AUDIO0(electric-shock.wav)(#INCLUDE(ElectricShock))
+
+[Audio:hit-zombie:Hit Zombie]
+Played by #R$C7D3 when the character hits a zombie without using a gun.
+
+#AUDIO0(hit-zombie.wav)(#INCLUDE(HitZombie))
+
+[Audio:gunshot:Gunshot]
+Played by #R$C7D3 when the character shoots a zombie.
+
+#AUDIO0(gunshot.wav)(#INCLUDE(Gunshot))
+
+[Audio:dispose-of-body:Dispose Of Body]
+Played by #R$CDC0 when a body is put down in the cold store.
+
+#AUDIO0(dispose-of-body.wav)(#INCLUDE(DisposeOfBody))
+
+[Audio:press-button:Press Button]
+Played by #R$C7D3 for the power switch, the buttons inside the lift and the
+buttons which call it.
+
+#AUDIO0(press-button.wav)(#INCLUDE(PressButton))
+
+[Audio:open-or-close:Open Or Close]
+Played by #R$C7D3 when the character opens or closes something, such as a door
+or a container.
+
+#AUDIO0(open-or-close.wav)(#INCLUDE(OpenOrClose))

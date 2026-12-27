@@ -1,0 +1,81 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+[Poke:immunity:Immunity]
+<code>
+  <div>POKE #R$DC0A(#N$DC0A),#N$B6</div>
+</code>
+
+#R$DBE6 counts down to the next attack while there is a zombie in the room. This
+changes the instruction to one which only looks at the timer, so the attack
+never comes.
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$DC0A(#N$DC0A)</td>
+      <td class="instruction">DEC (HL)</td>
+    </tr>
+  </tbody>
+</table>
+
+To:
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$DC0A(#N$DC0A)</td>
+      <td class="instruction">OR (HL)</td>
+    </tr>
+  </tbody>
+</table>
+
+[Poke:infinite_time:Infinite Time]
+<code>
+  <div>POKE #R$C6EE(#N$C6EE),#N$21</div>
+  <div>POKE #R$C6EE(#N$C6EF),#N$15</div>
+  <div>POKE #R$C6EE(#N$C6F0),#N$11</div>
+  <div>POKE #R$C6F1(#N$C6F1),#N$22</div>
+  <div>POKE #R$C6F1(#N$C6F2),#N$C1</div>
+  <div>POKE #R$C6F3(#N$C6F3),#N$E3</div>
+  <div>POKE #R$C6F3(#N$C6F4),#N$00</div>
+</code>
+
+The game is lost when the clock reaches 10:00. This replaces the check with
+instructions which keep setting the clock back to 11:15, the time that the game
+starts at.
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$C6EE(#N$C6EE)</td>
+      <td class="instruction">LD A,(#R$E3C2(#N$E3C2))</td>
+    </tr>
+    <tr>
+      <td class="address-1">#R$C6F1(#N$C6F1)</td>
+      <td class="instruction">CP #N$10</td>
+    </tr>
+    <tr>
+      <td class="address-1">#R$C6F3(#N$C6F3)</td>
+      <td class="instruction">JR Z,#R$C6FC(#N$C6FC)</td>
+    </tr>
+  </tbody>
+</table>
+
+To:
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$C6EE(#N$C6EE)</td>
+      <td class="instruction">LD HL,#N$1115</td>
+    </tr>
+    <tr>
+      <td class="address-1">#R$C6F1(#N$C6F1)</td>
+      <td class="instruction">LD (#R$E3C1(#N$E3C1)),HL</td>
+    </tr>
+    <tr>
+      <td class="address-1">#R$C6F3(#N$C6F4)</td>
+      <td class="instruction">NOP</td>
+    </tr>
+  </tbody>
+</table>

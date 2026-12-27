@@ -1,0 +1,12 @@
+; tap2sna.py file for Zombi. Run
+;
+;   $ tap2sna.py @zombi.t2s
+;
+; to create a Z80 snapshot.
+
+https://worldofspectrum.net/pub/sinclair/games/z/Zombi.tzx.zip
+Zombi.z80
+
+--tape-name "Zombi.tzx"
+--tape-sum 38cb0a51f65dec2ddb01b26c676026e2
+--start 0xFF21

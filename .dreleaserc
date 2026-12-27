@@ -1,0 +1,9 @@
+# Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+GAME=zomb
+SRCFILES=$(echo {loader,zomb}.skool {zomb,analytics,bases,bugs,changelog,data,graphics,locations,pokes,sounds}.ref zomb.py COPYING)
+DECCONFIG="-D -a --ini ListRefs=2 -T dark -T wide"
+HEXCONFIG="-H -a --ini ListRefs=2 -T dark -T wide"
+SKOOL2BINOPTS="-i -S 23296"
+BIN2SNAOPTS="-s 65313"
+BIN2TAPOPTS="-s 65313"
+WAVCONVERT=""
