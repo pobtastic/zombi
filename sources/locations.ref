@@ -1,4 +1,4 @@
-; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+; Copyright 2027 Paul Maddern (paul@arcadegeek.co.uk)
 
 ; The pictures are drawn by the game's own routine at #R$DAC4, using the #ROOM
 ; macro defined in zomb.ctl.

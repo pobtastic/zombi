@@ -1,7 +1,14 @@
-; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+; Copyright 2027 Paul Maddern (paul@arcadegeek.co.uk)
 
 [Page:Changelog]
 SectionType=BulletPoints
+
+[Changelog:20270102]
+-
+
+- Added "The Van Stays" to the bugs page.
+- Noted the three messages which are never used.
+- Corrected the details of some of the routines, objects and data.
 
 [Changelog:20261226]
 -

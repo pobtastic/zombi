@@ -1,4 +1,4 @@
-# Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+# Copyright 2027 Paul Maddern (paul@arcadegeek.co.uk)
 GAME=zomb
 SRCFILES=$(echo {loader,zomb}.skool {zomb,analytics,bases,bugs,changelog,data,graphics,locations,pokes,sounds}.ref zomb.py COPYING)
 DECCONFIG="-D -a --ini ListRefs=2 -T dark -T wide"

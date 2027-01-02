@@ -1,4 +1,4 @@
-; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+; Copyright 2027 Paul Maddern (paul@arcadegeek.co.uk)
 
 [Bug:the_wrong_truck:The Wrong Truck]
 Pressing the pedal in the third truck before unlocking it moves the first truck
@@ -50,3 +50,15 @@ Room #N$0B is the cold store, so using the hose there while carrying the jerry
 can has the same effect as using the revolver.
 
 If the jerry can is somewhere else, then its location is stored instead.
+
+[Bug:the_van_stays:The Van Stays]
+Starting a new game after the punks have arrived leaves their van on the map.
+
+The van (room #N$4E) isn't there at the start of the game. The code at #R$D313
+writes it to #R$DEEC when the punks arrive, in place of one of the outside rooms
+(room #N$49).
+
+When a new game starts, #R$D110 puts the trucks and the entrances back to where
+they were, but it doesn't write room #N$49 back to #R$DEEC. The van is then
+there from the beginning, so the player can fetch the fuel for the helicopter
+before the zombies have been cleared.

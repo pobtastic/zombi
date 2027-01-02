@@ -1,11 +1,11 @@
-; Copyright UbiSoft Ltd 1990, 2026 ArcadeGeek LTD.
+; Copyright UbiSoft Ltd 1990, 2027 ArcadeGeek LTD.
 ; Label naming is loosely based on Action_ActionName_SubAction e.g.
 ; Print_HighScore_Loop.
 
 > $4000 @start
 > $4000 @remote=loader:$4000
-> $4000 @expand=#DEF(#COLOUR(id)#LET(ink=$id&$07)#IF({ink}>=$00)(INK:#MAP({ink})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE)), #LET(paper=$id>>$03&$07)#IF({paper}>=$00)(PAPER:#MAP({paper})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE))#LET(bright=$id&$40)#IF({bright}>$00)( (BRIGHT))#LET(flash=$id&$80)#IF({flash}>$00)( (FLASH: ON)))
-> $4000 @expand=#DEF(#INK(id)#LET(bright=$id&$40)#LET(flash=$id&$80)#LET(ink=$id&$07)#IF({ink}>=$00)(#MAP({ink})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE))#IF({bright}>$00)( (BRIGHT))#IF({flash}>$00)( (FLASH: ON)))
+> $4000 @expand=#DEF(#COLOUR(id)#LET(ink=$id&$07)#IF({ink}>=$00)(INK:#MAP({ink})(UNKNOWN,$00:BLACK,$01:BLUE,$02:RED,$03:MAGENTA,$04:GREEN,$05:CYAN,$06:YELLOW,$07:WHITE)), #LET(paper=$id>>$03&$07)#IF({paper}>=$00)(PAPER:#MAP({paper})(UNKNOWN,$00:BLACK,$01:BLUE,$02:RED,$03:MAGENTA,$04:GREEN,$05:CYAN,$06:YELLOW,$07:WHITE))#LET(bright=$id&$40)#IF({bright}>$00)( (BRIGHT))#LET(flash=$id&$80)#IF({flash}>$00)( (FLASH: ON)))
+> $4000 @expand=#DEF(#INK(id)#LET(bright=$id&$40)#LET(flash=$id&$80)#LET(ink=$id&$07)#IF({ink}>=$00)(#MAP({ink})(UNKNOWN,$00:BLACK,$01:BLUE,$02:RED,$03:MAGENTA,$04:GREEN,$05:CYAN,$06:YELLOW,$07:WHITE))#IF({bright}>$00)( (BRIGHT))#IF({flash}>$00)( (FLASH: ON)))
 > $4000 @expand=#DEF1(#SKOOLKID(addr,anchor=0)(name)#HTML(<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/#IF({{mode[base]}}==16)(hex/)asm/#IF({{mode[base]}}==16)(#EVAL({addr},16,4),#EVAL({addr})).html#IF({anchor})(#CHR(35)#IF({{mode[base]}}==16)(#EVAL({anchor},16,4),#EVAL({anchor})))">){name}#HTML(</a>))
 > $4000 @expand=#DEF(#POKE()(anchor,text) #LINK(Pokes#$anchor)($text))
 > $4000 @expand=#DEF(#BUG()(anchor,text) #LINK(Bugs#$anchor)($text))
@@ -130,7 +130,8 @@ D $60A6 The lines which make up each room, drawn by #R$D639. The first byte is
   $9722,$F2,$08 Room #N$4C: Helicopter cockpit.
   $9814,$1A,$08 Rooms #N($4D), #N($52) and #N$53.
   $982E,$46,$08 Room #N$4E: Van.
-  $9874,$42,$08 Room #N$4F: Crowd of zombies.
+  $9874,$32,$08 Room #N$4F: Crowd of zombies.
+  $98A6,$10,$08 Unused.
 
 b $98B6 Room Tile Offsets
 @ $98B6 label=Table_RoomTileOffsets
@@ -1604,8 +1605,8 @@ R $C7C8 C Location to move the object to
   $C7CF,$03 Set the vertical position to #N$40.
   $C7D2,$01 Return.
 
-c $C7D3 Handle Pointer Action
-@ $C7D3 label=Handle_Pointer_Action
+c $C7D3 Handler: Pointer Action
+@ $C7D3 label=Handler_Pointer_Action
 D $C7D3 Works out what the player has pressed fire on. This is either a zombie,
 . an object in the room or part of the control panel.
 R $C7D3 O:C #N$80 to redraw the room, #N$81 for no change, #N$82 if a game was loaded or saved, or else the direction to move in
@@ -1629,12 +1630,12 @@ N $C80A #HTML(#AUDIO0(gunshot.wav)(#INCLUDE(Gunshot)))
   $C80A,$05 Play the "gunshot" sound (#N$07) using #R$D60D.
 N $C80F The zombie is dead. Its body becomes an object which can be moved, so
 . look for one which isn't being used yet.
-@ $C80F label=Handle_Pointer_Action_KillZombie
+@ $C80F label=Handler_Pointer_Action_KillZombie
   $C80F,$02 Write #N$00 to *#R$E3E1.
   $C811,$03 Point #REGhl at #R$F507 (#N$21).
   $C814,$02 Set a counter in #REGc for the #N$02 groups of bodies.
   $C816,$02 Set a counter in #REGb for the #N$0A bodies in the first group.
-@ $C818 label=Handle_Pointer_Action_FindBody_Loop
+@ $C818 label=Handler_Pointer_Action_FindBody_Loop
   $C818,$04 Jump to #R$C82B if this body is already being used.
   $C81C,$04 Write the current room from *#R$E3D2 as the location of the body.
   $C820,$04 Skip the size and the graphic.
@@ -1642,7 +1643,7 @@ N $C80F The zombie is dead. Its body becomes an object which can be moved, so
   $C826,$03 Set the vertical position to #N$40.
   $C829,$02 Jump to #R$C83A.
 N $C82B This body is being used, so try the next one.
-@ $C82B label=Handle_Pointer_Action_NextBody
+@ $C82B label=Handler_Pointer_Action_NextBody
   $C82B,$05 Move on to the next object using #R$D959.
   $C830,$02 Decrease the bodies counter by one and loop back to #R$C818 until
 . the group is finished.
@@ -1651,22 +1652,22 @@ N $C82B This body is being used, so try the next one.
   $C837,$01 Decrease the groups counter by one.
   $C838,$02 Jump back to #R$C818 if there is another group to search.
 N $C83A The zombie has to be removed from the screen.
-@ $C83A label=Handle_Pointer_Action_BodyPlaced
+@ $C83A label=Handler_Pointer_Action_BodyPlaced
   $C83A,$03 Return with #N$80 in #REGc, to draw the room again.
 N $C83D Without a gun, it takes a few hits to kill the zombie.
 N $C83D #HTML(#AUDIO0(hit-zombie.wav)(#INCLUDE(HitZombie)))
-@ $C83D label=Handle_Pointer_Action_HitZombie
+@ $C83D label=Handler_Pointer_Action_HitZombie
   $C83D,$05 Play the "hit zombie" sound (#N$06) using #R$D60D.
   $C842,$04 Subtract #N$32 from *#R$E3E1.
   $C846,$02 Jump back to #R$C80F if that was the last of its strength.
   $C848,$03 Return with #N$81 in #REGc, as nothing on the screen has changed.
 N $C84B The pointer isn't on a zombie, so see if it's on one of the objects in
 . the room.
-@ $C84B label=Handle_Pointer_Action_TestObjects
+@ $C84B label=Handler_Pointer_Action_TestObjects
   $C84B,$04 Fetch the current room from the map using *#R$E3CD.
   $C84F,$02 Set the object number in #REGb to #N$00.
   $C851,$04 Point #REGix at #R$F420.
-@ $C855 label=Handle_Pointer_Action_TestObject
+@ $C855 label=Handler_Pointer_Action_TestObject
   $C855,$02 Stash the object number, the room and the pointer position on the
 . stack.
   $C857,$07 Jump to #R$CB07 if this object is somewhere else.
@@ -1694,7 +1695,7 @@ N $C89B The video recorder (#N$30) can only have the video cassette (#N$11) put
   $C8A0,$08 Jump to #R$CB07 if the held object in *#R$E3D6 isn't the video
 . cassette (#N$11).
 N $C8A8 Only an open container can have something put into it.
-@ $C8A8 label=Handle_Pointer_Action_TestContainer
+@ $C8A8 label=Handler_Pointer_Action_TestContainer
   $C8A8,$05 Jump to #R$CB07 if the object is closed.
   $C8AD,$05 Jump to #R$CB07 if the object isn't a container.
 N $C8B2 The fuse box (#N$05) gives an electric shock, unless the fuse (#N$17) is
@@ -1704,7 +1705,7 @@ N $C8B2 The fuse box (#N$05) gives an electric shock, unless the fuse (#N$17) is
 . (#N$17).
   $C8BF,$08 Jump to #R$C8E3 if *#R$E3E4 is the gloves (#N$13).
 N $C8C7 Flash the border, and take #N$06 from the health level.
-@ $C8C7 label=Handle_Pointer_Action_ElectricShock
+@ $C8C7 label=Handler_Pointer_Action_ElectricShock
   $C8C7,$01 Wait for the next interrupt.
   $C8C8,$04 Set the border to #INK$07.
   $C8CC,$02 Wait for two more interrupts.
@@ -1713,13 +1714,13 @@ N $C8CE #HTML(#AUDIO0(electric-shock.wav)(#INCLUDE(ElectricShock)))
   $C8D3,$03 Set the border to #INK$00.
   $C8D6,$03 Point #REGde at *#R$E3DA.
   $C8D9,$02 Set a counter in #REGb of #N$06.
-@ $C8DB label=Handle_Pointer_Action_ElectricShock_Loop
+@ $C8DB label=Handler_Pointer_Action_ElectricShock_Loop
   $C8DB,$03 Call #R$DA4C.
   $C8DE,$02 Decrease the counter by one and loop back to #R$C8DB until it
 . reaches zero.
   $C8E0,$03 Jump to #R$CB07.
 N $C8E3 Nothing is stopping it, so the held object goes into the container.
-@ $C8E3 label=Handle_Pointer_Action_FillContainer
+@ $C8E3 label=Handler_Pointer_Action_FillContainer
   $C8E3,$03 Call #R$CE68.
   $C8E6,$01 Fetch the number of the container.
   $C8E7,$02,b$01 Set bit 7, which marks the location as being inside an object.
@@ -1732,7 +1733,7 @@ N $C8F2 Work out where to draw it on the control panel, as larger objects start
   $C8F4,$04 Jump to #R$C8FA if the held object is less than #N$04 bytes wide.
   $C8F8,$02 Set the horizontal position to #N$A0 instead.
 N $C8FA Store the horizontal position, then do the same for the vertical one.
-@ $C8FA label=Handle_Pointer_Action_SetContainerColumn
+@ $C8FA label=Handler_Pointer_Action_SetContainerColumn
   $C8FA,$01 Write the horizontal position.
   $C8FB,$01 Move on to the vertical position.
   $C8FC,$02 Set the vertical position to #N$68.
@@ -1740,12 +1741,12 @@ N $C8FA Store the horizontal position, then do the same for the vertical one.
 . high.
   $C902,$02 Set the vertical position to #N$60 instead.
 N $C904 Finish off by storing the vertical position.
-@ $C904 label=Handle_Pointer_Action_SetContainerRow
+@ $C904 label=Handler_Pointer_Action_SetContainerRow
   $C904,$01 Write the vertical position.
   $C905,$03 Jump to #R$CAEF.
 N $C908 The player isn't putting anything down, so they want to use this object.
 . The ignitions (#N$32-#N$34) are locked, and each has its own key.
-@ $C908 label=Handle_Pointer_Action_TestLocks
+@ $C908 label=Handler_Pointer_Action_TestLocks
   $C908,$03 Point #REGhl at #R$F54D (#N$2B).
   $C90B,$05 Jump to #R$C91E if this is the first truck ignition (#N$32).
   $C910,$03 Point #REGhl at #R$F554 (#N$2C).
@@ -1753,7 +1754,7 @@ N $C908 The player isn't putting anything down, so they want to use this object.
   $C917,$03 Point #REGhl at #R$F55B (#N$2D).
   $C91A,$04 Jump to #R$C93A if this isn't the third truck ignition (#N$34).
 N $C91E Test if the current character has the key.
-@ $C91E label=Handle_Pointer_Action_UseKey
+@ $C91E label=Handler_Pointer_Action_UseKey
   $C91E,$05 Convert *#R$E3E6 into the location for objects which the character
 . is holding.
   $C923,$04 Jump to #R$CB24 if the key is somewhere else.
@@ -1765,13 +1766,13 @@ N $C932 #HTML(#AUDIO0(turn-key.wav)(#INCLUDE(TurnKey)))
   $C932,$05 Play the "turn key" sound (#N$02) using #R$D60D.
   $C937,$03 Jump to #R$CB1F.
 N $C93A The computer (#N$3E) is only here to give the player a clue.
-@ $C93A label=Handle_Pointer_Action_TestFuseHint
+@ $C93A label=Handler_Pointer_Action_TestFuseHint
   $C93A,$04 Jump to #R$C947 if this isn't the computer (#N$3E).
   $C93E,$06 Write #R$E2F8 to *#R$E405.
   $C944,$03 Jump to #R$CB24.
 N $C947 The helicopter control stick (#N$2F) is the way out. The player needs
 . the key and some fuel, and all of the punks have to be cleared.
-@ $C947 label=Handle_Pointer_Action_TestEscape
+@ $C947 label=Handler_Pointer_Action_TestEscape
   $C947,$04 Jump to #R$C986 if this isn't the helicopter control stick (#N$2F).
   $C94B,$06 Convert *#R$E3E6 into the location for objects which the character
 . is holding, and keep it in #REGe.
@@ -1789,12 +1790,12 @@ N $C96F The player has done it!
   $C97A,$03 Write #N$03 to *#R$E408.
   $C97D,$03 Point #REGhl at #R$E18F.
 N $C980 Show whichever message was chosen.
-@ $C980 label=Handle_Pointer_Action_ShowEscapeMessage
+@ $C980 label=Handler_Pointer_Action_ShowEscapeMessage
   $C980,$03 Write the message pointer to *#R$E405.
   $C983,$03 Jump to #R$CB1F.
 N $C986 The pedals (#N$46-#N$48) move the trucks, which are used to block the
 . doors. Each can only be used once, and only after it has been unlocked.
-@ $C986 label=Handle_Pointer_Action_TestTrucks
+@ $C986 label=Handler_Pointer_Action_TestTrucks
   $C986,$03 Point #REGhl at *#R$E40A.
   $C989,$04 Jump to #R$C9BC if this is the first truck pedal (#N$46).
   $C98D,$04 Jump to #R$C9E0 if this is the second truck pedal (#N$47).
@@ -1815,12 +1816,12 @@ N $C9A0 Move the truck and the character down by one row on the map, and
   $C9B7,$03 Point #REGhl at #R$E08C.
   $C9BA,$02 Jump to #R$CA07.
 N $C9BC The first truck pedal (#N$46) was used.
-@ $C9BC label=Handle_Pointer_Action_FirstTruck
+@ $C9BC label=Handler_Pointer_Action_FirstTruck
   $C9BC,$02 Test if this door is already blocked.
 N $C9BE All of the other objects come here too, with the zero flag reset so that
 . they go on to the next test. A locked third truck gets here with it set, so
 . this moves the first truck instead. See #BUG(the_wrong_truck,The Wrong Truck).
-@ $C9BE label=Handle_Pointer_Action_FirstTruck_Test
+@ $C9BE label=Handler_Pointer_Action_FirstTruck_Test
   $C9BE,$02 Jump to #R$CA20 if this isn't a truck which can be moved.
   $C9C0,$03 Fetch *#R$F584.
   $C9C3,$02,b$01 Keep only bit 0.
@@ -1836,7 +1837,7 @@ N $C9C7 Move the truck and the character to the right by one column on the
   $C9DB,$03 Point #REGhl at #R$E080.
   $C9DE,$02 Jump to #R$CA07.
 N $C9E0 The second truck pedal (#N$47) was used.
-@ $C9E0 label=Handle_Pointer_Action_SecondTruck
+@ $C9E0 label=Handler_Pointer_Action_SecondTruck
   $C9E0,$04 Jump to #R$CA20 if this door is already blocked.
   $C9E4,$03 Fetch *#R$F58B.
   $C9E7,$02,b$01 Keep only bit 0.
@@ -1851,7 +1852,7 @@ N $C9EB Move the truck and the character to the left by one column on the map.
 . back by one column.
   $CA04,$03 Point #REGhl at #R$E086.
 N $CA07 All of the trucks finish off here.
-@ $CA07 label=Handle_Pointer_Action_BlockDoor
+@ $CA07 label=Handler_Pointer_Action_BlockDoor
   $CA07,$02 Move the link for the truck to its new place on the map.
   $CA09,$07 Set the bit for this door in *#R$E40A.
   $CA10,$01 Stash the pointer to the link on the stack.
@@ -1862,7 +1863,7 @@ N $CA17 #HTML(#AUDIO0(move-truck.wav)(#INCLUDE(MoveTruck)))
   $CA1D,$03 Jump to #R$CB24.
 N $CA20 The power switch (#N$37) turns on the power, once the fuse (#N$17) has
 . been put into the fuse box (#N$05).
-@ $CA20 label=Handle_Pointer_Action_TestPower
+@ $CA20 label=Handler_Pointer_Action_TestPower
   $CA20,$04 Jump to #R$CA3E if this isn't the power switch (#N$37).
   $CA24,$08 Jump to #R$CB1F if the fuse (#N$17) isn't inside the fuse box
 . (#N$05).
@@ -1873,32 +1874,32 @@ N $CA36 #HTML(#AUDIO0(press-button.wav)(#INCLUDE(PressButton)))
   $CA3B,$03 Jump to #R$CB1F.
 N $CA3E The bottles (#N$40) and the drink on the restaurant table (#N$41) raise
 . the stamina level.
-@ $CA3E label=Handle_Pointer_Action_TestDrinks
+@ $CA3E label=Handler_Pointer_Action_TestDrinks
   $CA3E,$04 Jump to #R$CA46 if the bottles (#N$40) were used.
   $CA42,$04 Jump to #R$CA57 if this isn't the drink on the restaurant table
 . (#N$41).
 N $CA46 Choose the status level to raise.
-@ $CA46 label=Handle_Pointer_Action_RaiseStamina
+@ $CA46 label=Handler_Pointer_Action_RaiseStamina
   $CA46,$03 Point #REGde at *#R$E3DB.
 N $CA49 Raise the chosen status level by #N$02.
 N $CA49 #HTML(#AUDIO0(eat-or-drink.wav)(#INCLUDE(EatOrDrink)))
-@ $CA49 label=Handle_Pointer_Action_RaiseStatus
+@ $CA49 label=Handler_Pointer_Action_RaiseStatus
   $CA49,$05 Play the "eat or drink" sound (#N$04) using #R$D60D.
   $CA4E,$06 Call #R$DA52 twice.
   $CA54,$03 Jump to #R$CB24.
 N $CA57 The hanging meat (#N$3F) and the food on the restaurant table (#N$42)
 . raise the food level.
-@ $CA57 label=Handle_Pointer_Action_TestFood
+@ $CA57 label=Handler_Pointer_Action_TestFood
   $CA57,$04 Jump to #R$CA5F if this is the hanging meat (#N$3F).
   $CA5B,$04 Jump to #R$CA64 if this isn't the food on the restaurant table
 . (#N$42).
 N $CA5F Choose the status level to raise.
-@ $CA5F label=Handle_Pointer_Action_RaiseFood
+@ $CA5F label=Handler_Pointer_Action_RaiseFood
   $CA5F,$03 Point #REGde at *#R$E3D9.
   $CA62,$02 Jump back to #R$CA49.
 N $CA64 The next two objects (#N$49 and #N$4A) are the up and down buttons
 . inside the lift.
-@ $CA64 label=Handle_Pointer_Action_TestLift
+@ $CA64 label=Handler_Pointer_Action_TestLift
   $CA64,$04 Jump to #R$CA75 if this is the lift up button (#N$49).
   $CA68,$04 Jump to #R$CAA7 if this isn't the lift down button (#N$4A).
 N $CA6C The lift is going down.
@@ -1908,13 +1909,13 @@ N $CA6C The lift is going down.
   $CA71,$02 Set the last level the lift can reach in #REGc to #N$00.
   $CA73,$02 Jump to #R$CA7C.
 N $CA75 The lift is going up.
-@ $CA75 label=Handle_Pointer_Action_LiftUp
+@ $CA75 label=Handler_Pointer_Action_LiftUp
   $CA75,$02 Set the last level the lift can reach in #REGc to #N$04.
   $CA77,$03 Set the distance to move on the map in #REGde, which is
 . #N($0038,$04,$04) for one level.
   $CA7A,$02 Set the change of level in #REGb to #N$01.
 N $CA7C Move the lift, unless it's already as far as it can go.
-@ $CA7C label=Handle_Pointer_Action_MoveLift
+@ $CA7C label=Handler_Pointer_Action_MoveLift
   $CA7C,$07 Jump to #R$CB24 if *#R$E3BD is the last level.
   $CA83,$04 Update *#R$E3BD with the new level.
   $CA87,$04 Create an offset from the level (two bytes for each) in #REGhl.
@@ -1929,7 +1930,7 @@ N $CA98 #HTML(#AUDIO0(press-button.wav)(#INCLUDE(PressButton)))
   $CAA4,$03 Jump to #R$CB24.
 N $CAA7 The next objects (#N$38-#N$3C) are the buttons which call the lift from
 . each level.
-@ $CAA7 label=Handle_Pointer_Action_TestCallLift
+@ $CAA7 label=Handler_Pointer_Action_TestCallLift
   $CAA7,$04 Jump to #R$CAC6 if this is before the basement lift button (#N$38).
   $CAAB,$04 Jump to #R$CAC6 if this is after the fourth level lift button
 . (#N$3C).
@@ -1940,12 +1941,12 @@ N $CAAF #HTML(#AUDIO0(press-button.wav)(#INCLUDE(PressButton)))
 . *#R$E400.
   $CAC4,$02 Jump to #R$CB24.
 N $CAC6 The object doesn't do anything special, so try to pick it up.
-@ $CAC6 label=Handle_Pointer_Action_TestPickUp
+@ $CAC6 label=Handler_Pointer_Action_TestPickUp
   $CAC6,$05 Jump to #R$CAF7 if this object can't be picked up.
   $CACB,$07 Jump to #R$CB07 if *#R$E3D8 shows that the character already has
 . #N$04 items.
 N $CAD2 Taking an object out of a container also uses this.
-@ $CAD2 label=Handle_Pointer_Action_TakeObject
+@ $CAD2 label=Handler_Pointer_Action_TakeObject
   $CAD2,$04 Write the new number of items to *#R$E3D8.
   $CAD6,$02 Set the horizontal position to #N$D8.
   $CAD8,$04 Set the vertical position of the object to #N$F0.
@@ -1953,16 +1954,16 @@ N $CAD2 Taking an object out of a container also uses this.
   $CAE2,$02 Set the horizontal position to #N$E0 instead, as the object is
 . narrower.
 N $CAE4 Give the object to the character.
-@ $CAE4 label=Handle_Pointer_Action_SetHeldColumn
+@ $CAE4 label=Handler_Pointer_Action_SetHeldColumn
   $CAE4,$03 Write the horizontal position of the object.
   $CAE7,$08 Convert *#R$E3E6 into a location, and write it to the object.
 N $CAEF Show the changes on the control panel.
-@ $CAEF label=Handle_Pointer_Action_UpdateCharacter
+@ $CAEF label=Handler_Pointer_Action_UpdateCharacter
   $CAEF,$03 Call #R$DCCD.
   $CAF2,$03 Call #R$DCD4.
   $CAF5,$02 Jump to #R$CB1F.
 N $CAF7 The last thing to test is if the object can be opened and closed.
-@ $CAF7 label=Handle_Pointer_Action_TestOpen
+@ $CAF7 label=Handler_Pointer_Action_TestOpen
   $CAF7,$04 Jump to #R$CB07 if this object can't be opened.
   $CAFB,$02,b$01 Flip bit 7 to open or close it.
   $CAFD,$03 Write the flags back to the object.
@@ -1970,7 +1971,7 @@ N $CB00 #HTML(#AUDIO0(open-or-close.wav)(#INCLUDE(OpenOrClose)))
   $CB00,$05 Play the "open or close" sound (#N$0A) using #R$D60D.
   $CB05,$02 Jump to #R$CB1F.
 N $CB07 Move on to the next object.
-@ $CB07 label=Handle_Pointer_Action_NextObject
+@ $CB07 label=Handler_Pointer_Action_NextObject
   $CB07,$05 Add #N($0007,$04,$04) to #REGix to point at the next object.
   $CB0C,$02 Restore the pointer position, the object number and the room from
 . the stack.
@@ -1983,18 +1984,18 @@ N $CB15 The pointer isn't on anything in the room.
 N $CB1E This byte is never reached.
   $CB1E,$01 Return.
 N $CB1F The room needs to be drawn again.
-@ $CB1F label=Handle_Pointer_Action_Redraw
+@ $CB1F label=Handler_Pointer_Action_Redraw
   $CB1F,$02 Restore the pointer position, the object number and the room from
 . the stack.
   $CB21,$03 Return with #N$80 in #REGc, to draw the room again.
 N $CB24 The room looks the same as it did before.
-@ $CB24 label=Handle_Pointer_Action_NoChange
+@ $CB24 label=Handler_Pointer_Action_NoChange
   $CB24,$02 Restore the pointer position, the object number and the room from
 . the stack.
   $CB26,$03 Return with #N$81 in #REGc, as nothing on the screen has changed.
 
-c $CB29 Handle Panel Action
-@ $CB29 label=Handle_Panel_Action
+c $CB29 Handler: Panel Action
+@ $CB29 label=Handler_Panel_Action
 D $CB29 Works out which part of the control panel or screen the pointer is on.
 . This covers moving, choosing a character, cycling through the held objects,
 . loading, saving and pausing.
@@ -2015,27 +2016,27 @@ N $CB3F The four edges of the play area are used to choose a direction. Start
   $CB53,$02 Set bit 3 to move up or forwards.
   $CB55,$01 Return.
 N $CB56 Try the middle of the bottom edge.
-@ $CB56 label=Handle_Panel_Action_TestBottomEdge
+@ $CB56 label=Handler_Panel_Action_TestBottomEdge
   $CB56,$04 Jump to #R$CB61 if the pointer is above row #N$0C.
   $CB5A,$04 Jump to #R$CB61 if the pointer is below row #N$10.
   $CB5E,$02 Set bit 2 to move down or backwards.
   $CB60,$01 Return.
 N $CB61 Try the left and right edges, which use the same rows.
-@ $CB61 label=Handle_Panel_Action_TestSideEdges
+@ $CB61 label=Handler_Panel_Action_TestSideEdges
   $CB61,$05 Jump to #R$CB7D if the pointer is above row #N$07.
   $CB66,$04 Jump to #R$CB7D if the pointer is below row #N$0D.
   $CB6A,$05 Jump to #R$CB72 if the pointer is after column #N$04.
   $CB6F,$02 Set bit 1 to move left.
   $CB71,$01 Return.
 N $CB72 It isn't on the left edge, so try the right.
-@ $CB72 label=Handle_Panel_Action_TestRightEdge
+@ $CB72 label=Handler_Panel_Action_TestRightEdge
   $CB72,$04 Jump to #R$CB7D if the pointer is before column #N$11.
   $CB76,$04 Jump to #R$CB7D if the pointer is after column #N$16.
   $CB7A,$02 Set bit 0 to move right.
   $CB7C,$01 Return.
 N $CB7D The player isn't moving, so test if the pointer is on one of the four
 . portraits.
-@ $CB7D label=Handle_Panel_Action_TestPortraits
+@ $CB7D label=Handler_Panel_Action_TestPortraits
   $CB7D,$05 Jump to #R$CBB7 if the pointer is below row #N$04.
   $CB82,$05 Jump to #R$CBB7 if the pointer is before column #N$03.
   $CB87,$04 Jump to #R$CBB7 if the pointer is after column #N$12.
@@ -2052,62 +2053,62 @@ N $CB8B Change to the character that was chosen.
   $CBA8,$03 Return with #N$80 in #REGc, to draw the room which the new character
 . is in.
 N $CBAB A dead character can't be used, so go back to the last one.
-@ $CBAB label=Handle_Panel_Action_RestoreCharacter
+@ $CBAB label=Handler_Panel_Action_RestoreCharacter
   $CBAB,$06 Copy *#R$E415 to *#R$E3E6.
   $CBB1,$03 Call #R$DCD4.
   $CBB4,$03 Return with #N$81 in #REGc, as nothing has changed.
 N $CBB7 The rest of the control panel only works for a character who is alive.
-@ $CBB7 label=Handle_Panel_Action_TestHeldArrows
+@ $CBB7 label=Handler_Panel_Action_TestHeldArrows
   $CBB7,$07 Jump to #R$CDAF if the current character is dead.
 N $CBBE Test the two arrows which step through the held objects.
   $CBBE,$05 Jump to #R$CBC7 if the pointer is on row #N$06.
   $CBC3,$04 Jump to #R$CBF7 if the pointer isn't on row #N$07.
 N $CBC7 The left arrow is on columns #N$1B and #N($1C), and the right arrow is
 . after that.
-@ $CBC7 label=Handle_Panel_Action_TestHeldArrows_Column
+@ $CBC7 label=Handler_Panel_Action_TestHeldArrows_Column
   $CBC7,$05 Jump to #R$CBD8 if the pointer is on column #N$1D or after.
   $CBCC,$04 Jump to #R$CBF7 if the pointer is before column #N$1B.
   $CBD0,$03 Call #R$CE96.
   $CBD3,$03 Call #R$CEDE.
   $CBD6,$02 Jump to #R$CBDE.
 N $CBD8 The right arrow was used.
-@ $CBD8 label=Handle_Panel_Action_NextHeldObject
+@ $CBD8 label=Handler_Panel_Action_NextHeldObject
   $CBD8,$03 Call #R$CE96.
   $CBDB,$03 Call #R$CEC2.
 N $CBDE Store the object that was found.
-@ $CBDE label=Handle_Panel_Action_SetHeldObject
+@ $CBDE label=Handler_Panel_Action_SetHeldObject
   $CBDE,$03 Write the object pointer to *#R$E3D4.
   $CBE1,$04 Write the object number to *#R$E3D6.
 N $CBE5 Show the change, without drawing the portrait again.
-@ $CBE5 label=Handle_Panel_Action_UpdateObjects
+@ $CBE5 label=Handler_Panel_Action_UpdateObjects
   $CBE5,$05 Write #N$01 to *#R$E3E5.
   $CBEA,$03 Call #R$DCCD.
   $CBED,$03 Call #R$DCD4.
   $CBF0,$04 Write #N$00 to *#R$E3E5.
   $CBF4,$03 Return with #N$81 in #REGc, as the room is still the same.
 N $CBF7 Test the two arrows which step through the objects in the container.
-@ $CBF7 label=Handle_Panel_Action_TestContainerArrows
+@ $CBF7 label=Handler_Panel_Action_TestContainerArrows
   $CBF7,$05 Jump to #R$CC24 if the pointer is above row #N$15.
   $CBFC,$05 Jump to #R$CC15 if the pointer is on column #N$17.
   $CC01,$04 Jump to #R$CC15 if the pointer is on column #N$18.
   $CC05,$04 Jump to #R$CC0D if the pointer is on column #N$16.
   $CC09,$04 Jump to #R$CC24 for any other column.
 N $CC0D The left arrow was used.
-@ $CC0D label=Handle_Panel_Action_PreviousContainerObject
+@ $CC0D label=Handler_Panel_Action_PreviousContainerObject
   $CC0D,$03 Call #R$CEA9.
   $CC10,$03 Call #R$CEDE.
   $CC13,$02 Jump to #R$CC1B.
 N $CC15 The right arrow was used.
-@ $CC15 label=Handle_Panel_Action_NextContainerObject
+@ $CC15 label=Handler_Panel_Action_NextContainerObject
   $CC15,$03 Call #R$CEA9.
   $CC18,$03 Call #R$CEC2.
 N $CC1B Store the object that was found.
-@ $CC1B label=Handle_Panel_Action_SetContainerObject
+@ $CC1B label=Handler_Panel_Action_SetContainerObject
   $CC1B,$03 Write the object pointer to *#R$E3DC.
   $CC1E,$04 Write the object number to *#R$E3DE.
   $CC22,$02 Jump back to #R$CBE5.
 N $CC24 Test if the pointer is on the held object, which is used to put it down.
-@ $CC24 label=Handle_Panel_Action_TestHeldObject
+@ $CC24 label=Handler_Panel_Action_TestHeldObject
   $CC24,$05 Jump to #R$CC46 if the pointer is above row #N$02.
   $CC29,$04 Jump to #R$CC46 if the pointer is below row #N$04.
   $CC2D,$05 Jump to #R$CC46 if the pointer is before column #N$1B.
@@ -2119,7 +2120,7 @@ N $CC38 The pointer turns into a hand, and the next press of fire chooses where
   $CC43,$03 Return with #N$81 in #REGc, as the room is still the same.
 N $CC46 Test if the pointer is on the object which is shown in the container,
 . which is used to take it out.
-@ $CC46 label=Handle_Panel_Action_TestContainerObject
+@ $CC46 label=Handler_Panel_Action_TestContainerObject
   $CC46,$05 Jump to #R$CC6E if the pointer is before column #N$14.
   $CC4B,$04 Jump to #R$CC6E if the pointer is after column #N$19.
   $CC4F,$05 Jump to #R$CC6E if the pointer is above row #N$11.
@@ -2133,7 +2134,7 @@ N $CC46 Test if the pointer is on the object which is shown in the container,
 . routine at #R$C7D3.
   $CC6B,$03 Jump to #R$CAD2.
 N $CC6E The last of the controls are the buttons along the bottom.
-@ $CC6E label=Handle_Panel_Action_TestButtons
+@ $CC6E label=Handler_Panel_Action_TestButtons
   $CC6E,$06 Jump to #R$CD92 if the pointer is above row #N$14.
   $CC74,$06 Jump to #R$CDAF if the pointer is before column #N$03.
   $CC7A,$05 Jump to #R$CD2A if the pointer is after column #N$06.
@@ -2149,19 +2150,19 @@ N $CC7F The player wants to use the held object. The rope (#N$1E) is for
   $CCA0,$03 Point #REGde at #R$DECD.
   $CCA3,$02 Jump to #R$CCAF.
 N $CCA5 The restaurant (room #N$23) has its own way out.
-@ $CCA5 label=Handle_Panel_Action_ClimbRoom
+@ $CCA5 label=Handler_Panel_Action_ClimbRoom
   $CCA5,$07 Jump to #R$CDAF if the restaurant window (#N$03) is closed.
   $CCAC,$03 Point #REGde at #R$DEC1.
 N $CCAF Any of the other characters who are waiting below will now climb up.
 . This is done by #R$D3FE.
-@ $CCAF label=Handle_Panel_Action_LetOthersClimb
+@ $CCAF label=Handler_Panel_Action_LetOthersClimb
   $CCAF,$04 Write the place below to *#R$E40B.
   $CCB3,$06 Copy the current place on the map from *#R$E3CD to *#R$E40D.
   $CCB9,$06 Copy the current column and row from *#R$E3D0 to *#R$E40F.
   $CCBF,$03 Return with #N$00 in #REGc.
 N $CCC2 The hose (#N$12) is used to move the fuel, along with the jerry can
 . (#N$14) which holds it.
-@ $CCC2 label=Handle_Panel_Action_TestFuel
+@ $CCC2 label=Handler_Panel_Action_TestFuel
   $CCC2,$04 Jump to #R$CD13 if this isn't the hose (#N$12).
   $CCC6,$06 Convert *#R$E3E6 into the location for objects which the character
 . is holding, and keep it in #REGe.
@@ -2170,7 +2171,7 @@ N $CCC2 The hose (#N$12) is used to move the fuel, along with the jerry can
   $CCD2,$04 Jump to #R$CCDA if it is on the roof (room #N$3E).
   $CCD6,$04 Jump to #R$CD13 if it isn't by the van (room #N$4E).
 N $CCDA The van (room #N$4E) is where the fuel comes from.
-@ $CCDA label=Handle_Panel_Action_FillContainer
+@ $CCDA label=Handler_Panel_Action_FillContainer
   $CCDA,$07 Jump to #R$CCF6 if the current room in *#R$E3D2 isn't the van
 . (#N$4E).
   $CCE1,$07 Jump to #R$CD13 if the van fuel cap (#N$36) hasn't been opened.
@@ -2178,7 +2179,7 @@ N $CCDA The van (room #N$4E) is where the fuel comes from.
   $CCED,$06 Write #R$E1F0 to *#R$E405.
   $CCF3,$03 Jump to #R$CDAF.
 N $CCF6 The roof (room #N$3E) is where the fuel is needed.
-@ $CCF6 label=Handle_Panel_Action_FillTank
+@ $CCF6 label=Handler_Panel_Action_FillTank
   $CCF6,$04 Jump to #R$CD13 if the current room isn't the roof (#N$3E).
   $CCFA,$07 Jump to #R$CD13 if the helicopter fuel cap (#N$02) hasn't been
 . opened.
@@ -2190,22 +2191,22 @@ N $CCF6 The roof (room #N$3E) is where the fuel is needed.
 N $CD13 The character starts using the object. When this comes from the fuel
 . tests above, #REGa no longer holds the object number and so the wrong value is
 . stored. See #BUG(the_magic_hose,The Magic Hose).
-@ $CD13 label=Handle_Panel_Action_EquipObject
+@ $CD13 label=Handler_Panel_Action_EquipObject
   $CD13,$04 Jump to #R$CD20 if this isn't the rifle (#N$09).
   $CD17,$07 Jump to #R$CD27 if *#R$E3E6 is character #N($01), as Sylvie can't
 . use this object.
   $CD1E,$02 Set the object to the rifle (#N$09) again.
 N $CD20 Everyone else can use it.
-@ $CD20 label=Handle_Panel_Action_SetEquippedObject
+@ $CD20 label=Handler_Panel_Action_SetEquippedObject
   $CD20,$03 Write the object number to *#R$E3E4.
 N $CD23 #HTML(#AUDIO0(click.wav)(#INCLUDE(Click)))
   $CD23,$04 Play the "click" sound (#N$00) using #R$D60D.
 N $CD27 The object might be a light, so the room has to be drawn again.
-@ $CD27 label=Handle_Panel_Action_EquipObject_Return
+@ $CD27 label=Handler_Panel_Action_EquipObject_Return
   $CD27,$03 Return with #N$80 in #REGc.
 N $CD2A The pointer is further along the bottom row, so test for the save
 . button.
-@ $CD2A label=Handle_Panel_Action_TestSave
+@ $CD2A label=Handler_Panel_Action_TestSave
   $CD2A,$05 Jump to #R$CDAF if the pointer is before column #N$0B.
   $CD2F,$04 Jump to #R$CD5B if the pointer is after column #N$0E.
   $CD33,$04 Write #N$00 to *#R$E413 to hide the pointer.
@@ -2226,7 +2227,7 @@ N $CD4C Save everything from the map to the end of the character records.
 N $CD5A This byte is never reached.
   $CD5A,$01 Return.
 N $CD5B The load button is next to it.
-@ $CD5B label=Handle_Panel_Action_TestLoad
+@ $CD5B label=Handler_Panel_Action_TestLoad
   $CD5B,$04 Jump to #R$CDAF if the pointer is after column #N$12.
   $CD5F,$04 Write #N$00 to *#R$E413 to hide the pointer.
   $CD63,$01 Wait for the next interrupt.
@@ -2241,14 +2242,14 @@ N $CD76 Load everything from the map to the end of the character records.
   $CD79,$04 Point #REGix at #R$DE81.
   $CD7D,$03 Call #R$CDB2.
 N $CD80 Loading and saving both finish here.
-@ $CD80 label=Handle_Panel_Action_FinishTape
+@ $CD80 label=Handler_Panel_Action_FinishTape
   $CD80,$05 Write #N$01 to *#R$E413 to show the pointer.
   $CD85,$01 Enable interrupts.
   $CD86,$03 Set the border to #INK$00.
   $CD89,$06 Write #R$E10B to *#R$E405, to clear the message.
   $CD8F,$03 Return with #N$82 in #REGc, to load the character again.
 N $CD92 The pause button is higher up, on the right.
-@ $CD92 label=Handle_Panel_Action_TestPause
+@ $CD92 label=Handler_Panel_Action_TestPause
   $CD92,$05 Jump to #R$CDAF if the pointer is above row #N$0D.
   $CD97,$04 Jump to #R$CDAF if the pointer is below row #N$12.
   $CD9B,$05 Jump to #R$CDAF if the pointer is before column #N$1A.
@@ -2256,7 +2257,7 @@ N $CD92 The pause button is higher up, on the right.
   $CDA5,$06 Show "#STR$E210" using #R$D556, and wait for ENTER.
   $CDAB,$04 Write #N$00 to *#R$E414 to start the clock again.
 N $CDAF There is nothing to do.
-@ $CDAF label=Handle_Panel_Action_NoAction
+@ $CDAF label=Handler_Panel_Action_NoAction
   $CDAF,$03 Return with #N$00 in #REGc.
 
 c $CDB2 Load Tape Block
@@ -2280,6 +2281,7 @@ c $CDC0 Put Down Object
 @ $CDC0 label=Put_Down_Object
 D $CDC0 Puts the held object down in the current room at the position of the
 . pointer, or disposes of it if it is a corpse in the cold store (room #N$0B).
+R $CDC0 C Room number
 R $CDC0 D Vertical position
 R $CDC0 E Horizontal position
 R $CDC0 O:C #N$80 if the object was put down, otherwise #N$81
@@ -2773,7 +2775,8 @@ N $D11E Put every object back to where it was when the game was loaded.
   $D132,$02 Jump back to #R$D126 until every object has been restored.
   $D134,$06 Write #R$E099 to *#R$E405.
 N $D13A Put the three trucks back to where they started, along with the rooms
-. and exits around them.
+. and exits around them. The van isn't removed from the map here. See
+. #BUG(the_van_stays,The Van Stays).
   $D13A,$06 Write #R$DEEA to *#R$E080.
   $D140,$06 Write #R$DECE to *#R$E086.
   $D146,$06 Write #R$DEB9 to *#R$E08C.
@@ -3688,6 +3691,7 @@ c $D7F6 Step Line Horizontally
 D $D7F6 Moves one pixel to the left or the right, using the direction of the
 . current line.
 R $D7F6 HL Buffer address
+R $D7F6 O:HL Updated buffer address
   $D7F6,$06 Jump to #R$D806 if *#R$E3F1 shows that the line goes to the left.
 E $D7F6 Continue on to #R$D7FC.
 
@@ -3715,6 +3719,7 @@ c $D810 Step Line Vertically
 @ $D810 label=Step_Line_Vertically
 D $D810 Moves one row up or down, using the direction of the current line.
 R $D810 HL Buffer address
+R $D810 O:HL Updated buffer address
   $D810,$06 Jump to #R$D81D if *#R$E3F2 shows that the line goes up.
 E $D810 Continue on to #R$D816.
 
@@ -3789,7 +3794,6 @@ D $D84D Divides a 16-bit number by an 8-bit number.
 R $D84D BC Number to divide
 R $D84D A Number to divide by
 R $D84D O:BC Result
-R $D84D O:HL Remainder
   $D84D,$02 Stash #REGde and #REGhl on the stack.
   $D84F,$03 Copy the number to divide by into #REGde.
   $D852,$03 Set the remainder in #REGhl to #N($0000,$04,$04).
@@ -3887,6 +3891,7 @@ c $D919 Move Pointer Up
 D $D919 Moves the pointer up by three pixels.
 R $D919 B Vertical position
 R $D919 C Horizontal position
+R $D919 O:B Updated vertical position
   $D919,$04 Return if the vertical position is less than #N($03), as the pointer
 . is at the top of the screen.
   $D91D,$03 Move up by #N$03 pixels.
@@ -3897,6 +3902,7 @@ c $D921 Move Pointer Down
 D $D921 Moves the pointer down by three pixels.
 R $D921 B Vertical position
 R $D921 C Horizontal position
+R $D921 O:B Updated vertical position
   $D921,$04 Return if the vertical position is #N$AD or more, as the pointer is
 . at the bottom of the screen.
   $D925,$03 Move down by #N$03 pixels.
@@ -3907,6 +3913,7 @@ c $D929 Move Pointer Left
 D $D929 Moves the pointer left by three pixels.
 R $D929 B Vertical position
 R $D929 C Horizontal position
+R $D929 O:C Updated horizontal position
   $D929,$04 Return if the horizontal position is less than #N($03), as the
 . pointer is at the left of the screen.
   $D92D,$03 Move left by #N$03 pixels.
@@ -3917,6 +3924,7 @@ c $D931 Move Pointer Right
 D $D931 Moves the pointer right by three pixels.
 R $D931 B Vertical position
 R $D931 C Horizontal position
+R $D931 O:C Updated horizontal position
   $D931,$04 Return if the horizontal position is #N$ED or more, as the pointer
 . is at the right of the screen.
   $D935,$03 Move right by #N$03 pixels.
@@ -4329,8 +4337,8 @@ N $DB9C Objects which can be picked up are merged with the background, and all
   $DB9C,$07 Jump to #R$DC5E if bit 6 of the flags is not set.
   $DBA3,$03 Jump to #R$DC7F.
 
-c $DBA6 Handle Interrupt
-@ $DBA6 label=Handle_Interrupt
+c $DBA6 Handler: Interrupt
+@ $DBA6 label=Handler_Interrupt
 D $DBA6 Runs on every interrupt. Updates the pointer, the clock and the message,
 . and reads the controls. The order depends on how far down the screen the
 . pointer is.
@@ -4341,14 +4349,14 @@ D $DBA6 Runs on every interrupt. Updates the pointer, the clock and the message,
 N $DBBA The pointer is high up, so move it straight away.
   $DBBA,$03 Call #R$D963.
 N $DBBD The clock runs all of the time.
-@ $DBBD label=Handle_Interrupt_UpdateClock
+@ $DBBD label=Handler_Interrupt_UpdateClock
   $DBBD,$03 Call #R$DA9C.
   $DBC0,$03 Call #R$DA59.
   $DBC3,$01 Restore the result from the stack.
   $DBC4,$02 Jump to #R$DBC9 if the pointer has already been moved.
   $DBC6,$03 Call #R$D963.
 N $DBC9 The rest can be done at any time.
-@ $DBC9 label=Handle_Interrupt_Finish
+@ $DBC9 label=Handler_Interrupt_Finish
   $DBC9,$03 Call #R$DA59.
   $DBCC,$08 Call #R$D353 if *#R$E3EC is less than #N($50), as #R$D963 only does
 . this when the pointer is lower down.
@@ -4377,6 +4385,7 @@ N $DC02 #HTML(#AUDIO0(zombie-attack.wav)(#INCLUDE(ZombieAttack)))
   $DC07,$02 Write #N$32 to *#R$E3E2, so that the next attack comes sooner than
 . the first one.
   $DC09,$01 Return.
+N $DC0A It isn't time for the next attack yet.
 N $DC0A See #POKE(immunity,Immunity).
 @ $DC0A label=Update_Zombie_Attack_Decrease
   $DC0A,$01 Take one from the time left until the next attack.
@@ -4938,8 +4947,9 @@ D $DFD1 One byte for each room (starting from room #N$01). Bits 0-5 are set when
 
 b $E024 Graphics: Hand Pointer
 @ $E024 label=Graphics_HandPointer
-D $E024 The pointer when holding an object to put down. Each row is two pairs of
-. mask and pixel bytes.
+D $E024 The pointer when holding an object to put down, or when there is a
+. zombie and no gun is being used. Each row is two pairs of mask and pixel
+. bytes.
   $E024,$40,$04 #UDGARRAY$02,$38,$04,$04,mask=$02($E025-$E047-$02-$20:$E024-$E046-$02-$20)(pointer-hand)
 
 b $E064 Room Links
@@ -5129,11 +5139,13 @@ B $E252,$01 Terminator.
 
 t $E253 Messaging: No Fuel
 @ $E253 label=Messaging_NoFuel
+D $E253 This message is never used.
   $E253,$08 "#STR(#PC,$04,$08)".
 B $E25B,$01 Terminator.
 
 t $E25C Messaging: Permission Refused
 @ $E25C label=Messaging_PermissionRefused
+D $E25C This message is never used.
   $E25C,$2B "#STR(#PC,$04,$2B)".
 B $E287,$01 Terminator.
 
@@ -5190,6 +5202,7 @@ B $E35B,$01 Terminator.
 
 t $E35C Messaging: Dispose Of All Zombies
 @ $E35C label=Messaging_DisposeOfAllZombies
+D $E35C This message is never used.
   $E35C,$27 "#STR(#PC,$04,$27)".
 B $E383,$01 Terminator.
 
@@ -5283,7 +5296,8 @@ W $E3D4,$02
 g $E3D6 Held Object
 @ $E3D6 label=HeldObject
 D $E3D6 The number of the object which is shown as being held.
-W $E3D6,$02
+  $E3D6,$01
+  $E3D7,$01 Unused.
 
 g $E3D8 Items Carried
 @ $E3D8 label=ItemsCarried
@@ -5662,16 +5676,16 @@ N $F420 The flags are:
 @ $F442 label=Object_HardwareShopWindow_Flags
   $F442,$01,b$01 Flags.
   $F443,$07 #N$05: Fuse box. Location: fuse box (room #N$11). Position:
-. #N($70),#N$10. Container.
+. #N($70),#N$10. Can be opened. Container.
 . #UDGARRAY$02,$38,$04,$02($F850-$F861-$01-$10)(fuse-box)
   $F44A,$07 #N$06: Medicine cabinet. Location: pharmacy (room #N$33). Position:
-. #N($50),#N$10. Container.
+. #N($50),#N$10. Can be opened. Container.
 . #UDGARRAY$02,$38,$04,$02($F870-$F881-$01-$10)(medicine-cabinet)
   $F451,$07 #N$07: Cupboard. Location: third level corridor (room #N$34).
-. Position: #N($10),#N$20. Container.
+. Position: #N($10),#N$20. Can be opened. Container.
 . #UDGARRAY$02,$38,$04,$02($F890-$F8C1-$01-$10)(cupboard)
   $F458,$07 #N$08: Tool drawer. Location: hardware shop (room #N$26). Position:
-. #N($90),#N$30. Container.
+. #N($90),#N$30. Can be opened. Container.
 . #UDGARRAY$02,$38,$04,$02($F8D0-$F8E1-$01-$10)(tool-drawer)
   $F45F,$07 #N$09: Rifle. Location: gun shop (room #N$29). Position:
 . #N($30),#N$10. Can be picked up.
@@ -5770,7 +5784,7 @@ N $F420 The flags are:
 . #N$4C). Position: #N($38),#N$40.
 . #UDGARRAY$04,$38,$04,$04($FC90-$FCB3-$01-$20)(bed)
   $F570,$06 #N$30: Video recorder. Location: hi-fi shop (room #N$1D). Position:
-. #N($20),#N$20. Container.
+. #N($20),#N$20. Can be opened. Container.
 . #UDGARRAY$04,$38,$04,$04($FCD0-$FCF3-$01-$20)(video-recorder)
 @ $F576 label=Object_VideoRecorder_Flags
   $F576,$01,b$01 Flags.

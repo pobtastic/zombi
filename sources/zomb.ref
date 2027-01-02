@@ -1,4 +1,4 @@
-; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+; Copyright 2027 Paul Maddern (paul@arcadegeek.co.uk)
 
 ;
 ; SkoolKit ref file for Zombi
@@ -19,8 +19,8 @@ HtmlWriterClass=:zomb.ZombiHtmlWriter
 [Game]
 Game=Zombi
 Logo=#LOGO0,0(logo)
-Release=Zombi RAM disassembly 20261226
-Copyright=&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.
+Release=Zombi RAM disassembly 20270102
+Copyright=&#169; 1990 UbiSoft Ltd<br />&#169; 2027 ArcadeGeek LTD.
 Repository=https://github.com/pobtastic/zombi/
 Canonical=https://skoolkit.arcadegeek.co.uk/zombi/
 GameIndexUrl=https://skoolkit.arcadegeek.co.uk/zombi/
@@ -32,14 +32,17 @@ AddressAnchor={address#IF({base}==16)(:04x)}
 PNGAlpha=0
 
 [Titles+]
+Asm-g=Game Status Buffer entry at {entry[address]}
 GameStatusBuffer=Game Status Buffer
+GraphicGlitches=Graphic Glitches
 MemoryMap=Memory Map
 loader-Index=Loading Screen
 UnusedMap=Unused Addresses
 
 [OtherCode:loader]
 
-[PageHeaders]
+[PageHeaders+]
+Asm-g=Game Status Buffer
 GameIndex=The complete<>RAM disassembly
 
 [Paths+]
