@@ -85,6 +85,7 @@
 <ul class="contents">
 <li><a href="#the_wrong_truck">The Wrong Truck</a></li>
 <li><a href="#the_magic_hose">The Magic Hose</a></li>
+<li><a href="#the_van_stays">The Van Stays</a></li>
 </ul>
 <div><span id="the_wrong_truck"></span></div>
 <div class="box box-1">
@@ -194,9 +195,27 @@ can has the same effect as using the revolver.
 If the jerry can is somewhere else, then its location is stored instead.
 </div>
 </div>
+<div><span id="the_van_stays"></span></div>
+<div class="box box-1">
+<div class="box-title">The Van Stays</div>
+<div class="paragraph">
+Starting a new game after the punks have arrived leaves their van on the map.
+</div>
+<div class="paragraph">
+The van (room 4E) isn't there at the start of the game. The code at <a href="../asm/D2A3.html#d313">D313</a>
+writes it to <a href="../asm/DE81.html#deec">Map_PunksVan</a> when the punks arrive, in place of one of the outside rooms
+(room 49).
+</div>
+<div class="paragraph">
+When a new game starts, <a href="../asm/D110.html">Reset_Game</a> puts the trucks and the entrances back to where
+they were, but it doesn't write room 49 back to <a href="../asm/DE81.html#deec">Map_PunksVan</a>. The van is then
+there from the beginning, so the player can fetch the fuel for the helicopter
+before the zombies have been cleared.
+</div>
+</div>
 <footer>
-<div class="release">Zombi RAM disassembly 20261226</div>
-<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="release">Zombi RAM disassembly 20270102</div>
+<div class="copyright">&#169; 1990 UbiSoft Ltd<br />&#169; 2027 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zombi/">Source code</a>.</div>
 <div><a href="../dec/reference/bugs.html">Switch to decimal</a>.</div>
